@@ -75,7 +75,7 @@
     "clsx": "^2.1.1",
     "decode-uri-component": "file:vendor/decode-uri-component",
     "dompurify": "^3.5.1",
-    "eslint": "^9.39.2",
+    "eslint": "^10.16.0",
     "eslint-plugin-react-hooks": "^7.0.1",
     "eslint-plugin-react-refresh": "^0.5.8",
     "ethers": "^6.16.0",
