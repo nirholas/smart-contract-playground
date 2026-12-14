@@ -49,7 +49,7 @@ export function useBuild(model: WorkspaceModel) {
         const finishedAt = Date.now();
         const seconds = ((finishedAt - startedAt) / 1000).toFixed(1);
         patch(key, {
-          build: { status: output.success ? 'done' : 'failed', output, missing: result.missing, startedAt, finishedAt, target: entry, progress: undefined },
+          build: { status: output.success ? 'done' : 'failed', output, missing: result.missing, startedAt, finishedAt, target: entry, progress: undefined, input: result.input },
           builtFingerprint: output.success ? print : null,
         });
         for (const w of output.warnings.slice(0, 20)) log(key, 'warn', w.message, w.formattedMessage);

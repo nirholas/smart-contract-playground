@@ -3,10 +3,14 @@
  * is against the 24 KiB limit, and every diagnostic with a jump to its line.
  */
 
-import { AlertTriangle, CheckCircle2, Hammer, Loader2, Sparkles, XCircle } from 'lucide-react';
+import { Fragment, useState } from 'react';
+import { AlertTriangle, CheckCircle2, ChevronRight, FileArchive, Hammer, Loader2, Sparkles, XCircle } from 'lucide-react';
 import type { CompileError } from '../../services/solidityCompiler';
 import { cn } from '../../utils/helpers';
 import { Badge, Button, EmptyState, Kbd } from '../ui';
+import { exportZip } from '../lib/exportProject';
+import { downloadBlob } from '../lib/zip';
+import { ArtifactsView } from './ArtifactsView';
 import type { BuildState } from './types';
 
 const SIZE_LIMIT = 24_576;
@@ -26,6 +30,8 @@ export function BuildPanel({
   onAskFix,
   onDeploy,
   aiOn,
+  title,
+  onExported,
 }: {
   build: BuildState;
   stale: boolean;
@@ -38,7 +44,12 @@ export function BuildPanel({
   onAskFix: () => void;
   onDeploy: () => void;
   aiOn: boolean;
+  /** Project name, used for the export's folder and file name. */
+  title: string;
+  onExported?: (filename: string, files: number) => void;
 }) {
+  const [open, setOpen] = useState<string | null>(null);
+  const [exporting, setExporting] = useState(false);
   const busy = build.status === 'loading' || build.status === 'compiling';
   const output = build.output;
   const diagnostics = [...(output?.errors ?? []), ...(output?.warnings ?? [])];
@@ -114,9 +125,32 @@ export function BuildPanel({
                 {stale && <p className="mt-0.5 text-[12.5px] text-s-warn">Files changed since this build. Build again before deploying.</p>}
               </div>
               {output.success ? (
-                <Button size="sm" variant="primary" onClick={onDeploy} disabled={stale}>
-                  Deploy
-                </Button>
+                <div className="flex shrink-0 items-center gap-2">
+                  {build.input && (
+                    <Button
+                      size="sm"
+                      disabled={exporting}
+                      title="Sources, foundry.toml, standard-JSON input and artifacts from this build"
+                      onClick={async () => {
+                        if (!build.input || !output) return;
+                        setExporting(true);
+                        try {
+                          const { blob, filename } = await exportZip(title, build.input, output);
+                          downloadBlob(blob, filename);
+                          onExported?.(filename, Object.keys(build.input.sources).length);
+                        } finally {
+                          setExporting(false);
+                        }
+                      }}
+                    >
+                      {exporting ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <FileArchive className="h-3.5 w-3.5" />}
+                      Export .zip
+                    </Button>
+                  )}
+                  <Button size="sm" variant="primary" onClick={onDeploy} disabled={stale}>
+                    Deploy
+                  </Button>
+                </div>
               ) : (
                 aiOn && (
                   <Button size="sm" onClick={onAskFix}>
@@ -143,10 +177,24 @@ export function BuildPanel({
                       const size = bytes(c.deployedBytecode);
                       const pct = Math.min(100, (size / SIZE_LIMIT) * 100);
                       const deployable = bytes(c.bytecode) > 0;
+                      const id = `${c.source}:${c.name}`;
+                      const expanded = open === id;
                       return (
-                        <tr key={`${c.source}:${c.name}`}>
+                        <Fragment key={id}>
+                        <tr className={cn('cursor-pointer hover:bg-s-raised/50', expanded && 'bg-s-raised/40')} onClick={() => setOpen(expanded ? null : id)}>
                           <td className="px-4 py-2.5">
-                            <span className="font-medium text-s-text">{c.name}</span>
+                            <button
+                              type="button"
+                              aria-expanded={expanded}
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                setOpen(expanded ? null : id);
+                              }}
+                              className="inline-flex items-center gap-1.5 rounded font-medium text-s-text"
+                            >
+                              <ChevronRight className={cn('h-3.5 w-3.5 text-s-faint transition-transform', expanded && 'rotate-90')} />
+                              {c.name}
+                            </button>
                             {!deployable && <Badge className="ml-2">abstract or interface</Badge>}
                           </td>
                           <td className="px-4 py-2.5">
@@ -160,6 +208,14 @@ export function BuildPanel({
                           <td className="hidden px-4 py-2.5 text-s-muted sm:table-cell">{c.abi.filter((a) => a.type === 'function').length}</td>
                           <td className="hidden max-w-[260px] truncate px-4 py-2.5 font-mono text-[12px] text-s-faint md:table-cell">{c.source}</td>
                         </tr>
+                        {expanded && (
+                          <tr>
+                            <td colSpan={4} className="p-0">
+                              <ArtifactsView contract={c} compilerVersion={build.input?.version ?? output.compilerVersion} />
+                            </td>
+                          </tr>
+                        )}
+                        </Fragment>
                       );
                     })}
                   </tbody>

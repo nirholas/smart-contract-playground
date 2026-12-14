@@ -21,6 +21,7 @@ import {
   Menu,
   Moon,
   Plus,
+  Search,
   Settings,
   Sun,
   X,
@@ -30,6 +31,9 @@ import { useThemeStore } from '../stores/themeStore';
 import { useStudio } from './store';
 import { useAiStatus } from './useAiStatus';
 import { NewProjectModal } from './NewProjectModal';
+import { CommandPalette, openCommandPalette } from './CommandPalette';
+
+const IS_MAC = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
 
 const MORE_LINKS: { to: string; label: string }[] = [
   { to: '/ide', label: 'Full IDE' },
@@ -223,6 +227,27 @@ function Sidebar({ compact, onNavigate, onToggleCompact }: { compact: boolean; o
           <Plus className="h-4 w-4 shrink-0" />
           {!compact && 'New project'}
         </button>
+        <button
+          type="button"
+          onClick={() => {
+            onNavigate?.();
+            openCommandPalette();
+          }}
+          title={compact ? 'Search (Ctrl+K)' : undefined}
+          aria-label="Search (Ctrl+K)"
+          className={cn(
+            'flex h-8 w-full items-center gap-2.5 rounded-lg px-2 text-[13.5px] font-medium text-s-muted transition-colors hover:bg-s-raised/70 hover:text-s-text',
+            compact && 'justify-center px-0'
+          )}
+        >
+          <Search className="h-4 w-4 shrink-0" />
+          {!compact && (
+            <>
+              <span className="flex-1 text-left">Search</span>
+              <kbd className="rounded border border-s-line px-1 font-mono text-[10.5px] font-normal text-s-faint">{IS_MAC ? '⌘K' : 'Ctrl K'}</kbd>
+            </>
+          )}
+        </button>
         <NavItem to="/tutorials" icon={<BookOpen />} label="Tutorials" compact={compact} onNavigate={onNavigate} />
         <NavItem to="/contracts" icon={<Boxes />} label="Contracts" compact={compact} onNavigate={onNavigate} />
         <NavItem to="/settings" icon={<Settings />} label="Settings" compact={compact} onNavigate={onNavigate} />
@@ -363,6 +388,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         </main>
       </div>
       <NewProjectModal />
+      <CommandPalette />
     </div>
   );
 }

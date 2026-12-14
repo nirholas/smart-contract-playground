@@ -24,6 +24,7 @@ import { ConsolePanel } from './ConsolePanel';
 import { DeployPanel } from './DeployPanel';
 import { FileTree } from './FileTree';
 import { InteractPanel } from './InteractPanel';
+import { ShareButton } from './ShareButton';
 import { useFileContent, type WorkspaceModel } from './model';
 import { forkOrigins, useSessions } from './session';
 import { errorsAsText, type LogEntry, type Stage } from './types';
@@ -323,6 +324,7 @@ export function WorkspaceView({ model, identity }: { model: WorkspaceModel; iden
           })}
         </nav>
 
+        <ShareButton model={model} files={effective.overrides} openFile={active} />
         <Button variant="primary" size="sm" onClick={runBuild} disabled={busy} title="Build the open file (Ctrl+S)">
           {busy ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Hammer className="h-3.5 w-3.5" />}
           <span className="hidden sm:inline">{busy ? 'Building' : 'Build'}</span>
@@ -404,6 +406,8 @@ export function WorkspaceView({ model, identity }: { model: WorkspaceModel; iden
                 setPrompt({ text: 'Explain the build errors and fix them', nonce: Date.now() });
               }}
               onDeploy={() => setStage('deploy')}
+              title={model.title}
+              onExported={(filename, files) => useSessions.getState().log(model.key, 'ok', `Exported ${filename}`, `${files} sources, foundry.toml, standard-input.json and out/ artifacts`)}
               aiOn={ai === 'on'}
             />
           )}

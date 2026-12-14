@@ -65,6 +65,7 @@ export const ROUTES: RouteDef[] = [
   { pattern: '/contracts/:projectId', title: 'Contract', description: 'An open source Solidity repository pinned to a commit. Read it, compile it with solc and deploy it to an EVM running in your browser.', paramValues: { projectId: CATALOG_IDS }, sitemapEach: true },
   { pattern: '/guides/:guideId', title: 'Guide', description: 'A guided read of a real Solidity contract, one excerpt at a time, with a question at each step.', paramValues: { guideId: GUIDE_IDS }, sitemapEach: true },
   { pattern: '/workspace/:projectId', title: 'Workspace', description: 'A Solidity project saved in this browser.', indexable: false },
+  { pattern: '/import', title: 'Open a Shared Project', description: 'Open a Solidity project someone shared from Smart Contract Playground. The files travel inside the link and are copied into this browser.', indexable: false },
   { pattern: '/tutorial/:tutorialId', title: 'Tutorial', description: 'A step-by-step Web3 and Solidity tutorial from Smart Contract Playground.', paramValues: { tutorialId: TUTORIAL_IDS } },
   { pattern: '/docs/:categoryId', title: 'Documentation', description: 'Documentation for Smart Contract Playground: Solidity, smart contract development, DeFi protocols and NFT standards.' },
   { pattern: '/docs/:categoryId/:articleId', title: 'Documentation', description: 'Documentation for Smart Contract Playground: Solidity, smart contract development, DeFi protocols and NFT standards.' },

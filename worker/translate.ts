@@ -155,9 +155,18 @@ export interface TranslateEnv {
 
 export type TranslateOutcome =
   | { status: 200; body: { translations: Record<string, string>; cached: boolean } }
-  | { status: 502; body: { error: string } };
+  | { status: 502; body: { error: string } }
+  | { status: 429; body: { error: string } };
 
-export async function translate(env: TranslateEnv, req: TranslateRequest): Promise<TranslateOutcome> {
+/**
+ * `allowModelCall` runs only on a cache miss, right before the model is asked,
+ * so cached translations are never rate limited.
+ */
+export async function translate(
+  env: TranslateEnv,
+  req: TranslateRequest,
+  allowModelCall: () => Promise<boolean> = async () => true
+): Promise<TranslateOutcome> {
   if (req.targetLanguage === req.sourceLanguage) {
     return { status: 200, body: { translations: req.texts, cached: false } };
   }
@@ -166,6 +175,10 @@ export async function translate(env: TranslateEnv, req: TranslateRequest): Promi
   const stored = await env.TRANSLATIONS.get<Record<string, string>>(key, 'json');
   if (stored) {
     return { status: 200, body: { translations: stored, cached: true } };
+  }
+
+  if (!(await allowModelCall())) {
+    return { status: 429, body: { error: 'Too many new translations in the last minute. Wait a moment and try again.' } };
   }
 
   // One retry covers the occasional answer that drops a key or breaks JSON.

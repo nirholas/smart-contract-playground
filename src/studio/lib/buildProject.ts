@@ -37,6 +37,19 @@ export interface BuildResult {
   viaIR: boolean;
   missing: LoadedSources['failures'];
   sourceCount: number;
+  /** Everything solc was given, kept for exports and verification. */
+  input: BuildInput;
+}
+
+/** The exact compile a build ran: its sources and settings. */
+export interface BuildInput {
+  sources: Record<string, { content: string }>;
+  version: string;
+  optimize: boolean;
+  runs: number;
+  viaIR: boolean;
+  evmVersion?: string;
+  remappings: string[];
 }
 
 let shared: SolidityCompiler | null = null;
@@ -82,7 +95,7 @@ export async function buildProject(request: BuildRequest, compiler = sharedCompi
   const evmVersion = settings.evmVersion || (versionAtLeast(version, [0, 8, 24]) ? 'cancun' : undefined);
   const viaIR = Boolean(settings.viaIR);
   onProgress?.(`Compiling with solc ${version}${viaIR ? ' via IR' : ''}`);
-  const output = await compiler.compileSources({
+  const input: BuildInput = {
     sources: loaded.sources,
     version,
     optimize: settings.optimizer !== false,
@@ -90,7 +103,7 @@ export async function buildProject(request: BuildRequest, compiler = sharedCompi
     viaIR,
     evmVersion,
     remappings: loaded.remappings,
-    targets: entries,
-  });
-  return { output, version, evmVersion, viaIR, missing: loaded.failures, sourceCount: Object.keys(loaded.sources).length };
+  };
+  const output = await compiler.compileSources({ ...input, targets: entries });
+  return { output, version, evmVersion, viaIR, missing: loaded.failures, sourceCount: Object.keys(loaded.sources).length, input };
 }

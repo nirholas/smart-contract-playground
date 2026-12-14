@@ -1,4 +1,5 @@
 import type { AbiItem, CompileError, CompileOutput } from '../../services/solidityCompiler';
+import type { BuildInput } from '../lib/buildProject';
 
 export type Stage = 'write' | 'build' | 'deploy' | 'interact';
 
@@ -32,6 +33,8 @@ export interface BuildState {
   startedAt?: number;
   finishedAt?: number;
   target?: string;
+  /** Sources and settings of the last finished build, for exports. */
+  input?: BuildInput;
 }
 
 /** Errors as plain text, for the console and the assistant. */

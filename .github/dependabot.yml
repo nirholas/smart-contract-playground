@@ -20,6 +20,12 @@ updates:
     schedule:
       interval: "weekly"
     open-pull-requests-limit: 10
+    # Major versions (Tailwind 4, Vite 8, ESLint 10, lucide-react 1, vitest 5...)
+    # need code migrations and broke the build when merged unattended. Upgrade
+    # them by hand; security fixes still arrive as Dependabot security updates.
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
     groups:
       npm-minor-patch:
         update-types:

@@ -38,6 +38,7 @@ const TutorialsPage = lazy(() => import('./studio/pages/TutorialsPage'));
 const GuidePage = lazy(() => import('./studio/pages/GuidePage'));
 const WorkspacePage = lazy(() => import('./studio/pages/WorkspacePage'));
 const SettingsPage = lazy(() => import('./studio/pages/SettingsPage'));
+const ImportPage = lazy(() => import('./studio/pages/ImportPage'));
 
 const ExamplePage = lazy(() => import('./pages/ExamplePage'));
 const ExamplesPage = lazy(() => import('./pages/ExamplesPage'));
@@ -135,6 +136,7 @@ function AppContent() {
             <Route path="/tutorials" element={<TutorialsPage />} />
             <Route path="/guides/:guideId" element={<GuidePage />} />
             <Route path="/settings" element={<SettingsPage />} />
+            <Route path="/import" element={<ImportPage />} />
             <Route path="/example/:exampleId" element={<ExamplePage />} />
             <Route path="/playground" element={<ContractPlayground />} />
             <Route path="/sandbox" element={<InteractiveSandbox />} />

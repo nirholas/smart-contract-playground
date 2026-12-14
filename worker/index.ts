@@ -21,6 +21,8 @@ interface Env extends TranslateEnv, GenerateEnv, AssistantEnv {
   GENERATE_LIMITER: RateLimit;
   /** Per-visitor limit on workspace assistant questions, configured in wrangler.jsonc. */
   ASSISTANT_LIMITER: RateLimit;
+  /** Per-visitor limit on uncached UI translations (each one is a model call). */
+  TRANSLATE_LIMITER?: RateLimit;
 }
 
 const CORS_HEADERS = {
@@ -61,7 +63,8 @@ async function handleTranslate(request: Request, env: Env): Promise<Response> {
   }
 
   try {
-    const outcome = await translate(env, parsed.value);
+    const visitor = request.headers.get('CF-Connecting-IP') ?? 'unknown';
+    const outcome = await translate(env, parsed.value, async () => !env.TRANSLATE_LIMITER || (await env.TRANSLATE_LIMITER.limit({ key: visitor })).success);
     return json(outcome.body, outcome.status);
   } catch (error) {
     console.error('translate failed', error);

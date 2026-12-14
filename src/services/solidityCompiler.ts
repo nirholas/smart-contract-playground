@@ -206,7 +206,26 @@ export interface CompiledContract {
   deployedBytecode: string;
   gasEstimates?: {
     creation: GasCost;
+    /** Gas per external function signature, as solc estimates it ("infinite" when unbounded). */
+    external?: Record<string, string>;
   };
+  /** Function signature to 4-byte selector (hex, no 0x), from evm.methodIdentifiers. */
+  methodIdentifiers?: Record<string, string>;
+  /** Storage slots the contract's state variables occupy, from solc's storageLayout. */
+  storageLayout?: StorageLayout;
+}
+
+export interface StorageLayoutEntry {
+  label: string;
+  slot: string;
+  offset: number;
+  type: string;
+  contract?: string;
+}
+
+export interface StorageLayout {
+  storage: StorageLayoutEntry[];
+  types: Record<string, { label: string; numberOfBytes: string; encoding?: string }> | null;
 }
 
 export interface CompileError {
@@ -241,6 +260,25 @@ export interface SolcVersion {
   keccak256?: string;
 }
 
+const SOURCES_OUTPUTS = [
+  'abi',
+  'evm.bytecode.object',
+  'evm.deployedBytecode.object',
+  'evm.gasEstimates',
+  'evm.methodIdentifiers',
+  'storageLayout',
+];
+
+/**
+ * Ask solc for artifacts of the target units only. Libraries and imports are
+ * still type-checked and linked into the targets' bytecode, but their own
+ * bytecode is not generated, which keeps large import graphs fast.
+ */
+export function sourcesOutputSelection(targets?: string[]): Record<string, Record<string, string[]>> {
+  if (!targets || targets.length === 0) return { '*': { '*': SOURCES_OUTPUTS } };
+  return Object.fromEntries(targets.map((unit) => [unit, { '*': SOURCES_OUTPUTS }]));
+}
+
 /** Standard JSON interface exposed by a loaded compiler. */
 interface SolcCompiler {
   compile: (input: string) => Promise<string>;
@@ -260,10 +298,12 @@ interface SolcOutput {
       string,
       {
         abi?: AbiItem[];
+        storageLayout?: StorageLayout;
         evm?: {
           bytecode?: { object?: string };
           deployedBytecode?: { object?: string };
-          gasEstimates?: { creation?: GasCost };
+          gasEstimates?: { creation?: GasCost; external?: Record<string, string> };
+          methodIdentifiers?: Record<string, string>;
         };
       }
     >
@@ -642,9 +682,7 @@ export class SolidityCompiler {
     const settings: Record<string, unknown> = {
       optimizer: { enabled: input.optimize, runs: input.runs },
       remappings: input.remappings ?? [],
-      outputSelection: {
-        '*': { '*': ['abi', 'evm.bytecode.object', 'evm.deployedBytecode.object', 'evm.gasEstimates'] },
-      },
+      outputSelection: sourcesOutputSelection(input.targets),
     };
     if (input.viaIR) settings.viaIR = true;
     if (input.evmVersion) settings.evmVersion = input.evmVersion;
@@ -675,7 +713,11 @@ export class SolidityCompiler {
           abi: c.abi || [],
           bytecode: c.evm?.bytecode?.object ? `0x${c.evm.bytecode.object}` : '',
           deployedBytecode: c.evm?.deployedBytecode?.object ? `0x${c.evm.deployedBytecode.object}` : '',
-          gasEstimates: c.evm?.gasEstimates?.creation ? { creation: c.evm.gasEstimates.creation } : undefined,
+          gasEstimates: c.evm?.gasEstimates?.creation
+            ? { creation: c.evm.gasEstimates.creation, external: c.evm.gasEstimates.external }
+            : undefined,
+          methodIdentifiers: c.evm?.methodIdentifiers,
+          storageLayout: c.storageLayout,
         });
       }
     }
