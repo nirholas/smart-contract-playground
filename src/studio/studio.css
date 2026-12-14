@@ -14,8 +14,8 @@
   --s-text: 24 24 27;
   --s-muted: 92 92 99;
   --s-faint: 140 140 147;
-  --s-accent: 196 101 12;
-  --s-accent-soft: 253 240 224;
+  --s-accent: 108 71 230;
+  --s-accent-soft: 240 236 255;
   --s-accent-ink: 255 255 255;
   --s-ok: 22 135 72;
   --s-warn: 176 112 0;
@@ -34,9 +34,9 @@ html.dark {
   --s-text: 236 236 239;
   --s-muted: 160 160 168;
   --s-faint: 110 110 118;
-  --s-accent: 245 166 66;
-  --s-accent-soft: 52 36 16;
-  --s-accent-ink: 20 14 6;
+  --s-accent: 157 138 255;
+  --s-accent-soft: 36 30 66;
+  --s-accent-ink: 16 10 36;
   --s-ok: 74 200 125;
   --s-warn: 232 178 64;
   --s-err: 240 100 100;

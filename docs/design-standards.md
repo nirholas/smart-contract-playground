@@ -19,7 +19,7 @@ All colors come from CSS variables in `src/studio/studio.css`, exposed as Tailwi
 | `s-text` | Headings and primary text |
 | `s-muted` | Body copy and descriptions |
 | `s-faint` | Metadata, placeholders, inactive icons |
-| `s-accent` | The one brand color (warm amber): primary buttons, links on hover, focus ring, the active stage |
+| `s-accent` | The one brand color (electric violet, matching the icon gradient): primary buttons, links on hover, focus ring, the active stage |
 | `s-accent-soft` | Background behind an accent icon or badge |
 | `s-accent-ink` | Text on `s-accent` |
 | `s-ok`, `s-warn`, `s-err` | Status only: build passed, a warning, a failure. Never decorative |

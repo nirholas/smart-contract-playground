@@ -25,7 +25,7 @@ export default function PrivyProvider({ children }: PrivyProviderProps) {
         // Appearance
         appearance: {
           theme: 'dark',
-          accentColor: '#0ea5e9', // primary-500
+          accentColor: '#6c47e6', // studio accent (--s-accent)
           logo: 'https://smart-contract-playground.nirholas.workers.dev/logo.svg',
           showWalletLoginFirst: false,
         },
