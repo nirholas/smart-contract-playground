@@ -155,14 +155,11 @@ export default function CrossChainDreamWeaver({
     );
   };
 
-  const calculateTotalCost = () => {
-    const cost = selectedChains.reduce((sum, chainId) => {
-      const chain = chainStates.find(c => c.id === chainId);
-      return sum + (chain?.deploymentCost || 0);
-    }, 0);
-    setTotalCost(cost);
-    return cost;
-  };
+  // Derived on render: storing it in state from here looped the component.
+  const totalCost = selectedChains.reduce(
+    (sum, chainId) => sum + (chainStates.find(c => c.id === chainId)?.deploymentCost || 0),
+    0
+  );
 
   const deployToAllChains = async () => {
     if (selectedChains.length === 0) {
@@ -171,7 +168,7 @@ export default function CrossChainDreamWeaver({
     }
 
     setIsDeploying(true);
-    const cost = calculateTotalCost();
+    const cost = totalCost;
     onLog('info', `Deploying to ${selectedChains.length} chains... Total cost: $${cost}`);
 
     // Deploy based on mode
@@ -364,7 +361,7 @@ export default function CrossChainDreamWeaver({
           </div>
           <div>
             <div className="text-2xl font-semibold text-s-ok">
-              ${calculateTotalCost()}
+              ${totalCost}
             </div>
             <div className="text-xs text-s-muted">Total Cost</div>
           </div>

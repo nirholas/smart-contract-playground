@@ -1,6 +1,6 @@
 # Design standards
 
-These rules apply to every page that renders inside the app shell (`src/studio/AppShell.tsx`): the home page, Contracts, Tutorials, guides, Settings, About and the workspace. New pages follow them; older tool pages (Markets, the sandbox, the innovation lab) move to them when they are next reworked.
+These rules apply to every page on the site. All of them render inside the app shell (`src/studio/AppShell.tsx`), including the IDE and the sandbox. The editors share the Monaco themes in `src/studio/monacoTheme.ts`; when a token in `studio.css` changes, update the matching hex value there.
 
 The aim is a quiet, dense tool that gets out of the way of the code. One accent color, flat surfaces, thin lines, no gradients, no decoration that does not carry information.
 
