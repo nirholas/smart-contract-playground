@@ -9,18 +9,17 @@
  */
 import { Link } from 'react-router-dom';
 import { useSEO } from '@/hooks/useSEO';
+import { PageHeader, SectionLabel } from '@/studio/ui';
+import { buttonClass } from '@/studio/buttonStyles';
 import {
   Github,
   Twitter,
-  Users,
   BookOpen,
   Code2,
   ExternalLink,
   MessageSquare,
-  GitPullRequest,
   Bug,
-  Lightbulb,
-  Star
+  Lightbulb
 } from 'lucide-react';
 
 interface CommunityChannel {
@@ -102,180 +101,67 @@ export default function CommunityPage() {
   });
 
   return (
-    <div className="min-h-screen bg-s-bg">
-      {/* Hero */}
-      <div className="bg-s-panel text-s-text py-20">
-        <div className="container mx-auto px-4 text-center">
-          <Users className="w-16 h-16 mx-auto mb-6" />
-          <h1 className="text-[28px] tracking-tight font-semibold mb-4">
-            Join Our Community
-          </h1>
-          <p className="text-xl text-s-muted mb-8 max-w-2xl mx-auto">
-            Connect with developers learning and building the future of Web3.
-            The source is public on GitHub and bug reports and ideas are welcome!
-          </p>
-          
-          <div className="flex items-center justify-center space-x-4 flex-wrap gap-4">
-            <a
-              href="https://github.com/nirholas/smart-contract-playground"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="bg-s-accent text-s-accent-ink px-8 py-4 rounded-xl font-semibold text-lg hover:bg-s-accent/90 transition-all"
-            >
-              <Github className="w-5 h-5 inline mr-2" />
-              View on GitHub
+    <div className="mx-auto max-w-[1080px] px-5 pb-20 pt-10 md:px-8">
+      <PageHeader
+        title="Community"
+        description={
+          <>
+            The source is public on GitHub, and bug reports and ideas are welcome. Maintained by{' '}
+            <a href="https://x.com/nichxbt" target="_blank" rel="noopener noreferrer" className="text-s-text underline underline-offset-2 hover:text-s-accent">
+              nich (@nichxbt)
             </a>
-            <a
-              href="https://x.com/nichxbt"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-8 py-4 border-2 border-s-line rounded-xl font-semibold text-lg hover:bg-s-line transition-all"
-            >
-              <Twitter className="w-5 h-5 inline mr-2" />
-              Follow on X
-            </a>
-          </div>
-        </div>
-      </div>
+            .
+          </>
+        }
+        actions={
+          <a href="https://github.com/nirholas/smart-contract-playground" target="_blank" rel="noopener noreferrer" className={buttonClass('primary')}>
+            <Github className="h-4 w-4" />
+            View on GitHub
+          </a>
+        }
+      />
 
-      {/* Channels */}
-      <div className="container mx-auto px-4 py-16">
-        <h2 className="text-[20px] tracking-tight font-semibold text-center mb-12">Connect With Us</h2>
-        
-        <div className="grid md:grid-cols-3 gap-6 max-w-4xl mx-auto">
-          {channels.map((channel, index) => (
-            <a
-              key={index}
-              href={channel.link}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="bg-s-panel rounded-xl p-6 transition-all group"
-            >
-              <div className={"mb-4 grid h-10 w-10 place-items-center rounded-lg bg-s-accent-soft text-s-accent"}>
-                {channel.icon}
-              </div>
-              <h3 className="text-[16px] font-semibold mb-2">{channel.name}</h3>
-              <p className="text-s-muted text-sm mb-4">
-                {channel.description}
-              </p>
-              <div className="flex items-center space-x-2 text-s-accent font-medium">
-                <span>{channel.action}</span>
-                <ExternalLink className="w-4 h-4" />
-              </div>
-            </a>
-          ))}
-        </div>
-      </div>
-
-      {/* Ways to Contribute */}
-      <div className="bg-s-raised py-16">
-        <div className="container mx-auto px-4">
-          <h2 className="text-[20px] tracking-tight font-semibold text-center mb-4">Ways to Contribute</h2>
-          <p className="text-s-muted text-center mb-12 max-w-2xl mx-auto">
-            Every contribution helps make Web3 education more accessible.
-            Here's how you can get involved:
-          </p>
-          
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
-            {contributionWays.map((way, index) => (
-              <div
-                key={index}
-                className="bg-s-panel rounded-xl p-6 transition-all"
-              >
-                <div className="text-s-accent mb-4">
-                  {way.icon}
-                </div>
-                <h3 className="text-[15px] font-semibold mb-2">{way.title}</h3>
-                <p className="text-s-muted text-sm mb-4">
-                  {way.description}
-                </p>
-                <a
-                  href={way.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-s-accent font-medium text-sm hover:underline inline-flex items-center space-x-1"
-                >
-                  <span>{way.linkText}</span>
-                  <ExternalLink className="w-3 h-3" />
-                </a>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      {/* Creator Section */}
-      <div className="py-16">
-        <div className="container mx-auto px-4">
-          <div className="max-w-2xl mx-auto text-center">
-            <div className="text-6xl mb-6">👨‍💻</div>
-            <h2 className="text-[20px] tracking-tight font-semibold mb-4">Created by nich</h2>
-            <p className="text-s-muted mb-6">
-              This project is maintained by <a href="https://x.com/nichxbt" target="_blank" rel="noopener noreferrer" className="text-s-accent hover:underline">@nichxbt</a> with
-              feedback from the community.
-            </p>
-            <div className="flex items-center justify-center space-x-4">
-              <a
-                href="https://github.com/nirholas"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-3 bg-s-sunken text-s-text rounded-full hover:bg-s-raised transition-all"
-                aria-label="GitHub"
-              >
-                <Github className="w-6 h-6" />
-              </a>
-              <a
-                href="https://x.com/nichxbt"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="bg-s-accent text-s-accent-ink p-3 rounded-full hover:bg-s-accent/90 transition-all"
-                aria-label="Twitter"
-              >
-                <Twitter className="w-6 h-6" />
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Contributing Guide CTA */}
-      <div className="py-16 bg-s-raised">
-        <div className="container mx-auto px-4">
-          <div className="bg-s-panel border-s-line border max-w-2xl mx-auto text-center p-12 rounded-xl text-s-text">
-            <GitPullRequest className="w-12 h-12 mx-auto mb-4" />
-            <h2 className="text-[20px] tracking-tight font-semibold mb-4">Ready to Contribute?</h2>
-            <p className="text-s-muted mb-6">
-              Check out our contribution guide to get started
-            </p>
-            <Link
-              to="/contribute"
-              className="bg-s-accent text-s-accent-ink inline-flex items-center space-x-2 px-6 py-3 rounded-lg font-semibold hover:bg-s-accent/90 transition-all"
-            >
-              <span>Read Contribution Guide</span>
-            </Link>
-          </div>
-        </div>
-      </div>
-
-      {/* Star CTA */}
-      <div className="py-16">
-        <div className="container mx-auto px-4 text-center">
-          <Star className="w-12 h-12 mx-auto mb-4 text-s-warn" />
-          <h2 className="text-[20px] tracking-tight font-semibold mb-4">Support the Project</h2>
-          <p className="text-s-muted mb-6 max-w-md mx-auto">
-            If you find this project helpful, consider giving it a star on GitHub!
-          </p>
+      <SectionLabel>Where to find us</SectionLabel>
+      <div className="mb-10 grid grid-cols-1 gap-3 md:grid-cols-3">
+        {channels.map((channel) => (
           <a
-            href="https://github.com/nirholas/smart-contract-playground"
+            key={channel.name}
+            href={channel.link}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center space-x-2 px-6 py-3 bg-s-sunken text-s-text rounded-lg font-semibold hover:bg-s-raised transition-all"
+            className="flex flex-col rounded-xl border border-s-line bg-s-panel p-4 transition-colors hover:border-s-line-strong hover:bg-s-raised/60"
           >
-            <Star className="w-5 h-5" />
-            <span>Star on GitHub</span>
+            <span className="mb-3 grid h-9 w-9 place-items-center rounded-lg bg-s-accent-soft text-s-accent [&>svg]:h-4 [&>svg]:w-4" aria-hidden="true">
+              {channel.icon}
+            </span>
+            <span className="text-[14px] font-medium text-s-text">{channel.name}</span>
+            <span className="mt-1 flex-1 text-[13px] text-s-muted">{channel.description}</span>
+            <span className="mt-3 inline-flex items-center gap-1 text-[13px] font-medium text-s-accent">
+              {channel.action}
+              <ExternalLink className="h-3 w-3" aria-hidden="true" />
+            </span>
           </a>
-        </div>
+        ))}
       </div>
+
+      <SectionLabel right={<Link to="/contribute" className="text-[13px] font-medium text-s-text hover:text-s-accent">Contribution guide</Link>}>
+        Ways to contribute
+      </SectionLabel>
+      <ul className="divide-y divide-s-line overflow-hidden rounded-xl border border-s-line bg-s-panel">
+        {contributionWays.map((way) => (
+          <li key={way.title}>
+            <a href={way.link} target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 px-4 py-3 transition-colors hover:bg-s-raised/60">
+              <span className="text-s-faint [&>svg]:h-4 [&>svg]:w-4" aria-hidden="true">{way.icon}</span>
+              <span className="min-w-0 flex-1">
+                <span className="block text-[14px] font-medium text-s-text">{way.title}</span>
+                <span className="block text-[12.5px] text-s-muted">{way.description}</span>
+              </span>
+              <span className="hidden text-[13px] text-s-muted sm:inline">{way.linkText}</span>
+              <ExternalLink className="h-3.5 w-3.5 shrink-0 text-s-faint" aria-hidden="true" />
+            </a>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }

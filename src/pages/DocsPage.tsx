@@ -7,6 +7,8 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useSEO } from '@/hooks/useSEO';
+import { Button, ButtonLink, EmptyState, PageHeader, TextInput } from '@/studio/ui';
+import { buttonClass } from '@/studio/buttonStyles';
 import {
   BookOpen,
   Search,
@@ -123,6 +125,37 @@ const quickLinks = [
   { title: 'FAQ', path: '/faq', icon: <HelpCircle /> }
 ];
 
+const STARTERS = [
+  {
+    title: 'Simple token',
+    code: `pragma solidity ^0.8.19;
+
+import "@openzeppelin/contracts/token/ERC20/ERC20.sol";
+
+contract MyToken is ERC20 {
+    constructor() ERC20("MyToken", "MTK") {
+        _mint(msg.sender, 1000000 * 10 ** decimals());
+    }
+}`,
+  },
+  {
+    title: 'Simple NFT',
+    code: `pragma solidity ^0.8.19;
+
+import "@openzeppelin/contracts/token/ERC721/ERC721.sol";
+
+contract MyNFT is ERC721 {
+    uint256 private _tokenIdCounter;
+
+    constructor() ERC721("MyNFT", "MNFT") {}
+
+    function mint() public {
+        _safeMint(msg.sender, _tokenIdCounter++);
+    }
+}`,
+  },
+];
+
 export default function DocsPage() {
   useSEO({
     title: 'Documentation',
@@ -151,209 +184,111 @@ export default function DocsPage() {
     setTimeout(() => setCopiedCode(null), 2000);
   };
 
-  const getDifficultyColor = (difficulty: string) => {
-    switch (difficulty) {
-      case 'beginner': return 'bg-s-ok/10 text-s-ok';
-      case 'intermediate': return 'bg-s-warn/10 text-s-warn';
-      case 'advanced': return 'bg-s-err/10 text-s-err';
-      default: return 'bg-s-raised text-s-muted';
-    }
-  };
-
   return (
-    <div className="min-h-screen bg-s-bg">
-      {/* Hero */}
-      <div className="bg-s-panel text-s-text py-16">
-        <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto text-center">
-            <BookOpen className="w-16 h-16 mx-auto mb-6 opacity-80" />
-            <h1 className="text-[28px] tracking-tight font-semibold mb-4">Documentation</h1>
-            <p className="text-xl text-s-muted mb-8">
-              Everything you need to build amazing smart contracts
-            </p>
-            
-            {/* Search */}
-            <div className="relative max-w-2xl mx-auto">
-              <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-s-faint w-5 h-5" />
-              <input
-                type="text"
-                placeholder="Search documentation..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-12 pr-4 py-4 rounded-xl text-s-text bg-s-panel focus:outline-none focus:ring-2 focus:ring-s-accent/25"
-              />
-            </div>
-          </div>
+    <div className="mx-auto max-w-[1080px] px-5 pb-20 pt-10 md:px-8">
+      <PageHeader
+        title="Docs"
+        description="How the playground works, and the Solidity, security and gas topics behind it."
+      />
+
+      <div className="mb-8 max-w-xl">
+        <div className="relative">
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-s-faint" aria-hidden="true" />
+          <TextInput
+            type="search"
+            aria-label="Search documentation"
+            placeholder="Search documentation"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            className="pl-9"
+          />
         </div>
       </div>
 
-      <div className="container mx-auto px-4 py-12">
-        {/* Quick Links */}
-        <div className="max-w-6xl mx-auto mb-12">
-          <h2 className="text-[15px] font-semibold mb-4 text-s-muted">Quick Links</h2>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            {quickLinks.map((link, index) => (
-              <Link
-                key={index}
-                to={link.path}
-                className="p-4 bg-s-panel rounded-lg transition-all flex items-center space-x-3 group"
-              >
-                <span className="text-s-accent">{link.icon}</span>
-                <span className="font-medium group-hover:text-s-accent transition-colors">
-                  {link.title}
-                </span>
-              </Link>
-            ))}
-          </div>
-        </div>
+      <nav aria-label="Quick links" className="mb-10 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {quickLinks.map((link) => (
+          <Link
+            key={link.path}
+            to={link.path}
+            className="flex items-center gap-2.5 rounded-xl border border-s-line bg-s-panel px-4 py-3 text-[13.5px] font-medium text-s-text transition-colors hover:border-s-line-strong hover:bg-s-raised/60"
+          >
+            <span className="text-s-accent [&>svg]:h-4 [&>svg]:w-4" aria-hidden="true">{link.icon}</span>
+            {link.title}
+          </Link>
+        ))}
+      </nav>
 
-        {/* Categories Grid */}
-        <div className="max-w-6xl mx-auto">
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {filteredCategories.map((category) => (
-              <div
-                key={category.id}
-                className="bg-s-panel rounded-xl overflow-hidden transition-all"
-              >
-                {/* Category Header */}
-                <div className="p-6 border-b border-s-line">
-                  <div className="flex items-center space-x-3 mb-3">
-                    <div className="p-2 bg-s-accent-soft rounded-lg text-s-accent">
-                      {category.icon}
-                    </div>
-                    <h3 className="text-[16px] font-semibold">{category.title}</h3>
-                  </div>
-                  <p className="text-s-muted text-sm">
-                    {category.description}
-                  </p>
+      {filteredCategories.length === 0 ? (
+        <EmptyState
+          icon={<Search className="h-5 w-5" />}
+          title="No articles match"
+          body="Try another word, or ask the question on GitHub."
+          action={<Button onClick={() => setSearchQuery('')}>Clear search</Button>}
+        />
+      ) : (
+        <div className="grid grid-cols-1 items-start gap-3 md:grid-cols-2 lg:grid-cols-3">
+          {filteredCategories.map((category) => (
+            <section key={category.id} aria-labelledby={`docs-${category.id}`} className="overflow-hidden rounded-xl border border-s-line bg-s-panel">
+              <div className="border-b border-s-line p-4">
+                <div className="flex items-center gap-2.5">
+                  <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-s-accent-soft text-s-accent [&>svg]:h-4 [&>svg]:w-4" aria-hidden="true">
+                    {category.icon}
+                  </span>
+                  <h2 id={`docs-${category.id}`} className="text-[15px] font-semibold text-s-text">{category.title}</h2>
                 </div>
-
-                {/* Articles List */}
-                <div className="p-4">
-                  {category.articles.slice(0, 4).map((article) => (
-                    <Link
-                      key={article.id}
-                      to={`/docs/${category.id}/${article.id}`}
-                      className="block p-3 rounded-lg hover:bg-s-raised transition-colors group"
-                    >
-                      <div className="flex items-start justify-between">
-                        <div className="flex-1">
-                          <h4 className="font-medium mb-1 group-hover:text-s-accent transition-colors">
-                            {article.title}
-                          </h4>
-                          <p className="text-sm text-s-muted line-clamp-1">
-                            {article.description}
-                          </p>
-                        </div>
-                        <ChevronRight className="w-5 h-5 text-s-faint group-hover:text-s-accent flex-shrink-0 mt-1" />
-                      </div>
-                      <div className="flex items-center space-x-2 mt-2">
-                        <span className={`px-2 py-0.5 rounded-full text-xs font-medium ${getDifficultyColor(article.difficulty)}`}>
-                          {article.difficulty}
-                        </span>
-                        <span className="text-xs text-s-muted">
-                          {article.readTime}
-                        </span>
-                      </div>
+                <p className="mt-2 text-[13px] text-s-muted">{category.description}</p>
+              </div>
+              <ul className="divide-y divide-s-line">
+                {category.articles.slice(0, 4).map((article) => (
+                  <li key={article.id}>
+                    <Link to={`/docs/${category.id}/${article.id}`} className="flex items-center gap-3 px-4 py-2.5 transition-colors hover:bg-s-raised/60">
+                      <span className="min-w-0 flex-1">
+                        <span className="block text-[13.5px] font-medium text-s-text">{article.title}</span>
+                        <span className="block text-[12px] text-s-muted">{article.difficulty} · {article.readTime}</span>
+                      </span>
+                      <ChevronRight className="h-4 w-4 shrink-0 text-s-faint" aria-hidden="true" />
                     </Link>
-                  ))}
-
-                  {category.articles.length > 4 && (
-                    <Link
-                      to={`/docs/${category.id}`}
-                      className="block text-center py-3 text-s-accent font-medium hover:underline"
-                    >
-                      View all {category.articles.length} articles →
-                    </Link>
-                  )}
-                </div>
-              </div>
-            ))}
-          </div>
+                  </li>
+                ))}
+              </ul>
+              {category.articles.length > 4 && (
+                <Link to={`/docs/${category.id}`} className="block border-t border-s-line px-4 py-2.5 text-[13px] font-medium text-s-accent transition-colors hover:bg-s-raised/60">
+                  All {category.articles.length} articles
+                </Link>
+              )}
+            </section>
+          ))}
         </div>
+      )}
 
-        {/* Sample Code Section */}
-        <div className="max-w-6xl mx-auto mt-16">
-          <h2 className="text-[20px] tracking-tight font-semibold mb-6">Quick Code Examples</h2>
-          
-          <div className="grid md:grid-cols-2 gap-6">
-            {/* Example 1 */}
-            <div className="bg-s-sunken rounded-xl overflow-hidden">
-              <div className="flex items-center justify-between px-4 py-2 bg-s-panel">
-                <span className="text-sm text-s-muted">Simple Token</span>
-                <button
-                  onClick={() => copyCode('pragma solidity ^0.8.19;\n\nimport "@openzeppelin/contracts/token/ERC20/ERC20.sol";\n\ncontract MyToken is ERC20 {\n    constructor() ERC20("MyToken", "MTK") {\n        _mint(msg.sender, 1000000 * 10 ** decimals());\n    }\n}')}
-                  className="text-s-muted hover:text-s-text transition-colors"
-                >
-                  {copiedCode ? <CheckCircle className="w-4 h-4 text-s-ok" /> : <Copy className="w-4 h-4" />}
-                </button>
-              </div>
-              <pre className="p-4 text-sm text-s-muted overflow-x-auto">
-                <code>{`pragma solidity ^0.8.19;
-
-import "@openzeppelin/contracts/token/ERC20/ERC20.sol";
-
-contract MyToken is ERC20 {
-    constructor() ERC20("MyToken", "MTK") {
-        _mint(msg.sender, 1000000 * 10 ** decimals());
-    }
-}`}</code>
-              </pre>
+      <h2 className="mb-3 mt-12 text-[15px] font-semibold text-s-text">Starter contracts</h2>
+      <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+        {STARTERS.map((starter) => (
+          <div key={starter.title} className="overflow-hidden rounded-xl border border-s-line bg-s-sunken">
+            <div className="flex items-center justify-between border-b border-s-line bg-s-panel py-1.5 pl-4 pr-2">
+              <span className="text-[13px] font-medium text-s-text">{starter.title}</span>
+              <Button variant="ghost" size="sm" onClick={() => copyCode(starter.code)} aria-label={`Copy ${starter.title}`}>
+                {copiedCode === starter.code ? <CheckCircle className="h-3.5 w-3.5 text-s-ok" /> : <Copy className="h-3.5 w-3.5" />}
+                {copiedCode === starter.code ? 'Copied' : 'Copy'}
+              </Button>
             </div>
-
-            {/* Example 2 */}
-            <div className="bg-s-sunken rounded-xl overflow-hidden">
-              <div className="flex items-center justify-between px-4 py-2 bg-s-panel">
-                <span className="text-sm text-s-muted">Simple NFT</span>
-                <button
-                  onClick={() => copyCode('pragma solidity ^0.8.19;\n\nimport "@openzeppelin/contracts/token/ERC721/ERC721.sol";\n\ncontract MyNFT is ERC721 {\n    uint256 private _tokenIdCounter;\n\n    constructor() ERC721("MyNFT", "MNFT") {}\n\n    function mint() public {\n        _safeMint(msg.sender, _tokenIdCounter++);\n    }\n}')}
-                  className="text-s-muted hover:text-s-text transition-colors"
-                >
-                  {copiedCode ? <CheckCircle className="w-4 h-4 text-s-ok" /> : <Copy className="w-4 h-4" />}
-                </button>
-              </div>
-              <pre className="p-4 text-sm text-s-muted overflow-x-auto">
-                <code>{`pragma solidity ^0.8.19;
-
-import "@openzeppelin/contracts/token/ERC721/ERC721.sol";
-
-contract MyNFT is ERC721 {
-    uint256 private _tokenIdCounter;
-
-    constructor() ERC721("MyNFT", "MNFT") {}
-
-    function mint() public {
-        _safeMint(msg.sender, _tokenIdCounter++);
-    }
-}`}</code>
-              </pre>
-            </div>
+            <pre className="studio-scroll overflow-x-auto p-4 font-mono text-[12px] leading-relaxed text-s-text">
+              <code>{starter.code}</code>
+            </pre>
           </div>
+        ))}
+      </div>
+
+      <div className="mt-12 flex flex-col gap-4 rounded-xl border border-s-line bg-s-panel p-5 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <h2 className="text-[15px] font-semibold text-s-text">Can't find what you need?</h2>
+          <p className="mt-1 text-[13.5px] text-s-muted">Ask in GitHub Discussions, or check the common questions first.</p>
         </div>
-
-        {/* Help CTA */}
-        <div className="bg-s-panel border-s-line border max-w-4xl mx-auto mt-16 text-center p-12 rounded-xl">
-          <Users className="w-12 h-12 mx-auto mb-4 text-s-accent" />
-          <h2 className="text-[20px] tracking-tight font-semibold mb-4">Can't find what you're looking for?</h2>
-          <p className="text-s-muted mb-6">
-            Ask a question in GitHub Discussions
-          </p>
-          <div className="flex items-center justify-center space-x-4">
-            <a
-              href="https://github.com/nirholas/smart-contract-playground/discussions"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="bg-s-accent text-s-accent-ink px-6 py-3 rounded-lg font-semibold hover:bg-s-accent/90 transition-all"
-            >
-              Ask on GitHub
-            </a>
-            <Link
-              to="/faq"
-              className="px-6 py-3 border-2 border-s-line rounded-lg font-semibold hover:bg-s-raised transition-all"
-            >
-              View FAQ
-            </Link>
-          </div>
+        <div className="flex shrink-0 gap-2">
+          <ButtonLink to="/faq">Read the FAQ</ButtonLink>
+          <a href="https://github.com/nirholas/smart-contract-playground/discussions" target="_blank" rel="noopener noreferrer" className={buttonClass('primary')}>
+            Ask on GitHub
+          </a>
         </div>
       </div>
     </div>

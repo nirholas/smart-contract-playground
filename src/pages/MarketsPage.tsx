@@ -7,6 +7,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useSEO } from '@/hooks/useSEO';
+import { PageHeader } from '@/studio/ui';
 import {
   useTopCoins,
   useTrending,
@@ -203,7 +204,7 @@ function MarketsTab() {
       {trending && trending.length > 0 && (
         <div className="mb-8">
           <h3 className="text-[15px] font-semibold text-s-text mb-4 flex items-center gap-2">
-            🔥 Trending
+            Trending
           </h3>
           <div className="flex gap-3 overflow-x-auto pb-2">
             {trending.slice(0, 7).map((coin) => (
@@ -548,42 +549,28 @@ export default function MarketsPage() {
   const [activeTab, setActiveTab] = useState<Tab>('markets');
   
   return (
-    <div className="min-h-screen bg-s-bg">
+    <div>
       {/* Global Stats Bar */}
       <GlobalStatsBar />
       
       {/* Main Content */}
-      <div className="max-w-7xl mx-auto px-4 py-8">
-        {/* Header */}
-        <div className="flex items-center justify-between mb-8">
-          <div>
-            <h1 className="text-[28px] tracking-tight font-semibold text-s-text">Markets</h1>
-            <p className="text-s-muted mt-1">
-              Live cryptocurrency and DeFi market data from public market data APIs
-            </p>
-          </div>
-          <Link
-            to="/"
-            className="text-s-accent hover:text-s-accent transition-colors"
-          >
-            ← Back to Home
-          </Link>
-        </div>
-        
+      <div className="mx-auto max-w-[1180px] px-5 pb-20 pt-10 md:px-8">
+        <PageHeader title="Markets" description="Live cryptocurrency and DeFi data from public market APIs." />
+
         {/* Tabs */}
         <div className="border-b border-s-line mb-6">
           <div className="flex overflow-x-auto">
             <TabButton active={activeTab === 'markets'} onClick={() => setActiveTab('markets')}>
-              🪙 Cryptocurrencies
+              Cryptocurrencies
             </TabButton>
             <TabButton active={activeTab === 'defi'} onClick={() => setActiveTab('defi')}>
-              🏦 DeFi Protocols
+              DeFi Protocols
             </TabButton>
             <TabButton active={activeTab === 'yields'} onClick={() => setActiveTab('yields')}>
-              📈 Yields
+              Yields
             </TabButton>
             <TabButton active={activeTab === 'chains'} onClick={() => setActiveTab('chains')}>
-              ⛓️ Chains
+              Chains
             </TabButton>
           </div>
         </div>
@@ -601,7 +588,7 @@ export default function MarketsPage() {
             <a href="https://www.coingecko.com" target="_blank" rel="noopener noreferrer" className="text-s-accent hover:underline">
               CoinGecko
             </a>
-            {' '}•{' '}
+            {' · '}
             DeFi data from{' '}
             <a href="https://defillama.com" target="_blank" rel="noopener noreferrer" className="text-s-accent hover:underline">
               DeFiLlama

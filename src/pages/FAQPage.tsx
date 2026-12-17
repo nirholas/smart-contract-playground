@@ -7,6 +7,8 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useSEO } from '@/hooks/useSEO';
+import { Badge, Button, ButtonLink, EmptyState, PageHeader, TextInput } from '@/studio/ui';
+import { buttonClass } from '@/studio/buttonStyles';
 import {
   HelpCircle,
   ChevronDown,
@@ -199,161 +201,116 @@ export default function FAQPage() {
   };
 
   return (
-    <div className="min-h-screen bg-s-bg">
-      {/* Hero */}
-      <div className="bg-s-panel text-s-text py-16">
-        <div className="container mx-auto px-4 text-center">
-          <HelpCircle className="w-16 h-16 mx-auto mb-6 opacity-80" />
-          <h1 className="text-[28px] tracking-tight font-semibold mb-4">
-            Frequently Asked Questions
-          </h1>
-          <p className="text-xl text-s-muted mb-8">
-            Find answers to common questions about Web3 development
-          </p>
-          
-          {/* Search */}
-          <div className="relative max-w-2xl mx-auto">
-            <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-s-faint w-5 h-5" />
-            <input
-              type="text"
-              placeholder="Search questions..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-12 pr-4 py-4 rounded-xl text-s-text bg-s-panel focus:outline-none focus:ring-2 focus:ring-s-accent/25"
-            />
-          </div>
+    <div className="mx-auto max-w-[920px] px-5 pb-20 pt-10 md:px-8">
+      <PageHeader title="FAQ" description="Common questions about the playground, Solidity, gas and wallets." />
+
+      <div className="mb-3">
+        <div className="relative">
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-s-faint" aria-hidden="true" />
+          <TextInput
+            type="search"
+            aria-label="Search questions"
+            placeholder="Search questions"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            className="pl-9"
+          />
         </div>
       </div>
 
-      <div className="container mx-auto px-4 py-12">
-        <div className="max-w-4xl mx-auto">
-          {/* Category Filter */}
-          <div className="flex flex-wrap gap-2 mb-8">
-            <button
-              onClick={() => setSelectedCategory(null)}
-              className={`px-4 py-2 rounded-full text-sm font-medium transition-all ${
-                !selectedCategory
-                  ? 'bg-s-accent text-s-accent-ink'
-                  : 'bg-s-raised text-s-muted hover:bg-s-line'
-              }`}
-            >
-              All Questions
-            </button>
-            {faqCategories.map(category => (
-              <button
-                key={category.id}
-                onClick={() => setSelectedCategory(category.id)}
-                className={`px-4 py-2 rounded-full text-sm font-medium transition-all flex items-center space-x-2 ${
-                  selectedCategory === category.id
-                    ? 'bg-s-accent text-s-accent-ink'
-                    : 'bg-s-raised text-s-muted hover:bg-s-line'
-                }`}
-              >
-                {category.icon}
-                <span>{category.name}</span>
-              </button>
-            ))}
-          </div>
+      <div className="mb-6 flex flex-wrap gap-1.5" role="group" aria-label="Topic">
+        {[{ id: null, name: 'All', icon: null }, ...faqCategories].map(category => (
+          <button
+            key={category.id ?? 'all'}
+            type="button"
+            aria-pressed={selectedCategory === category.id}
+            onClick={() => setSelectedCategory(category.id)}
+            className={`inline-flex h-8 items-center gap-1.5 rounded-lg border px-2.5 text-[13px] font-medium transition-colors [&>svg]:h-3.5 [&>svg]:w-3.5 ${
+              selectedCategory === category.id
+                ? 'border-s-accent/30 bg-s-accent-soft text-s-accent'
+                : 'border-s-line bg-s-panel text-s-muted hover:bg-s-raised hover:text-s-text'
+            }`}
+          >
+            {category.icon}
+            {category.name}
+          </button>
+        ))}
+      </div>
 
-          {/* FAQ List */}
-          <div className="space-y-4">
-            {filteredFaqs.map(faq => (
-              <div
-                key={faq.id}
-                className="bg-s-panel rounded-xl overflow-hidden"
-              >
+      {filteredFaqs.length === 0 ? (
+        <EmptyState
+          icon={<HelpCircle className="h-5 w-5" />}
+          title="No questions match"
+          body="Try another word or a different topic."
+          action={
+            <Button
+              onClick={() => {
+                setSearchQuery('');
+                setSelectedCategory(null);
+              }}
+            >
+              Clear filters
+            </Button>
+          }
+        />
+      ) : (
+        <ul className="divide-y divide-s-line overflow-hidden rounded-xl border border-s-line bg-s-panel">
+          {filteredFaqs.map(faq => {
+            const open = expandedItems.includes(faq.id);
+            return (
+              <li key={faq.id}>
                 <button
+                  type="button"
                   onClick={() => toggleItem(faq.id)}
-                  className="w-full px-6 py-4 flex items-center justify-between text-left hover:bg-s-raised transition-colors"
+                  aria-expanded={open}
+                  className="flex w-full items-center justify-between gap-4 px-4 py-3 text-left transition-colors hover:bg-s-raised/60"
                 >
-                  <span className="font-semibold text-lg pr-4">{faq.question}</span>
-                  {expandedItems.includes(faq.id) ? (
-                    <ChevronUp className="w-5 h-5 text-s-faint flex-shrink-0" />
-                  ) : (
-                    <ChevronDown className="w-5 h-5 text-s-faint flex-shrink-0" />
-                  )}
+                  <span className="text-[14px] font-medium text-s-text">{faq.question}</span>
+                  <ChevronDown className={`h-4 w-4 shrink-0 text-s-faint transition-transform ${open ? 'rotate-180' : ''}`} aria-hidden="true" />
                 </button>
-                
-                {expandedItems.includes(faq.id) && (
-                  <div className="px-6 pb-4">
-                    <p className="text-s-muted mb-4">
-                      {faq.answer}
-                    </p>
-                    
-                    <div className="flex items-center justify-between pt-4 border-t border-s-line">
-                      <div className="flex items-center space-x-4">
-                        <span className="text-sm text-s-muted">Was this helpful?</span>
-                        <button
-                          onClick={() => voteHelpful(faq.id, 'up')}
-                          className={`p-2 rounded-lg transition-colors ${
-                            helpfulVotes[faq.id] === 'up'
-                              ? 'bg-s-ok/10 text-s-ok'
-                              : 'hover:bg-s-raised text-s-muted'
-                          }`}
-                        >
-                          <ThumbsUp className="w-4 h-4" />
-                        </button>
-                        <button
-                          onClick={() => voteHelpful(faq.id, 'down')}
-                          className={`p-2 rounded-lg transition-colors ${
-                            helpfulVotes[faq.id] === 'down'
-                              ? 'bg-s-err/10 text-s-err'
-                              : 'hover:bg-s-raised text-s-muted'
-                          }`}
-                        >
-                          <ThumbsDown className="w-4 h-4" />
-                        </button>
-                        <span className="text-sm text-s-muted">
-                          {faq.helpful} found this helpful
-                        </span>
-                      </div>
-                      
-                      <span className="px-3 py-1 bg-s-raised rounded-full text-xs text-s-muted">
-                        {faqCategories.find(c => c.id === faq.category)?.name}
-                      </span>
+                {open && (
+                  <div className="px-4 pb-4">
+                    <p className="max-w-[70ch] text-[14px] leading-relaxed text-s-muted">{faq.answer}</p>
+                    <div className="mt-3 flex items-center gap-1">
+                      <span className="mr-1 text-[12.5px] text-s-muted">Was this helpful?</span>
+                      <button
+                        type="button"
+                        onClick={() => voteHelpful(faq.id, 'up')}
+                        aria-label="Helpful"
+                        aria-pressed={helpfulVotes[faq.id] === 'up'}
+                        className={`grid h-8 w-8 place-items-center rounded-md transition-colors ${helpfulVotes[faq.id] === 'up' ? 'bg-s-ok/10 text-s-ok' : 'text-s-muted hover:bg-s-raised hover:text-s-text'}`}
+                      >
+                        <ThumbsUp className="h-3.5 w-3.5" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => voteHelpful(faq.id, 'down')}
+                        aria-label="Not helpful"
+                        aria-pressed={helpfulVotes[faq.id] === 'down'}
+                        className={`grid h-8 w-8 place-items-center rounded-md transition-colors ${helpfulVotes[faq.id] === 'down' ? 'bg-s-err/10 text-s-err' : 'text-s-muted hover:bg-s-raised hover:text-s-text'}`}
+                      >
+                        <ThumbsDown className="h-3.5 w-3.5" />
+                      </button>
+                      <span className="ml-auto"><Badge>{faqCategories.find(c => c.id === faq.category)?.name}</Badge></span>
                     </div>
                   </div>
                 )}
-              </div>
-            ))}
-          </div>
+              </li>
+            );
+          })}
+        </ul>
+      )}
 
-          {filteredFaqs.length === 0 && (
-            <div className="text-center py-12">
-              <HelpCircle className="w-16 h-16 mx-auto mb-4 text-s-muted" />
-              <h3 className="text-[16px] font-semibold mb-2">No questions found</h3>
-              <p className="text-s-muted">
-                Try adjusting your search or filter
-              </p>
-            </div>
-          )}
-
-          {/* Still Need Help */}
-          <div className="bg-s-panel border-s-line border mt-12 p-8 rounded-xl text-center">
-            <MessageSquare className="w-12 h-12 mx-auto mb-4 text-s-accent" />
-            <h2 className="text-[20px] tracking-tight font-semibold mb-4">Still have questions?</h2>
-            <p className="text-s-muted mb-6">
-              Our community is here to help you succeed
-            </p>
-            <div className="flex items-center justify-center space-x-4">
-              <a
-                href="https://github.com/nirholas/smart-contract-playground/discussions"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="bg-s-accent text-s-accent-ink px-6 py-3 rounded-lg font-semibold hover:bg-s-accent/90 transition-all flex items-center space-x-2"
-              >
-                <span>Ask on GitHub</span>
-                <ExternalLink className="w-4 h-4" />
-              </a>
-              <Link
-                to="/docs"
-                className="px-6 py-3 border-2 border-s-line rounded-lg font-semibold hover:bg-s-raised transition-all flex items-center space-x-2"
-              >
-                <Book className="w-4 h-4" />
-                <span>Read Documentation</span>
-              </Link>
-            </div>
-          </div>
+      <div className="mt-10 flex flex-col gap-4 rounded-xl border border-s-line bg-s-panel p-5 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <h2 className="text-[15px] font-semibold text-s-text">Still have a question?</h2>
+          <p className="mt-1 text-[13.5px] text-s-muted">Ask in GitHub Discussions, or look through the docs.</p>
+        </div>
+        <div className="flex shrink-0 gap-2">
+          <ButtonLink to="/docs">Read the docs</ButtonLink>
+          <a href="https://github.com/nirholas/smart-contract-playground/discussions" target="_blank" rel="noopener noreferrer" className={buttonClass('primary')}>
+            Ask on GitHub
+          </a>
         </div>
       </div>
     </div>

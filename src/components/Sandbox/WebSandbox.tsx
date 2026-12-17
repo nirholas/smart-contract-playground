@@ -47,7 +47,7 @@ import {
   Info,
   XCircle,
   CheckCircle,
-  Home,
+  ArrowLeft,
   WifiOff
 } from 'lucide-react';
 import { cn } from '@/utils/helpers';
@@ -1172,7 +1172,7 @@ export default function WebSandbox({
     <div 
       ref={containerRef}
       className={cn(
-        "flex flex-col h-screen bg-s-sunken text-s-text overflow-hidden",
+        "flex h-full min-h-[480px] flex-col bg-s-sunken text-s-text overflow-hidden",
         isFullscreen && "fixed inset-0 z-50"
       )}
     >
@@ -1181,11 +1181,12 @@ export default function WebSandbox({
         <header className="flex items-center justify-between px-4 h-12 bg-s-panel border-b border-s-line flex-shrink-0">
           <div className="flex items-center gap-3">
             <Link
-              to="/"
+              to="/ide"
               className="flex items-center gap-1.5 px-2 py-1 text-s-muted hover:text-s-text hover:bg-s-raised rounded transition-colors"
-              title="Back to Home"
+              title="All editors"
+            aria-label="All editors"
             >
-              <Home className="w-4 h-4" />
+              <ArrowLeft className="w-4 h-4" />
             </Link>
             <div className="w-px h-5 bg-s-line" />
             <div className="flex items-center gap-2">

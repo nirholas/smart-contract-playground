@@ -6,6 +6,8 @@
 
 import { FileText, Scale, AlertTriangle, Gavel, Users, Zap, Globe, Calendar, CheckCircle, Shield, Ban, Coins } from 'lucide-react';
 import { useSEO } from '@/hooks/useSEO';
+import { PageHeader } from '@/studio/ui';
+import { buttonClass } from '@/studio/buttonStyles';
 
 export default function TermsPage() {
   useSEO({
@@ -152,92 +154,47 @@ We encourage you to review these terms periodically.`
   ];
 
   return (
-    <div className="min-h-screen bg-s-bg">
-      {/* Header */}
-      <div className="bg-s-panel text-s-text">
-        <div className="max-w-4xl mx-auto px-4 py-16">
-          <div className="flex items-center gap-4 mb-4">
-            <div className="p-3 bg-s-raised rounded-xl">
-              <FileText className="w-8 h-8" />
-            </div>
-            <h1 className="text-[28px] tracking-tight font-semibold">Terms of Service</h1>
-          </div>
-          <p className="text-xl text-s-muted max-w-2xl">
-            Please read these terms carefully before using Smart Contract Playground.
+    <div className="mx-auto max-w-[920px] px-5 pb-20 pt-10 md:px-8">
+      <PageHeader title="Terms of service" description="Please read these terms before using Smart Contract Playground." />
+      <p className="-mt-5 mb-8 text-[12.5px] text-s-muted">Last updated: {lastUpdated}</p>
+
+      <section aria-labelledby="notice" className="mb-4 flex gap-3 rounded-xl border border-s-warn/30 bg-s-warn/10 p-5">
+        <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-s-warn" aria-hidden="true" />
+        <div>
+          <h2 id="notice" className="text-[15px] font-semibold text-s-text">Important: educational purpose only</h2>
+          <p className="mt-1 text-[14px] leading-relaxed text-s-muted">
+            This platform is designed for learning and experimentation. Smart contracts
+            deployed through this platform should be thoroughly tested and audited before
+            any production use. Always use testnets for learning and never deploy untested
+            code to mainnet with real funds.
           </p>
-          <div className="flex items-center gap-2 mt-4 text-s-muted">
-            <Calendar className="w-4 h-4" />
-            <span>Last updated: {lastUpdated}</span>
-          </div>
         </div>
+      </section>
+
+      <div className="divide-y divide-s-line">
+        {sections.map((section) => (
+          <section key={section.title} className="py-7">
+            <h2 className="mb-3 flex items-center gap-2 text-[17px] font-semibold text-s-text">
+              <section.icon className="h-4 w-4 text-s-accent" aria-hidden="true" />
+              {section.title}
+            </h2>
+            <div className="whitespace-pre-line text-[14px] leading-relaxed text-s-muted">{section.content}</div>
+          </section>
+        ))}
       </div>
 
-      {/* Content */}
-      <div className="max-w-4xl mx-auto px-4 py-12">
-        {/* Important Notice */}
-        <div className="mb-12 p-6 bg-s-warn/10 border border-s-warn/30 rounded-xl">
-          <div className="flex items-start gap-4">
-            <AlertTriangle className="w-6 h-6 text-s-warn flex-shrink-0 mt-1" />
-            <div>
-              <h2 className="text-[15px] font-semibold text-s-text mb-2">
-                Important: Educational Purpose Only
-              </h2>
-              <p className="text-s-warn">
-                This platform is designed for learning and experimentation. Smart contracts 
-                deployed through this platform should be thoroughly tested and audited before 
-                any production use. Always use testnets for learning and never deploy untested 
-                code to mainnet with real funds.
-              </p>
-            </div>
-          </div>
-        </div>
+      <p className="mb-6 border-t border-s-line pt-7 text-[14px] text-s-text">
+        By using this platform, you acknowledge that you have read, understood, and agree to be bound by these Terms of Service.
+      </p>
 
-        {/* Sections */}
-        <div className="space-y-6">
-          {sections.map((section, index) => (
-            <div 
-              key={index}
-              className="bg-s-panel rounded-xl border border-s-line overflow-hidden"
-            >
-              <div className="p-6">
-                <div className="flex items-center gap-3 mb-4">
-                  <div className="p-2 bg-s-accent-soft rounded-lg">
-                    <section.icon className="w-5 h-5 text-s-accent" />
-                  </div>
-                  <h2 className="text-[17px] font-semibold">{section.title}</h2>
-                </div>
-                
-                <div className="text-s-muted whitespace-pre-line leading-relaxed">
-                  {section.content}
-                </div>
-              </div>
-            </div>
-          ))}
+      <div className="flex flex-col gap-4 rounded-xl border border-s-line bg-s-panel p-5 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <h2 className="text-[15px] font-semibold text-s-text">Questions about these terms?</h2>
+          <p className="mt-1 text-[13.5px] text-s-muted">Open an issue on GitHub.</p>
         </div>
-
-        {/* Agreement */}
-        <div className="bg-s-panel mt-12 p-6 border border-s-accent/30 rounded-xl text-center">
-          <h3 className="font-semibold text-[15px] mb-2">By Using This Platform</h3>
-          <p className="text-s-muted">
-            You acknowledge that you have read, understood, and agree to be bound by these Terms of Service.
-          </p>
-        </div>
-
-        {/* Contact */}
-        <div className="mt-8 text-center">
-          <p className="text-s-muted mb-4">
-            Questions about these terms? Open an issue on GitHub.
-          </p>
-          <a 
-            href="https://github.com/nirholas/smart-contract-playground/issues"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="bg-s-accent text-s-accent-ink inline-flex items-center gap-2 px-6 py-3 hover:bg-s-accent/90 rounded-lg transition-colors"
-          >
-            <Globe className="w-4 h-4" />
-            Contact on GitHub
-          </a>
-        </div>
+        <a href="https://github.com/nirholas/smart-contract-playground/issues" target="_blank" rel="noopener noreferrer" className={buttonClass('secondary', 'md', 'shrink-0')}>
+          Contact on GitHub
+        </a>
       </div>
     </div>
   );

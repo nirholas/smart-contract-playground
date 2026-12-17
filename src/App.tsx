@@ -22,7 +22,7 @@
  */
 
 import { lazy, Suspense, useEffect } from 'react';
-import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { useThemeStore } from './stores/themeStore';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { PageLoader } from './components/LoadingStates';
@@ -91,12 +91,8 @@ import '@/styles/accessibility.css';
 // Get base path from Vite's configuration
 const basename = import.meta.env.BASE_URL;
 
-// Pages that should be rendered without navbar/footer (full-screen IDEs)
-const fullscreenPaths = ['/ide'];
-
 function AppContent() {
   const { mode } = useThemeStore();
-  const location = useLocation();
   const { applyAccessibilityCSS } = useAccessibilityStore();
   
   // Apply accessibility CSS whenever settings change
@@ -104,25 +100,6 @@ function AppContent() {
     applyAccessibilityCSS();
   }, [applyAccessibilityCSS]);
   
-  // Check if current path should be fullscreen (no navbar/footer)
-  const isFullscreen = fullscreenPaths.some(path => location.pathname.startsWith(path));
-
-  if (isFullscreen) {
-    // Render without navbar and footer
-    return (
-      <div className={`min-h-screen ${mode === 'dark' ? 'dark' : ''}`}>
-        <div className="bg-s-panel text-s-text min-h-screen">
-          <Suspense fallback={<PageLoader message="Loading IDE..." />}>
-            <Routes>
-              <Route path="/ide" element={<SandboxPage />} />
-              <Route path="*" element={<NotFoundPage />} />
-            </Routes>
-          </Suspense>
-        </div>
-      </div>
-    );
-  }
-
   return (
     <div className={mode === 'dark' ? 'dark' : ''}>
       <SkipLink />
@@ -138,6 +115,7 @@ function AppContent() {
             <Route path="/settings" element={<SettingsPage />} />
             <Route path="/import" element={<ImportPage />} />
             <Route path="/example/:exampleId" element={<ExamplePage />} />
+            <Route path="/ide" element={<SandboxPage />} />
             <Route path="/playground" element={<ContractPlayground />} />
             <Route path="/sandbox" element={<InteractiveSandbox />} />
             <Route path="/sandbox/:shareId" element={<InteractiveSandbox />} />

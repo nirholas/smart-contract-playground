@@ -5,9 +5,19 @@
  */
 
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
-import { ArrowLeft, Globe, Sparkles } from 'lucide-react';
 import CrossChainDreamWeaver from '@/components/Innovation/CrossChainDreamWeaver';
+import { DemoLayout } from './DemoLayout';
+
+const CHAINS: [string, number][] = [
+  ['Ethereum', 1],
+  ['Polygon', 137],
+  ['BSC', 56],
+  ['Arbitrum', 42161],
+  ['Optimism', 10],
+  ['Avalanche', 43114],
+  ['Base', 8453],
+  ['zkSync', 324],
+];
 
 const DEFAULT_CODE = `// SPDX-License-Identifier: MIT
 pragma solidity ^0.8.19;
@@ -75,144 +85,29 @@ export default function CrossChainDreamWeaverPage() {
   };
 
   return (
-    <div className="min-h-screen bg-s-bg">
-      {/* Header */}
-      <div className="bg-s-panel text-s-text">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-          <Link 
-            to="/innovation" 
-            className="inline-flex items-center gap-2 text-s-muted hover:text-s-text mb-4 transition-colors"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            Back to Innovation Hub
-          </Link>
-          <div className="flex items-center gap-4">
-            <div className="p-3 bg-s-raised rounded-xl">
-              <Globe className="w-8 h-8" />
-            </div>
-            <div>
-              <h1 className="text-[28px] tracking-tight font-semibold flex items-center gap-2">
-                Cross-Chain Dream Weaver
-                <Sparkles className="w-6 h-6 text-s-warn" />
-              </h1>
-              <p className="text-s-muted mt-1">
-                Simulated multi-chain rollout across 8 networks. Cost figures are illustrative and no transactions are sent.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Main Content */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          {/* Code Editor */}
-          <div className="bg-s-panel rounded-xl overflow-hidden">
-            <div className="border-b border-s-line px-4 py-3">
-              <h2 className="font-semibold text-s-text">Cross-Chain Contract</h2>
-              <p className="text-sm text-s-muted">Deploy this contract across multiple chains</p>
-            </div>
-            <textarea
-              value={code}
-              onChange={(e) => setCode(e.target.value)}
-              className="w-full h-96 p-4 font-mono text-sm bg-s-sunken text-s-text resize-none focus:outline-none"
-              spellCheck={false}
-            />
-          </div>
-
-          {/* Cross-Chain Panel */}
-          <div className="bg-s-panel rounded-xl overflow-hidden">
-            <CrossChainDreamWeaver 
-              onLog={handleLog}
-            />
-          </div>
-        </div>
-
-        {/* Logs */}
-        {logs.length > 0 && (
-          <div className="mt-6 bg-s-panel rounded-xl p-4">
-            <h3 className="font-semibold text-s-text mb-3">Deployment Log</h3>
-            <div className="space-y-2 max-h-48 overflow-y-auto">
-              {logs.slice(-10).reverse().map((log, i) => (
-                <div 
-                  key={i}
-                  className={`text-sm px-3 py-2 rounded ${
-                    log.type === 'error' ? 'bg-s-err/10 text-s-err' :
-                    log.type === 'warning' ? 'bg-s-warn/10 text-s-warn' :
-                    log.type === 'success' ? 'bg-s-ok/10 text-s-ok' :
-                    'bg-s-raised text-s-muted'
-                  }`}
-                >
-                  {log.message}
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {/* Supported Chains */}
-        <div className="mt-8">
-          <h3 className="text-[15px] font-semibold text-s-text mb-4">Supported Chains</h3>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            <div className="bg-s-panel rounded-lg p-4 flex items-center gap-3">
-              <span className="text-2xl">⟠</span>
-              <div>
-                <div className="font-semibold text-s-text">Ethereum</div>
-                <div className="text-xs text-s-muted">Chain ID: 1</div>
+    <DemoLayout
+      title="Cross-Chain Dream Weaver"
+      description="Simulated multi-chain rollout across 8 networks. Cost figures are illustrative and no transactions are sent."
+      codeTitle="Cross-chain contract"
+      codeHint="Deploy this contract across multiple chains"
+      code={code}
+      onCodeChange={setCode}
+      logs={logs}
+      footer={
+        <section aria-labelledby="chains" className="mt-10">
+          <h2 id="chains" className="mb-3 text-[15px] font-semibold text-s-text">Networks in the simulation</h2>
+          <dl className="grid grid-cols-2 gap-3 md:grid-cols-4">
+            {CHAINS.map(([name, id]) => (
+              <div key={id} className="rounded-xl border border-s-line bg-s-panel px-4 py-3">
+                <dt className="text-[14px] font-medium text-s-text">{name}</dt>
+                <dd className="font-mono text-[12px] text-s-muted">{id}</dd>
               </div>
-            </div>
-            <div className="bg-s-panel rounded-lg p-4 flex items-center gap-3">
-              <span className="text-2xl">⬢</span>
-              <div>
-                <div className="font-semibold text-s-text">Polygon</div>
-                <div className="text-xs text-s-muted">Chain ID: 137</div>
-              </div>
-            </div>
-            <div className="bg-s-panel rounded-lg p-4 flex items-center gap-3">
-              <span className="text-2xl">◆</span>
-              <div>
-                <div className="font-semibold text-s-text">BSC</div>
-                <div className="text-xs text-s-muted">Chain ID: 56</div>
-              </div>
-            </div>
-            <div className="bg-s-panel rounded-lg p-4 flex items-center gap-3">
-              <span className="text-2xl">◉</span>
-              <div>
-                <div className="font-semibold text-s-text">Arbitrum</div>
-                <div className="text-xs text-s-muted">Chain ID: 42161</div>
-              </div>
-            </div>
-            <div className="bg-s-panel rounded-lg p-4 flex items-center gap-3">
-              <span className="text-2xl">⬡</span>
-              <div>
-                <div className="font-semibold text-s-text">Optimism</div>
-                <div className="text-xs text-s-muted">Chain ID: 10</div>
-              </div>
-            </div>
-            <div className="bg-s-panel rounded-lg p-4 flex items-center gap-3">
-              <span className="text-2xl">❄️</span>
-              <div>
-                <div className="font-semibold text-s-text">Avalanche</div>
-                <div className="text-xs text-s-muted">Chain ID: 43114</div>
-              </div>
-            </div>
-            <div className="bg-s-panel rounded-lg p-4 flex items-center gap-3">
-              <span className="text-2xl">🔷</span>
-              <div>
-                <div className="font-semibold text-s-text">Base</div>
-                <div className="text-xs text-s-muted">Chain ID: 8453</div>
-              </div>
-            </div>
-            <div className="bg-s-panel rounded-lg p-4 flex items-center gap-3">
-              <span className="text-2xl">⚡</span>
-              <div>
-                <div className="font-semibold text-s-text">zkSync</div>
-                <div className="text-xs text-s-muted">Chain ID: 324</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+            ))}
+          </dl>
+        </section>
+      }
+    >
+      <CrossChainDreamWeaver onLog={handleLog} />
+    </DemoLayout>
   );
 }

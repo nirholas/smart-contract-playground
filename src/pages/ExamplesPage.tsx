@@ -7,19 +7,19 @@
 import { useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { useSEO } from '@/hooks/useSEO';
+import { Badge, Button, ButtonLink, EmptyState, PageHeader, Segmented, TextInput } from '@/studio/ui';
 import { 
   Search, 
   Wallet, 
   FileCode, 
   Coins, 
   Image, 
+  ArrowRight,
   ArrowRightLeft,
   Brain,
   Sparkles,
-  Filter,
   Grid3X3,
   List,
-  ExternalLink,
   Play,
   Code2
 } from 'lucide-react';
@@ -187,9 +187,9 @@ const categories = [
 
 const difficulties = [
   { id: 'all', label: 'All Levels' },
-  { id: 'beginner', label: 'Beginner', color: 'green' },
-  { id: 'intermediate', label: 'Intermediate', color: 'yellow' },
-  { id: 'advanced', label: 'Advanced', color: 'red' }
+  { id: 'beginner', label: 'Beginner' },
+  { id: 'intermediate', label: 'Intermediate' },
+  { id: 'advanced', label: 'Advanced' }
 ];
 
 export default function ExamplesPage() {
@@ -222,250 +222,127 @@ export default function ExamplesPage() {
     });
   }, [searchQuery, selectedCategory, selectedDifficulty]);
 
-  const getDifficultyColor = (difficulty: string) => {
-    switch (difficulty) {
-      case 'beginner': return 'bg-s-ok/10 text-s-ok';
-      case 'intermediate': return 'bg-s-warn/10 text-s-warn';
-      case 'advanced': return 'bg-s-err/10 text-s-err';
-      default: return 'bg-s-raised text-s-muted';
-    }
-  };
-
-  const getCategoryColor = (category: string) => {
-    switch (category) {
-      case 'web3': return '';
-      case 'defi': return '';
-      case 'nft': return '';
-      case 'ai': return '';
-      default: return '';
-    }
+  const clearFilters = () => {
+    setSearchQuery('');
+    setSelectedCategory('all');
+    setSelectedDifficulty('all');
   };
 
   return (
-    <div className="min-h-screen bg-s-bg">
-      {/* Hero */}
-      <div className="bg-s-panel text-s-text">
-        <div className="max-w-7xl mx-auto px-4 py-16">
-          <div className="flex items-center gap-4 mb-4">
-            <div className="p-3 bg-s-raised rounded-xl">
-              <Code2 className="w-8 h-8" />
-            </div>
-            <h1 className="text-[28px] tracking-tight font-semibold">Code Examples</h1>
-          </div>
-          <p className="text-xl text-s-muted max-w-2xl mb-8">
-            Learn Web3 development with interactive, runnable examples. 
-            Each example includes editable code and live preview.
-          </p>
+    <div className="mx-auto max-w-[1080px] px-5 pb-20 pt-10 md:px-8">
+      <PageHeader
+        title="Examples"
+        description="Runnable Web3 examples with editable code and a live preview."
+        actions={
+          <ButtonLink to="/sandbox" variant="primary">
+            <Play className="h-4 w-4" />
+            Open sandbox
+          </ButtonLink>
+        }
+      />
 
-          {/* Search */}
-          <div className="relative max-w-xl">
-            <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 w-5 h-5 text-s-faint" />
-            <input
-              type="text"
-              placeholder="Search examples..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-12 pr-4 py-3 bg-s-raised border border-s-line rounded-xl text-s-text placeholder-s-faint focus:outline-none focus:ring-2 focus:ring-s-accent/25"
-            />
-          </div>
+      <div className="mb-3 flex flex-col gap-3 sm:flex-row">
+        <div className="relative flex-1">
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-s-faint" aria-hidden="true" />
+          <TextInput
+            type="search"
+            aria-label="Search examples"
+            placeholder="Search examples"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            className="pl-9"
+          />
         </div>
-      </div>
-
-      {/* Filters */}
-      <div className="border-b border-s-line bg-s-panel sticky top-16 z-10">
-        <div className="max-w-7xl mx-auto px-4 py-4">
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            {/* Categories */}
-            <div className="flex items-center gap-2 overflow-x-auto">
-              {categories.map(cat => (
-                <button
-                  key={cat.id}
-                  onClick={() => setSelectedCategory(cat.id)}
-                  className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors ${
-                    selectedCategory === cat.id
-                      ? 'bg-s-accent-soft text-s-accent'
-                      : 'bg-s-raised text-s-muted hover:bg-s-line'
-                  }`}
-                >
-                  <cat.icon className="w-4 h-4" />
-                  {cat.label}
-                </button>
-              ))}
-            </div>
-
-            {/* Right side controls */}
-            <div className="flex items-center gap-4">
-              {/* Difficulty filter */}
-              <div className="flex items-center gap-2">
-                <Filter className="w-4 h-4 text-s-muted" />
-                <select
-                  value={selectedDifficulty}
-                  onChange={(e) => setSelectedDifficulty(e.target.value)}
-                  className="bg-s-raised border-none rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-s-accent/25"
-                >
-                  {difficulties.map(diff => (
-                    <option key={diff.id} value={diff.id}>{diff.label}</option>
-                  ))}
-                </select>
-              </div>
-
-              {/* View toggle */}
-              <div className="flex items-center bg-s-raised rounded-lg p-1">
-                <button
-                  onClick={() => setViewMode('grid')}
-                  className={`p-2 rounded ${viewMode === 'grid' ? 'bg-s-panel' : ''}`}
-                >
-                  <Grid3X3 className="w-4 h-4" />
-                </button>
-                <button
-                  onClick={() => setViewMode('list')}
-                  className={`p-2 rounded ${viewMode === 'list' ? 'bg-s-panel' : ''}`}
-                >
-                  <List className="w-4 h-4" />
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Examples Grid */}
-      <div className="max-w-7xl mx-auto px-4 py-8">
-        {/* Results count */}
-        <p className="text-sm text-s-muted mb-6">
-          Showing {filteredExamples.length} of {examples.length} examples
-        </p>
-
-        {filteredExamples.length === 0 ? (
-          <div className="text-center py-16">
-            <Search className="w-12 h-12 mx-auto text-s-muted mb-4" />
-            <h3 className="text-[15px] font-semibold text-s-muted mb-2">
-              No examples found
-            </h3>
-            <p className="text-s-muted">
-              Try adjusting your search or filters
-            </p>
-          </div>
-        ) : viewMode === 'grid' ? (
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filteredExamples.map(example => (
-              <Link
-                key={example.id}
-                to={`/example/${example.id}`}
-                className="group bg-s-panel rounded-xl border border-s-line overflow-hidden hover:border-s-accent/30 transition-all"
-              >
-                {/* Card Header with gradient */}
-                <div className={`bg-s-accent h-2 ${getCategoryColor(example.category)}`} />
-                
-                <div className="p-6">
-                  <div className="flex items-start justify-between mb-4">
-                    <div className={`bg-s-accent-soft text-s-accent p-3 rounded-xl ${getCategoryColor(example.category)} text-s-text`}>
-                      <example.icon className="w-6 h-6" />
-                    </div>
-                    <span className={`px-2 py-1 rounded-full text-xs font-medium ${getDifficultyColor(example.difficulty)}`}>
-                      {example.difficulty}
-                    </span>
-                  </div>
-
-                  <h3 className="text-[15px] font-semibold mb-2 group-hover:text-s-accent transition-colors">
-                    {example.title}
-                  </h3>
-                  <p className="text-s-muted text-sm mb-4">
-                    {example.description}
-                  </p>
-
-                  <div className="flex flex-wrap gap-2">
-                    {example.tags.map(tag => (
-                      <span 
-                        key={tag}
-                        className="px-2 py-1 bg-s-raised text-s-muted rounded text-xs"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-
-                  <div className="mt-4 pt-4 border-t border-s-line flex items-center justify-between">
-                    <span className="text-sm text-s-muted flex items-center gap-1">
-                      <Play className="w-4 h-4" />
-                      Interactive Demo
-                    </span>
-                    <ExternalLink className="w-4 h-4 text-s-faint group-hover:text-s-accent transition-colors" />
-                  </div>
-                </div>
-              </Link>
+        <div className="flex gap-3">
+          <select
+            aria-label="Level"
+            value={selectedDifficulty}
+            onChange={(e) => setSelectedDifficulty(e.target.value)}
+            className="h-9 flex-1 rounded-lg border border-s-line bg-s-panel px-3 text-sm text-s-text hover:border-s-line-strong sm:flex-none"
+          >
+            {difficulties.map(diff => (
+              <option key={diff.id} value={diff.id}>{diff.label}</option>
             ))}
-          </div>
-        ) : (
-          <div className="space-y-4">
-            {filteredExamples.map(example => (
-              <Link
-                key={example.id}
-                to={`/example/${example.id}`}
-                className="group flex items-center gap-6 bg-s-panel rounded-xl border border-s-line p-4 hover:border-s-accent/30 transition-all"
-              >
-                <div className={`bg-s-accent-soft text-s-accent p-3 rounded-xl ${getCategoryColor(example.category)} text-s-text flex-shrink-0`}>
-                  <example.icon className="w-6 h-6" />
-                </div>
-                
-                <div className="flex-1 min-w-0">
-                  <div className="flex items-center gap-3 mb-1">
-                    <h3 className="font-semibold group-hover:text-s-accent transition-colors">
-                      {example.title}
-                    </h3>
-                    <span className={`px-2 py-0.5 rounded-full text-xs font-medium ${getDifficultyColor(example.difficulty)}`}>
-                      {example.difficulty}
-                    </span>
-                  </div>
-                  <p className="text-s-muted text-sm truncate">
-                    {example.description}
-                  </p>
-                </div>
-
-                <div className="flex items-center gap-2 flex-shrink-0">
-                  {example.tags.slice(0, 2).map(tag => (
-                    <span 
-                      key={tag}
-                      className="px-2 py-1 bg-s-raised text-s-muted rounded text-xs"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                  <ExternalLink className="w-4 h-4 text-s-faint group-hover:text-s-accent transition-colors ml-2" />
-                </div>
-              </Link>
-            ))}
-          </div>
-        )}
-      </div>
-
-      {/* CTA Section */}
-      <div className="bg-s-panel text-s-text py-16">
-        <div className="max-w-4xl mx-auto px-4 text-center">
-          <Sparkles className="w-12 h-12 mx-auto mb-4" />
-          <h2 className="text-[20px] tracking-tight font-semibold mb-4">Ready to Build?</h2>
-          <p className="text-xl text-s-muted mb-8 max-w-2xl mx-auto">
-            Take your skills to the next level in our interactive sandbox where you can 
-            write, compile, and deploy your own smart contracts.
-          </p>
-          <div className="flex flex-wrap justify-center gap-4">
-            <Link
-              to="/sandbox"
-              className="bg-s-accent text-s-accent-ink inline-flex items-center gap-2 px-6 py-3 font-semibold rounded-lg hover:bg-s-accent/90 transition-colors"
-            >
-              <Play className="w-5 h-5" />
-              Open Sandbox
-            </Link>
-            <Link
-              to="/tutorials"
-              className="inline-flex items-center gap-2 px-6 py-3 bg-s-raised text-s-text font-semibold rounded-lg hover:bg-s-line transition-colors"
-            >
-              <Code2 className="w-5 h-5" />
-              View Tutorials
-            </Link>
-          </div>
+          </select>
+          <Segmented
+            label="View"
+            value={viewMode}
+            onChange={setViewMode}
+            options={[
+              { value: 'grid', label: <Grid3X3 className="h-4 w-4" aria-label="Grid" /> },
+              { value: 'list', label: <List className="h-4 w-4" aria-label="List" /> },
+            ]}
+          />
         </div>
       </div>
+
+      <div className="mb-6 flex flex-wrap gap-1.5" role="group" aria-label="Category">
+        {categories.map(cat => (
+          <button
+            key={cat.id}
+            type="button"
+            aria-pressed={selectedCategory === cat.id}
+            onClick={() => setSelectedCategory(cat.id)}
+            className={`inline-flex h-8 items-center gap-1.5 rounded-lg border px-2.5 text-[13px] font-medium transition-colors ${
+              selectedCategory === cat.id
+                ? 'border-s-accent/30 bg-s-accent-soft text-s-accent'
+                : 'border-s-line bg-s-panel text-s-muted hover:bg-s-raised hover:text-s-text'
+            }`}
+          >
+            <cat.icon className="h-3.5 w-3.5" aria-hidden="true" />
+            {cat.label}
+          </button>
+        ))}
+      </div>
+
+      <p className="mb-3 text-[13px] text-s-muted" aria-live="polite">
+        {filteredExamples.length} of {examples.length} examples
+      </p>
+
+      {filteredExamples.length === 0 ? (
+        <EmptyState
+          icon={<Search className="h-5 w-5" />}
+          title="No examples match"
+          body="Try a shorter search, or clear the category and level filters."
+          action={<Button onClick={clearFilters}>Clear filters</Button>}
+        />
+      ) : viewMode === 'grid' ? (
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {filteredExamples.map(example => (
+            <Link
+              key={example.id}
+              to={`/example/${example.id}`}
+              className="group flex flex-col rounded-xl border border-s-line bg-s-panel p-4 transition-colors hover:border-s-line-strong hover:bg-s-raised/60"
+            >
+              <div className="mb-3 flex items-start justify-between">
+                <span className="grid h-9 w-9 place-items-center rounded-lg bg-s-accent-soft text-s-accent">
+                  <example.icon className="h-4 w-4" aria-hidden="true" />
+                </span>
+                <Badge>{example.difficulty}</Badge>
+              </div>
+              <h2 className="text-[14px] font-medium text-s-text">{example.title}</h2>
+              <p className="mt-1 flex-1 text-[13px] text-s-muted">{example.description}</p>
+              <p className="mt-3 text-[12px] text-s-muted">{example.tags.join(' · ')}</p>
+            </Link>
+          ))}
+        </div>
+      ) : (
+        <ul className="divide-y divide-s-line overflow-hidden rounded-xl border border-s-line bg-s-panel">
+          {filteredExamples.map(example => (
+            <li key={example.id}>
+              <Link to={`/example/${example.id}`} className="flex items-center gap-4 px-4 py-3 transition-colors hover:bg-s-raised/60">
+                <example.icon className="h-4 w-4 shrink-0 text-s-faint" aria-hidden="true" />
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate text-[14px] font-medium text-s-text">{example.title}</span>
+                  <span className="block truncate text-[12.5px] text-s-muted">{example.description}</span>
+                </span>
+                <Badge className="hidden sm:inline-flex">{example.difficulty}</Badge>
+                <ArrowRight className="h-4 w-4 shrink-0 text-s-faint" aria-hidden="true" />
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
   );
 }

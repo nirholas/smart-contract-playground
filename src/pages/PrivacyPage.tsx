@@ -4,8 +4,10 @@
  * 💫 The journey of a thousand apps begins with a single line 🛤️
  */
 
-import { Shield, Eye, Database, Lock, UserCheck, Globe, Mail, Calendar } from 'lucide-react';
+import { Shield, Eye, Database, Lock, UserCheck, Globe, Check } from 'lucide-react';
 import { useSEO } from '@/hooks/useSEO';
+import { PageHeader } from '@/studio/ui';
+import { buttonClass } from '@/studio/buttonStyles';
 
 interface ContentBlock {
   subtitle?: string;
@@ -120,139 +122,53 @@ export default function PrivacyPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-s-bg">
-      {/* Header */}
-      <div className="bg-s-panel text-s-text">
-        <div className="max-w-4xl mx-auto px-4 py-16">
-          <div className="flex items-center gap-4 mb-4">
-            <div className="p-3 bg-s-raised rounded-xl">
-              <Shield className="w-8 h-8" />
+    <div className="mx-auto max-w-[920px] px-5 pb-20 pt-10 md:px-8">
+      <PageHeader title="Privacy policy" description="What the playground stores, where it stays and what it never asks for." />
+      <p className="-mt-5 mb-8 text-[12.5px] text-s-muted">Last updated: {lastUpdated}</p>
+
+      <section aria-labelledby="glance" className="mb-4 rounded-xl border border-s-line bg-s-panel p-5">
+        <h2 id="glance" className="mb-3 text-[15px] font-semibold text-s-text">Privacy at a glance</h2>
+        <ul className="grid gap-2 text-[13.5px] text-s-muted sm:grid-cols-2 md:grid-cols-3">
+          {['No account required', 'Code stays in your browser', 'No private keys stored', 'No data selling', 'Minimal analytics', 'Public source code'].map((point) => (
+            <li key={point} className="flex items-center gap-2">
+              <Check className="h-3.5 w-3.5 shrink-0 text-s-ok" aria-hidden="true" />
+              {point}
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <div className="divide-y divide-s-line">
+        {sections.map((section) => (
+          <section key={section.title} className="py-7">
+            <h2 className="mb-3 flex items-center gap-2 text-[17px] font-semibold text-s-text">
+              <section.icon className="h-4 w-4 text-s-accent" aria-hidden="true" />
+              {section.title}
+            </h2>
+            <div className="space-y-4">
+              {section.content.map((block, i) => (
+                <div key={i}>
+                  {block.subtitle && <h3 className="mb-1.5 text-[14px] font-medium text-s-text">{block.subtitle}</h3>}
+                  <ul className="list-disc space-y-1.5 pl-4 text-[14px] leading-relaxed text-s-muted marker:text-s-faint">
+                    {block.items.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
             </div>
-            <h1 className="text-[28px] tracking-tight font-semibold">Privacy Policy</h1>
-          </div>
-          <p className="text-xl text-s-muted max-w-2xl">
-            Your privacy matters. We're committed to transparency about how we handle your data.
-          </p>
-          <div className="flex items-center gap-2 mt-4 text-s-muted">
-            <Calendar className="w-4 h-4" />
-            <span>Last updated: {lastUpdated}</span>
-          </div>
-        </div>
+          </section>
+        ))}
       </div>
 
-      {/* Content */}
-      <div className="max-w-4xl mx-auto px-4 py-12">
-        {/* Quick Summary */}
-        <div className="bg-s-panel mb-12 p-6 border border-s-ok/30 rounded-xl">
-          <h2 className="text-[17px] font-semibold mb-4 text-s-text">
-            🔒 Privacy at a Glance
-          </h2>
-          <div className="grid md:grid-cols-3 gap-4 text-sm">
-            <div className="flex items-start gap-2">
-              <span className="text-s-ok">✓</span>
-              <span className="text-s-muted">No account required</span>
-            </div>
-            <div className="flex items-start gap-2">
-              <span className="text-s-ok">✓</span>
-              <span className="text-s-muted">Code stays in your browser</span>
-            </div>
-            <div className="flex items-start gap-2">
-              <span className="text-s-ok">✓</span>
-              <span className="text-s-muted">No private keys stored</span>
-            </div>
-            <div className="flex items-start gap-2">
-              <span className="text-s-ok">✓</span>
-              <span className="text-s-muted">No data selling</span>
-            </div>
-            <div className="flex items-start gap-2">
-              <span className="text-s-ok">✓</span>
-              <span className="text-s-muted">Minimal analytics</span>
-            </div>
-            <div className="flex items-start gap-2">
-              <span className="text-s-ok">✓</span>
-              <span className="text-s-muted">Public source code</span>
-            </div>
-          </div>
+      <div className="flex flex-col gap-4 rounded-xl border border-s-line bg-s-panel p-5 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <h2 className="text-[15px] font-semibold text-s-text">Questions about privacy?</h2>
+          <p className="mt-1 text-[13.5px] text-s-muted">Open an issue on GitHub. The source code is public, so you can check how data is handled.</p>
         </div>
-
-        {/* Sections */}
-        <div className="space-y-8">
-          {sections.map((section, index) => (
-            <div 
-              key={index}
-              className="bg-s-panel rounded-xl border border-s-line overflow-hidden"
-            >
-              <div className="p-6">
-                <div className="flex items-center gap-3 mb-4">
-                  <div className="p-2 bg-s-accent-soft rounded-lg">
-                    <section.icon className="w-5 h-5 text-s-accent" />
-                  </div>
-                  <h2 className="text-[17px] font-semibold">{section.title}</h2>
-                </div>
-                
-                <div className="space-y-4">
-                  {section.content.map((block, blockIndex) => (
-                    <div key={blockIndex}>
-                      {block.subtitle && (
-                        <h3 className="font-semibold text-s-muted mb-2">
-                          {block.subtitle}
-                        </h3>
-                      )}
-                      <ul className="space-y-2">
-                        {block.items.map((item, itemIndex) => (
-                          <li 
-                            key={itemIndex}
-                            className="flex items-start gap-2 text-s-muted"
-                          >
-                            <span className="text-s-accent mt-1">•</span>
-                            <span>{item}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        {/* Contact */}
-        <div className="mt-12 p-6 bg-s-raised rounded-xl">
-          <div className="flex items-start gap-4">
-            <Mail className="w-6 h-6 text-s-accent mt-1" />
-            <div>
-              <h3 className="font-semibold text-[15px] mb-2">Questions About Privacy?</h3>
-              <p className="text-s-muted mb-4">
-                If you have any questions about this Privacy Policy or how we handle your data, 
-                please reach out.
-              </p>
-              <a 
-                href="https://github.com/nirholas/smart-contract-playground/issues"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="bg-s-accent text-s-accent-ink inline-flex items-center gap-2 px-4 py-2 hover:bg-s-accent/90 rounded-lg transition-colors"
-              >
-                Contact Us on GitHub
-              </a>
-            </div>
-          </div>
-        </div>
-
-        {/* Open Source Note */}
-        <div className="mt-8 text-center text-sm text-s-muted">
-          <p>
-            The source code of Smart Contract Playground is public. You can review it at{' '}
-            <a 
-              href="https://github.com/nirholas/smart-contract-playground"
-              className="text-s-accent hover:underline"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              github.com/nirholas/smart-contract-playground
-            </a>
-          </p>
-        </div>
+        <a href="https://github.com/nirholas/smart-contract-playground/issues" target="_blank" rel="noopener noreferrer" className={buttonClass('secondary', 'md', 'shrink-0')}>
+          Contact on GitHub
+        </a>
       </div>
     </div>
   );

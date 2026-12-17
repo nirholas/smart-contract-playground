@@ -1,7 +1,7 @@
 /**
  * The studio frame: a left sidebar with navigation, saved projects, the
  * setup checklist and live status, and the page on the right. On small
- * screens the sidebar becomes a drawer. Workspaces and guides collapse it to
+ * screens the sidebar becomes a drawer. Workspaces, editors and guides collapse it to
  * icons so the editor gets the room.
  */
 
@@ -337,11 +337,12 @@ function Sidebar({ compact, onNavigate, onToggleCompact }: { compact: boolean; o
   );
 }
 
-const FOCUS_PREFIXES = ['/contracts/', '/workspace/', '/guides/'];
+const FOCUS_PREFIXES = ['/contracts/', '/workspace/', '/guides/', '/playground', '/learn', '/sandbox'];
 
 export function AppShell({ children }: { children: ReactNode }) {
   const location = useLocation();
-  const focusRoute = FOCUS_PREFIXES.some((p) => location.pathname.startsWith(p));
+  const focusRoute =
+    FOCUS_PREFIXES.some((p) => location.pathname.startsWith(p)) || (location.pathname === '/ide' && location.search.includes('type='));
   const [userCompact, setUserCompact] = useState<boolean | null>(null);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const compact = userCompact ?? focusRoute;

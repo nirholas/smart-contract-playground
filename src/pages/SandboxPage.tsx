@@ -4,14 +4,29 @@
  * 💫 You're doing incredible things 🎯
  */
 
-import { useState } from 'react';
 import { useSearchParams, Link } from 'react-router-dom';
+import { ArrowRight, FileCode, Globe } from 'lucide-react';
 import { useSEO } from '@/hooks/useSEO';
 import WebSandbox from '@/components/Sandbox/WebSandbox';
 import SoliditySandbox from '@/components/Sandbox/SoliditySandbox';
-import { FileCode, Sparkles, Zap, Globe, ArrowRight, Home } from 'lucide-react';
+import { PageHeader } from '@/studio/ui';
 
-type SandboxType = 'web' | 'solidity' | null;
+const SANDBOXES = [
+  {
+    type: 'solidity',
+    title: 'Solidity IDE',
+    icon: FileCode,
+    description: 'Write contracts, compile them with solc and deploy to the in-browser EVM or through your wallet.',
+    features: ['Choice of compiler version', 'Deploy to the browser EVM, a testnet or mainnet', 'Call functions and read results', 'Transaction history with gas', 'ABI and bytecode export'],
+  },
+  {
+    type: 'web',
+    title: 'Web sandbox',
+    icon: Globe,
+    description: 'Build a page or a dApp frontend with several files and a live preview.',
+    features: ['HTML, CSS, JavaScript and TypeScript', 'React and Vue', 'Python with Pyodide', 'Console output next to the preview', 'Export and share projects'],
+  },
+];
 
 export default function SandboxPage() {
   useSEO({
@@ -20,202 +35,37 @@ export default function SandboxPage() {
     path: '/ide'
   });
 
-  const [searchParams, setSearchParams] = useSearchParams();
-  const typeParam = searchParams.get('type');
-  const [selectedType, setSelectedType] = useState<SandboxType>(
-    typeParam === 'web' || typeParam === 'solidity' ? typeParam : null
-  );
+  const [searchParams] = useSearchParams();
+  const type = searchParams.get('type');
 
-  const selectType = (type: SandboxType) => {
-    setSelectedType(type);
-    if (type) {
-      setSearchParams({ type });
-    }
-  };
+  if (type === 'web') return <WebSandbox />;
+  if (type === 'solidity') return <SoliditySandbox />;
 
-  // If a type is selected, show that sandbox
-  if (selectedType === 'web') {
-    return <WebSandbox />;
-  }
-
-  if (selectedType === 'solidity') {
-    return <SoliditySandbox />;
-  }
-
-  // Otherwise, show the selection screen
   return (
-    <div className="bg-s-bg min-h-screen text-s-text">
-      {/* Navigation Header */}
-      <header className="fixed top-0 left-0 right-0 z-50 flex items-center h-12 px-4 bg-s-sunken border-b border-s-line">
-        <Link
-          to="/"
-          className="flex items-center gap-2 px-3 py-1.5 text-s-muted hover:text-s-text hover:bg-s-raised rounded-lg transition-colors"
-        >
-          <Home className="w-4 h-4" />
-          <span className="text-sm font-medium">Home</span>
-        </Link>
-        <div className="ml-4 flex items-center gap-2">
-          <Zap className="w-4 h-4 text-s-accent" />
-          <span className="text-sm font-medium text-s-text">Unified IDE</span>
-        </div>
-      </header>
-
-      {/* Background Effects */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-1/4 left-1/4 w-[600px] h-[600px] bg-s-accent-soft rounded-full blur-3xl" />
-        <div className="absolute bottom-1/4 right-1/4 w-[500px] h-[500px] bg-s-accent-soft rounded-full blur-3xl" />
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,#4f4f4f2e_1px,transparent_1px),linear-gradient(to_bottom,#4f4f4f2e_1px,transparent_1px)] bg-[size:14px_24px]" />
-      </div>
-
-      <div className="relative z-10 flex flex-col items-center justify-center min-h-screen px-4 py-20">
-        {/* Header */}
-        <div className="text-center mb-16 max-w-3xl">
-          <div className="inline-flex items-center gap-2 px-4 py-2 bg-s-accent-soft text-s-accent rounded-full text-sm font-medium mb-6">
-            <Sparkles className="w-4 h-4" />
-            <span>Premium Development Environment</span>
-          </div>
-          
-          <h1 className="text-[28px] tracking-tight font-semibold mb-6">
-            <span className="text-s-text">
-              Code Sandbox
+    <div className="mx-auto max-w-[1080px] px-5 pb-20 pt-10 md:px-8">
+      <PageHeader title="Full IDE" description="Pick an editor. Both run in this tab, with nothing to install." />
+      <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+        {SANDBOXES.map(({ type: target, title, icon: Icon, description, features }) => (
+          <Link
+            key={target}
+            to={`/ide?type=${target}`}
+            className="group flex flex-col rounded-xl border border-s-line bg-s-panel p-5 transition-colors hover:border-s-line-strong hover:bg-s-raised/60"
+          >
+            <span className="mb-3 flex items-center gap-3">
+              <span className="grid h-9 w-9 place-items-center rounded-lg bg-s-accent-soft text-s-accent">
+                <Icon className="h-4 w-4" aria-hidden="true" />
+              </span>
+              <h2 className="flex-1 text-[17px] font-semibold text-s-text">{title}</h2>
+              <ArrowRight className="h-4 w-4 text-s-faint transition-colors group-hover:text-s-accent" aria-hidden="true" />
             </span>
-          </h1>
-          
-          <p className="text-xl text-s-muted max-w-2xl mx-auto">
-            Write, compile, deploy and test code in your browser, with a live preview
-            for web projects and a Solidity IDE for contracts.
-          </p>
-        </div>
-
-        {/* Sandbox Options */}
-        <div className="grid md:grid-cols-2 gap-8 max-w-5xl w-full">
-          {/* Web Sandbox */}
-          <button
-            onClick={() => selectType('web')}
-            className="group relative bg-s-panel border border-s-line rounded-xl p-8 text-left hover:border-s-accent/30 hover:bg-s-raised transition-all duration-300 overflow-hidden"
-          >
-            {/* Glow Effect */}
-            <div className="bg-s-panel absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity" />
-            
-            {/* Icon */}
-            <div className="relative mb-6">
-              <div className="bg-s-accent-soft text-s-accent w-16 h-16 rounded-xl flex items-center justify-center transition-transform">
-                <Globe className="w-8 h-8 text-s-accent" />
-              </div>
-            </div>
-            
-            {/* Content */}
-            <div className="relative">
-              <h2 className="text-[20px] tracking-tight font-semibold mb-3 group-hover:text-s-accent transition-colors">
-                Web Sandbox
-              </h2>
-              <p className="text-s-muted mb-6">
-                Build web applications with HTML, CSS, JavaScript, React, Vue, Python, and more.
-                Real-time preview with hot reloading.
-              </p>
-              
-              {/* Features */}
-              <div className="space-y-2 mb-6">
-                {[
-                  'Multi-file project support',
-                  'Live preview with hot reload',
-                  'React & Vue support',
-                  'Python execution (Pyodide)',
-                  'Console & DevTools',
-                  'Export & share projects'
-                ].map((feature, i) => (
-                  <div key={i} className="flex items-center gap-2 text-sm text-s-muted">
-                    <Zap className="w-4 h-4 text-s-accent" />
-                    <span>{feature}</span>
-                  </div>
-                ))}
-              </div>
-              
-              {/* Languages */}
-              <div className="flex flex-wrap gap-2">
-                {['HTML', 'CSS', 'JS', 'React', 'Vue', 'Python'].map(lang => (
-                  <span
-                    key={lang}
-                    className="px-2 py-1 bg-s-raised text-s-muted text-xs rounded-md"
-                  >
-                    {lang}
-                  </span>
-                ))}
-              </div>
-            </div>
-            
-            {/* Arrow */}
-            <div className="absolute bottom-8 right-8 opacity-0 group-hover:opacity-100 transform translate-x-2 group-hover:translate-x-0 transition-all">
-              <ArrowRight className="w-6 h-6 text-s-accent" />
-            </div>
-          </button>
-
-          {/* Solidity Sandbox */}
-          <button
-            onClick={() => selectType('solidity')}
-            className="group relative bg-s-panel border border-s-line rounded-xl p-8 text-left hover:border-s-accent/30 hover:bg-s-raised transition-all duration-300 overflow-hidden"
-          >
-            {/* Glow Effect */}
-            <div className="bg-s-panel absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity" />
-            
-            {/* Icon */}
-            <div className="relative mb-6">
-              <div className="bg-s-accent-soft text-s-accent w-16 h-16 rounded-xl flex items-center justify-center transition-transform">
-                <FileCode className="w-8 h-8 text-s-accent" />
-              </div>
-            </div>
-            
-            {/* Content */}
-            <div className="relative">
-              <h2 className="text-[20px] tracking-tight font-semibold mb-3 group-hover:text-s-accent transition-colors">
-                Solidity IDE
-              </h2>
-              <p className="text-s-muted mb-6">
-                Build smart contracts with our professional Solidity development environment.
-                Better than Remix.
-              </p>
-              
-              {/* Features */}
-              <div className="space-y-2 mb-6">
-                {[
-                  'Multiple compiler versions',
-                  'Real-time compilation',
-                  'Deploy to testnet/mainnet',
-                  'Contract interaction UI',
-                  'Transaction history',
-                  'ABI & bytecode export'
-                ].map((feature, i) => (
-                  <div key={i} className="flex items-center gap-2 text-sm text-s-muted">
-                    <Zap className="w-4 h-4 text-s-accent" />
-                    <span>{feature}</span>
-                  </div>
-                ))}
-              </div>
-              
-              {/* Badges */}
-              <div className="flex flex-wrap gap-2">
-                {['Solidity', 'EVM', 'Web3', 'Ethereum', 'Polygon'].map(tag => (
-                  <span
-                    key={tag}
-                    className="px-2 py-1 bg-s-accent-soft text-s-accent text-xs rounded-md"
-                  >
-                    {tag}
-                  </span>
-                ))}
-              </div>
-            </div>
-            
-            {/* Arrow */}
-            <div className="absolute bottom-8 right-8 opacity-0 group-hover:opacity-100 transform translate-x-2 group-hover:translate-x-0 transition-all">
-              <ArrowRight className="w-6 h-6 text-s-accent" />
-            </div>
-          </button>
-        </div>
-
-        {/* Footer */}
-        <div className="mt-20 text-center text-s-muted text-sm">
-          <p>Everything here runs in your browser.</p>
-        </div>
+            <p className="text-[13.5px] text-s-muted">{description}</p>
+            <ul className="mt-4 list-disc space-y-1 pl-4 text-[13px] text-s-muted marker:text-s-faint">
+              {features.map((feature) => (
+                <li key={feature}>{feature}</li>
+              ))}
+            </ul>
+          </Link>
+        ))}
       </div>
     </div>
   );

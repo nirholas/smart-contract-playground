@@ -7,15 +7,14 @@
 /**
  * ChangelogPage.tsx - Version history and release notes
  */
-import { Sparkles, Rocket, Code2, Layers } from 'lucide-react';
 import { useSEO } from '@/hooks/useSEO';
+import { Badge, ButtonLink, PageHeader } from '@/studio/ui';
 
 interface Release {
   version: string;
   date: string;
   highlights: string[];
   tag: 'major' | 'minor' | 'patch';
-  icon: React.JSX.Element;
 }
 
 const releases: Release[] = [
@@ -23,7 +22,6 @@ const releases: Release[] = [
     version: 'v2.0.0',
     date: 'December 2026',
     tag: 'major',
-    icon: <Rocket className="w-5 h-5" />,
     highlights: [
       'Contracts: 59 real open source Solidity repositories, each pinned to a commit, that you can open, build, deploy and call',
       'A workspace with Build, Deploy and Interact stages, a console and an AI assistant that proposes edits as a diff',
@@ -36,7 +34,6 @@ const releases: Release[] = [
     version: 'v1.7.0',
     date: 'December 2026',
     tag: 'minor',
-    icon: <Sparkles className="w-5 h-5" />,
     highlights: [
       'AI Contract Playground: describe a contract, Workers AI writes it, solc compiles it, compile errors are fixed automatically',
       'Deploy & test in IDE opens generated contracts in the Solidity IDE',
@@ -49,7 +46,6 @@ const releases: Release[] = [
     version: 'v1.6.0',
     date: 'December 2026',
     tag: 'minor',
-    icon: <Rocket className="w-5 h-5" />,
     highlights: [
       'Renamed to Smart Contract Playground (formerly Lyra Web3 Playground)',
       'Now hosted on Cloudflare Workers at smart-contract-playground.nirholas.workers.dev',
@@ -61,13 +57,12 @@ const releases: Release[] = [
     version: 'v1.4.0',
     date: 'December 2024',
     tag: 'major',
-    icon: <Sparkles className="w-5 h-5" />,
     highlights: [
-      'NEW: Wallet-Only Authentication - No email/password required!',
-      'NEW: Market Data Integration - Live crypto prices and DeFi analytics',
-      'NEW: Markets Page - Comprehensive dashboard at /markets',
-      'NEW: Price Ticker - Real-time prices from CoinGecko',
-      'NEW: DeFi Widgets - Protocol TVL, yields, and chain statistics',
+      'Wallet-Only Authentication - No email/password required!',
+      'Market Data Integration - Live crypto prices and DeFi analytics',
+      'Markets Page - Comprehensive dashboard at /markets',
+      'Price Ticker - Real-time prices from CoinGecko',
+      'DeFi Widgets - Protocol TVL, yields, and chain statistics',
       'Community features now use wallet connect instead of Supabase auth',
       'Added useMarketData hooks for easy integration',
       'CoinGecko API for crypto prices, trending coins, and charts',
@@ -80,13 +75,12 @@ const releases: Release[] = [
     version: 'v1.3.0',
     date: 'December 2024',
     tag: 'major',
-    icon: <Layers className="w-5 h-5" />,
     highlights: [
-      'NEW: Community Features - Share your projects with the world!',
-      'NEW: Explore Page - Discover projects from other developers',
-      'NEW: Project Sharing - Public and unlisted visibility options',
-      'NEW: Social Features - Like, comment, and fork projects',
-      'NEW: Embed Code - Add shared projects to external sites',
+      'Community Features - Share your projects with the world!',
+      'Explore Page - Discover projects from other developers',
+      'Project Sharing - Public and unlisted visibility options',
+      'Social Features - Like, comment, and fork projects',
+      'Embed Code - Add shared projects to external sites',
       'Share Modal with category and tag support',
       'Project detail pages with full code viewer',
       'Comment system for project discussions',
@@ -99,12 +93,11 @@ const releases: Release[] = [
     version: 'v1.2.0',
     date: 'December 2024',
     tag: 'major',
-    icon: <Layers className="w-5 h-5" />,
     highlights: [
-      'NEW: Code Sandbox - a browser editor with live preview for web projects',
-      'NEW: Web Sandbox - Multi-file projects with HTML, CSS, JS, React, Vue, and Python support',
-      'NEW: Solidity IDE - Professional smart contract development with multiple compiler versions (0.6.x-0.8.24)',
-      'NEW: Unified Sandbox - All examples now feature full-stack dApp development with auto-generated frontends',
+      'Code Sandbox - a browser editor with live preview for web projects',
+      'Web Sandbox - Multi-file projects with HTML, CSS, JS, React, Vue, and Python support',
+      'Solidity IDE - Professional smart contract development with multiple compiler versions (0.6.x-0.8.24)',
+      'Unified Sandbox - All examples now feature full-stack dApp development with auto-generated frontends',
       'Device presets for responsive testing (Desktop, Tablet, Mobile)',
       'Split-pane layouts with draggable resize',
       'Console panel with log/warn/error capture',
@@ -118,7 +111,6 @@ const releases: Release[] = [
     version: 'v1.1.0',
     date: 'December 2024',
     tag: 'minor',
-    icon: <Sparkles className="w-5 h-5" />,
     highlights: [
       'Added token consolidation tool for dust sweeping and cross-chain bridging',
       'Expanded the template library to 41 smart contracts',
@@ -130,7 +122,6 @@ const releases: Release[] = [
     version: 'v1.0.0',
     date: 'December 2024',
     tag: 'major',
-    icon: <Rocket className="w-5 h-5" />,
     highlights: [
       'Initial release of Smart Contract Playground',
       'Interactive Solidity playground with Monaco Editor',
@@ -143,12 +134,6 @@ const releases: Release[] = [
   }
 ];
 
-const tagStyles: Record<Release['tag'], string> = {
-  major: 'bg-s-accent-soft text-s-accent',
-  minor: 'bg-s-accent-soft text-s-accent',
-  patch: 'bg-s-ok/10 text-s-ok'
-};
-
 export default function ChangelogPage() {
   useSEO({
     title: 'Changelog',
@@ -157,98 +142,30 @@ export default function ChangelogPage() {
   });
 
   return (
-    <div className="min-h-screen bg-s-bg py-16">
-      <div className="container mx-auto px-4">
-        <div className="text-center mb-12">
-          <div className="bg-s-accent text-s-accent-ink inline-flex items-center space-x-2 px-4 py-2 rounded-full font-semibold">
-            <Sparkles className="w-4 h-4" />
-            <span>Changelog</span>
-          </div>
-          <h1 className="text-[28px] tracking-tight font-semibold mt-4">What's New</h1>
-          <p className="text-lg text-s-muted mt-4 max-w-3xl mx-auto">
-            Track the latest updates and improvements to Smart Contract Playground.
-          </p>
-        </div>
-
-        <div className="relative max-w-4xl mx-auto">
-          {/* Timeline line */}
-          <div className="absolute left-6 md:left-12 top-0 bottom-0 border-l-2 border-dashed border-s-line" aria-hidden="true" />
-          
-          <div className="space-y-8">
-            {releases.map((release) => (
-              <div key={release.version} className="relative pl-12 md:pl-20">
-                {/* Timeline dot */}
-                <div className="absolute left-3 md:left-9 w-6 h-6 rounded-full bg-s-panel border-4 border-s-accent shadow" aria-hidden="true" />
-                
-                <div className="bg-s-panel rounded-xl border border-s-line overflow-hidden">
-                  {/* Header */}
-                  <div className="bg-s-panel flex items-center justify-between px-6 py-4">
-                    <div className="flex items-center space-x-3">
-                      <div className="w-10 h-10 rounded-full bg-s-panel flex items-center justify-center text-s-accent">
-                        {release.icon}
-                      </div>
-                      <div>
-                        <div className="flex items-center space-x-3">
-                          <h2 className="text-[17px] font-semibold">{release.version}</h2>
-                          <span className={`px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wide ${tagStyles[release.tag]}`}>
-                            {release.tag}
-                          </span>
-                        </div>
-                        <p className="text-sm text-s-muted">{release.date}</p>
-                      </div>
-                    </div>
-                    <Code2 className="w-5 h-5 text-s-accent" />
-                  </div>
-
-                  {/* Content */}
-                  <div className="p-6 space-y-3">
-                    {release.highlights.map((item, i) => (
-                      <div key={i} className="flex items-start space-x-3">
-                        <span className="mt-2 w-2 h-2 bg-s-accent rounded-full flex-shrink-0" aria-hidden="true" />
-                        <p className="text-s-muted">{item}</p>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Coming Soon Section */}
-        <div className="mt-16 max-w-4xl mx-auto">
-          <div className="bg-s-panel rounded-xl p-8 border border-s-accent/30">
-            <div className="flex items-center space-x-3 mb-4">
-              <Rocket className="w-6 h-6 text-s-accent" />
-              <h2 className="text-[20px] tracking-tight font-semibold">Coming Soon</h2>
+    <div className="mx-auto max-w-[920px] px-5 pb-20 pt-10 md:px-8">
+      <PageHeader
+        title="Changelog"
+        description="What changed in each release."
+        actions={<ButtonLink to="/projects">See what is next</ButtonLink>}
+      />
+      <ol className="divide-y divide-s-line border-t border-s-line">
+        {releases.map((release) => (
+          <li key={release.version} className="grid gap-3 py-7 sm:grid-cols-[160px_1fr] sm:gap-8">
+            <div className="flex items-center gap-2 sm:block">
+              <h2 className="text-[17px] font-semibold tabular-nums text-s-text">{release.version}</h2>
+              <p className="text-[12.5px] text-s-muted sm:mt-0.5">{release.date}</p>
+              <span className="ml-auto inline-block sm:ml-0 sm:mt-2">
+                <Badge tone={release.tag === 'major' ? 'accent' : 'neutral'}>{release.tag}</Badge>
+              </span>
             </div>
-            <p className="text-s-muted mb-4">
-              We're actively working on new features. Check out our projects to see what's next!
-            </p>
-            <a
-              href="/projects"
-              className="bg-s-accent text-s-accent-ink inline-flex items-center space-x-2 px-4 py-2 rounded-lg font-medium hover:bg-s-accent/90 transition-colors"
-            >
-              <span>View Projects</span>
-            </a>
-          </div>
-        </div>
-
-        {/* Contribute Section */}
-        <div className="mt-8 max-w-4xl mx-auto text-center">
-          <p className="text-s-muted mb-4">
-            Want to contribute to the next release?
-          </p>
-          <a
-            href="https://github.com/nirholas/smart-contract-playground"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center space-x-2 text-s-accent font-medium hover:underline"
-          >
-            <span>Contribute on GitHub</span>
-          </a>
-        </div>
-      </div>
+            <ul className="list-disc space-y-1.5 pl-4 text-[14px] leading-relaxed text-s-muted marker:text-s-faint">
+              {release.highlights.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </li>
+        ))}
+      </ol>
     </div>
   );
 }
