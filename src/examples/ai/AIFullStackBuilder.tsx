@@ -1251,12 +1251,12 @@ export default function AIFullStackBuilder() {
   if (showPlayground && generatedProject) {
     return (
       <div className="h-full">
-        <div className="flex items-center justify-between p-4 bg-gradient-to-r from-primary-600 to-secondary-600 text-white">
+        <div className="bg-s-panel flex items-center justify-between p-4 text-s-text">
           <div className="flex items-center gap-3">
             <Sparkles className="w-6 h-6" />
             <div>
-              <h2 className="font-bold">AI-Generated Full-Stack dApp</h2>
-              <p className="text-sm text-white/80">Edit the code, preview live, and deploy!</p>
+              <h2 className="font-semibold">AI-Generated Full-Stack dApp</h2>
+              <p className="text-sm text-s-muted">Edit the code, preview live, and deploy!</p>
             </div>
           </div>
           <button
@@ -1264,7 +1264,7 @@ export default function AIFullStackBuilder() {
               setShowPlayground(false);
               setGeneratedProject(null);
             }}
-            className="px-4 py-2 bg-white/20 hover:bg-white/30 rounded-lg transition-colors"
+            className="px-4 py-2 bg-s-raised hover:bg-s-line rounded-lg transition-colors"
           >
             ← Generate New
           </button>
@@ -1283,28 +1283,28 @@ export default function AIFullStackBuilder() {
   return (
     <div className="max-w-4xl mx-auto py-8 px-4">
       <div className="text-center mb-10">
-        <div className="inline-flex items-center justify-center p-4 bg-gradient-to-br from-primary-500 to-secondary-500 rounded-2xl mb-6 shadow-lg">
-          <Wand2 className="w-10 h-10 text-white" />
+        <div className="bg-s-accent-soft text-s-accent inline-flex items-center justify-center p-4 rounded-xl mb-6">
+          <Wand2 className="w-10 h-10 text-s-accent" />
         </div>
-        <h1 className="text-4xl font-bold mb-3 bg-gradient-to-r from-primary-600 to-secondary-600 bg-clip-text text-transparent">
+        <h1 className="text-s-text text-[28px] tracking-tight font-semibold mb-3">
           AI Full-Stack dApp Builder
         </h1>
-        <p className="text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
+        <p className="text-lg text-s-muted max-w-2xl mx-auto">
           Describe your dApp in natural language and get a complete project with smart contract, 
           frontend UI, and JavaScript integration ready to customize and deploy.
         </p>
       </div>
 
       {error && (
-        <div className="mb-6 flex items-start space-x-2 p-4 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg">
-          <AlertCircle className="w-5 h-5 text-red-600 dark:text-red-400 flex-shrink-0 mt-0.5" />
-          <p className="text-sm text-red-800 dark:text-red-200">{error}</p>
+        <div className="mb-6 flex items-start space-x-2 p-4 bg-s-err/10 border border-s-err/30 rounded-lg">
+          <AlertCircle className="w-5 h-5 text-s-err flex-shrink-0 mt-0.5" />
+          <p className="text-sm text-s-text">{error}</p>
         </div>
       )}
 
       <div className="card mb-8">
         <h2 className="text-xl font-semibold mb-4 flex items-center gap-2">
-          <Sparkles className="w-5 h-5 text-primary-600" />
+          <Sparkles className="w-5 h-5 text-s-accent" />
           Describe Your dApp
         </h2>
         
@@ -1312,7 +1312,7 @@ export default function AIFullStackBuilder() {
           value={prompt}
           onChange={(e) => setPrompt(e.target.value)}
           placeholder="Example: Build an NFT minting dApp with a gallery to display my collection, mint button, and wallet connection..."
-          className="w-full h-32 p-4 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 resize-none focus:ring-2 focus:ring-primary-500 focus:border-transparent text-base"
+          className="w-full h-32 p-4 rounded-lg border border-s-line bg-s-panel resize-none focus:ring-2 focus:ring-s-accent/25 focus:border-transparent text-base"
         />
 
         <button
@@ -1322,7 +1322,7 @@ export default function AIFullStackBuilder() {
         >
           {isGenerating ? (
             <>
-              <div className="animate-spin rounded-full h-5 w-5 border-2 border-white border-t-transparent mr-3" />
+              <div className="animate-spin rounded-full h-5 w-5 border-2 border-current border-t-transparent mr-3" />
               Generating Your Full-Stack dApp...
             </>
           ) : (
@@ -1336,8 +1336,8 @@ export default function AIFullStackBuilder() {
 
       {/* Example Prompts */}
       <div className="card mb-8">
-        <h3 className="font-semibold text-gray-700 dark:text-gray-300 mb-4 flex items-center gap-2">
-          <Lightbulb className="w-5 h-5 text-yellow-500" />
+        <h3 className="font-semibold text-s-muted mb-4 flex items-center gap-2">
+          <Lightbulb className="w-5 h-5 text-s-warn" />
           Try These Examples
         </h3>
         <div className="grid gap-3 md:grid-cols-2">
@@ -1345,7 +1345,7 @@ export default function AIFullStackBuilder() {
             <button
               key={index}
               onClick={() => setPrompt(example.text)}
-              className="text-left p-4 bg-gray-50 dark:bg-gray-900 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-xl transition-colors border border-gray-200 dark:border-gray-700"
+              className="text-left p-4 bg-s-raised hover:bg-s-raised rounded-xl transition-colors border border-s-line"
             >
               <span className="text-2xl mr-3">{example.icon}</span>
               <span className="text-sm">{example.text}</span>
@@ -1355,46 +1355,46 @@ export default function AIFullStackBuilder() {
       </div>
 
       {/* What You Get */}
-      <div className="card bg-gradient-to-br from-primary-50 to-secondary-50 dark:from-primary-900/20 dark:to-secondary-900/20 border-primary-200 dark:border-primary-800">
+      <div className="bg-s-panel card border-s-accent/30">
         <h3 className="font-semibold mb-4 flex items-center gap-2">
-          <Layers className="w-5 h-5 text-primary-600" />
+          <Layers className="w-5 h-5 text-s-accent" />
           What You'll Get
         </h3>
         <div className="grid md:grid-cols-4 gap-4">
           <div className="flex items-start gap-3">
-            <div className="p-2 bg-white dark:bg-gray-800 rounded-lg shadow-sm">
-              <FileCode className="w-5 h-5 text-orange-500" />
+            <div className="p-2 bg-s-panel rounded-lg">
+              <FileCode className="w-5 h-5 text-s-warn" />
             </div>
             <div>
               <p className="font-medium text-sm">Smart Contract</p>
-              <p className="text-xs text-gray-500">Solidity code</p>
+              <p className="text-xs text-s-muted">Solidity code</p>
             </div>
           </div>
           <div className="flex items-start gap-3">
-            <div className="p-2 bg-white dark:bg-gray-800 rounded-lg shadow-sm">
-              <Layout className="w-5 h-5 text-blue-500" />
+            <div className="p-2 bg-s-panel rounded-lg">
+              <Layout className="w-5 h-5 text-s-accent" />
             </div>
             <div>
               <p className="font-medium text-sm">HTML Structure</p>
-              <p className="text-xs text-gray-500">Responsive UI</p>
+              <p className="text-xs text-s-muted">Responsive UI</p>
             </div>
           </div>
           <div className="flex items-start gap-3">
-            <div className="p-2 bg-white dark:bg-gray-800 rounded-lg shadow-sm">
-              <Palette className="w-5 h-5 text-pink-500" />
+            <div className="p-2 bg-s-panel rounded-lg">
+              <Palette className="w-5 h-5 text-s-accent" />
             </div>
             <div>
               <p className="font-medium text-sm">CSS Styles</p>
-              <p className="text-xs text-gray-500">Modern design</p>
+              <p className="text-xs text-s-muted">Modern design</p>
             </div>
           </div>
           <div className="flex items-start gap-3">
-            <div className="p-2 bg-white dark:bg-gray-800 rounded-lg shadow-sm">
-              <Code className="w-5 h-5 text-yellow-500" />
+            <div className="p-2 bg-s-panel rounded-lg">
+              <Code className="w-5 h-5 text-s-warn" />
             </div>
             <div>
               <p className="font-medium text-sm">JavaScript</p>
-              <p className="text-xs text-gray-500">Web3 integration</p>
+              <p className="text-xs text-s-muted">Web3 integration</p>
             </div>
           </div>
         </div>

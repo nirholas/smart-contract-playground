@@ -258,10 +258,10 @@ export default function AICodeWhisperer({
 
   const getSeverityIcon = (severity: string) => {
     switch (severity) {
-      case 'critical': return <XCircle className="w-5 h-5 text-red-500" />;
-      case 'warning': return <AlertTriangle className="w-5 h-5 text-yellow-500" />;
-      case 'success': return <CheckCircle2 className="w-5 h-5 text-green-500" />;
-      default: return <Lightbulb className="w-5 h-5 text-blue-500" />;
+      case 'critical': return <XCircle className="w-5 h-5 text-s-err" />;
+      case 'warning': return <AlertTriangle className="w-5 h-5 text-s-warn" />;
+      case 'success': return <CheckCircle2 className="w-5 h-5 text-s-ok" />;
+      default: return <Lightbulb className="w-5 h-5 text-s-accent" />;
     }
   };
 
@@ -276,14 +276,14 @@ export default function AICodeWhisperer({
   };
 
   return (
-    <div className="h-full flex flex-col bg-gradient-to-br from-purple-50 to-blue-50 dark:from-gray-900 dark:to-gray-800 border-l border-purple-200 dark:border-purple-900">
+    <div className="bg-s-panel h-full flex flex-col border-l border-s-accent/30">
       {/* Header */}
-      <div className="p-4 bg-gradient-to-r from-purple-600 to-blue-600 text-white">
+      <div className="bg-s-panel p-4 text-s-text">
         <div className="flex items-center justify-between mb-3">
           <div className="flex items-center space-x-2">
             <Brain className="w-6 h-6 animate-pulse" />
-            <h3 className="font-bold text-lg">AI Code Whisperer</h3>
-            <span className="px-2 py-0.5 text-xs bg-amber-400/20 text-amber-200 rounded border border-amber-400/30">
+            <h3 className="font-semibold text-[15px]">AI Code Whisperer</h3>
+            <span className="px-2 py-0.5 text-xs bg-s-warn/10 text-s-warn rounded border border-s-warn/30">
               Concept Demo
             </span>
           </div>
@@ -292,8 +292,8 @@ export default function AICodeWhisperer({
               onClick={toggleVoiceControl}
               className={`p-2 rounded-lg transition-all ${
                 isListening 
-                  ? 'bg-red-500 animate-pulse' 
-                  : 'bg-white/20 hover:bg-white/30'
+                  ? 'bg-s-err animate-pulse' 
+                  : 'bg-s-raised hover:bg-s-line'
               }`}
               title="Voice Control"
             >
@@ -302,7 +302,7 @@ export default function AICodeWhisperer({
             <button
               onClick={() => analyzeCode(code)}
               disabled={isAnalyzing}
-              className="px-3 py-2 bg-white/20 hover:bg-white/30 rounded-lg text-sm font-medium transition-all disabled:opacity-50"
+              className="px-3 py-2 bg-s-raised hover:bg-s-line rounded-lg text-sm font-medium transition-all disabled:opacity-50"
             >
               {isAnalyzing ? '🧠 Analyzing...' : '✨ Analyze'}
             </button>
@@ -334,18 +334,18 @@ export default function AICodeWhisperer({
 
       {/* AI Thinking Status */}
       {aiThinking && (
-        <div className="p-3 bg-purple-100 dark:bg-purple-900/30 border-b border-purple-200 dark:border-purple-800">
+        <div className="p-3 bg-s-accent-soft border-b border-s-accent/30">
           <div className="flex items-center space-x-2 text-sm">
-            <Radio className="w-4 h-4 animate-spin text-purple-600" />
-            <span className="text-purple-700 dark:text-purple-300">{aiThinking}</span>
+            <Radio className="w-4 h-4 animate-spin text-s-accent" />
+            <span className="text-s-muted">{aiThinking}</span>
           </div>
         </div>
       )}
 
       {/* Voice Commands Log */}
       {isListening && voiceCommands.length > 0 && (
-        <div className="p-3 bg-blue-50 dark:bg-blue-900/20 border-b border-blue-200 dark:border-blue-800">
-          <div className="text-xs text-blue-700 dark:text-blue-300">
+        <div className="p-3 bg-s-accent-soft border-b border-s-accent/30">
+          <div className="text-xs text-s-muted">
             Last command: "{voiceCommands[voiceCommands.length - 1].command}"
           </div>
         </div>
@@ -354,7 +354,7 @@ export default function AICodeWhisperer({
       {/* Insights Feed */}
       <div className="flex-1 overflow-y-auto p-4 space-y-3">
         {insights.length === 0 && !isAnalyzing && (
-          <div className="text-center py-12 text-gray-500 dark:text-gray-400">
+          <div className="text-center py-12 text-s-muted">
             <Brain className="w-16 h-16 mx-auto mb-4 opacity-20" />
             <p className="text-sm">Ready to check your code</p>
             <p className="text-xs mt-2">Start typing or click Analyze</p>
@@ -364,14 +364,14 @@ export default function AICodeWhisperer({
         {insights.map((insight) => (
           <div
             key={insight.id}
-            className={`p-4 rounded-xl border-2 transition-all hover:shadow-lg ${
+            className={`p-4 rounded-xl border-2 transition-all ${
               insight.severity === 'critical'
-                ? 'bg-red-50 dark:bg-red-900/20 border-red-300 dark:border-red-800'
+                ? 'bg-s-err/10 border-s-err/30'
                 : insight.severity === 'warning'
-                ? 'bg-yellow-50 dark:bg-yellow-900/20 border-yellow-300 dark:border-yellow-800'
+                ? 'bg-s-warn/10 border-s-warn/30'
                 : insight.severity === 'success'
-                ? 'bg-green-50 dark:bg-green-900/20 border-green-300 dark:border-green-800'
-                : 'bg-blue-50 dark:bg-blue-900/20 border-blue-300 dark:border-blue-800'
+                ? 'bg-s-ok/10 border-s-ok/30'
+                : 'bg-s-accent-soft border-s-accent/30'
             }`}
           >
             <div className="flex items-start justify-between mb-2">
@@ -384,21 +384,21 @@ export default function AICodeWhisperer({
               </div>
             </div>
 
-            <p className="text-sm text-gray-700 dark:text-gray-300 mb-3">
+            <p className="text-sm text-s-muted mb-3">
               {insight.message}
             </p>
 
             {insight.fix && (
-              <div className="mt-3 pt-3 border-t border-gray-200 dark:border-gray-700">
-                <p className="text-xs text-gray-600 dark:text-gray-400 mb-2">
+              <div className="mt-3 pt-3 border-t border-s-line">
+                <p className="text-xs text-s-muted mb-2">
                   💡 Suggested fix:
                 </p>
-                <code className="block text-xs bg-white/50 dark:bg-black/20 p-2 rounded font-mono">
+                <code className="block text-xs bg-s-raised p-2 rounded font-mono">
                   {insight.fix}
                 </code>
                 <button
                   onClick={() => applyFix(insight)}
-                  className="mt-2 w-full px-3 py-2 bg-gradient-to-r from-purple-600 to-blue-600 text-white rounded-lg text-sm font-medium hover:from-purple-700 hover:to-blue-700 transition-all"
+                  className="bg-s-accent text-s-accent-ink mt-2 w-full px-3 py-2 rounded-lg text-sm font-medium transition-all"
                 >
                   <Wand2 className="w-4 h-4 inline mr-2" />
                   Apply Fix
@@ -410,12 +410,12 @@ export default function AICodeWhisperer({
       </div>
 
       {/* Stats Footer */}
-      <div className="p-3 bg-gradient-to-r from-purple-100 to-blue-100 dark:from-purple-900/30 dark:to-blue-900/30 border-t border-purple-200 dark:border-purple-800">
+      <div className="bg-s-panel p-3 border-t border-s-accent/30">
         <div className="flex items-center justify-between text-xs">
-          <span className="text-gray-600 dark:text-gray-400">
+          <span className="text-s-muted">
             🎯 {insights.length} insights found
           </span>
-          <span className="text-gray-600 dark:text-gray-400">
+          <span className="text-s-muted">
             Rule-based checks, no AI model
           </span>
         </div>

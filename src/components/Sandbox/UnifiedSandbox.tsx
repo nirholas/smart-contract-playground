@@ -4,6 +4,7 @@
  * 💫 Your dedication inspires others 🌠
  */
 
+import { defineStudioThemes, studioTheme } from '@/studio/monacoTheme';
 import { useState, useEffect, useCallback, useRef, useEffectEvent } from 'react';
 import Editor from '@monaco-editor/react';
 import { useThemeStore } from '@/stores/themeStore';
@@ -203,7 +204,7 @@ export default function ${contractName}App() {
               <button
                 onClick={() => call${func.name.charAt(0).toUpperCase() + func.name.slice(1)}(${func.inputs.map(i => `document.getElementById('input-${func.name}-${i.name}').value`).join(', ')})}
                 disabled={loading.${func.name}}
-                className="${func.isView ? 'bg-blue-600 hover:bg-blue-700' : 'bg-orange-600 hover:bg-orange-700'} px-4 py-2 rounded-lg font-medium transition-colors disabled:opacity-50"
+                className="${func.isView ? 'bg-s-accent text-s-accent-ink hover:bg-s-accent/90' : 'bg-s-warn/10 text-s-warn hover:bg-s-warn/20'} px-4 py-2 rounded-lg font-medium transition-colors disabled:opacity-50"
               >
                 {loading.${func.name} ? 'Loading...' : '${func.isView ? 'Read' : 'Write'}'}
               </button>
@@ -449,18 +450,18 @@ export default function UnifiedSandbox({
   
   return (
     <div className={cn(
-      "flex flex-col h-screen bg-gray-900 text-white",
+      "flex flex-col h-screen bg-s-sunken text-s-text",
       isFullscreen && "fixed inset-0 z-50"
     )}>
       {/* Header */}
-      <header className="flex items-center justify-between px-4 h-12 bg-gray-800 border-b border-gray-700">
+      <header className="flex items-center justify-between px-4 h-12 bg-s-panel border-b border-s-line">
         <div className="flex items-center gap-3">
           <div className="flex items-center gap-2">
-            <Code2 className="w-5 h-5 text-purple-500" />
+            <Code2 className="w-5 h-5 text-s-accent" />
             <span className="font-semibold">{title || template?.name || 'Unified Sandbox'}</span>
           </div>
           {(description || template?.description) && (
-            <span className="text-xs text-gray-400 hidden md:inline">
+            <span className="text-xs text-s-muted hidden md:inline">
               {description || template?.description}
             </span>
           )}
@@ -470,7 +471,7 @@ export default function UnifiedSandbox({
           <button
             onClick={compile}
             disabled={isCompiling}
-            className="flex items-center gap-1.5 px-3 py-1.5 bg-blue-600 hover:bg-blue-700 rounded text-sm font-medium disabled:opacity-50"
+            className="flex items-center gap-1.5 px-3 py-1.5 bg-s-accent text-s-accent-ink hover:bg-s-accent/90 rounded text-sm font-medium disabled:opacity-50"
           >
             {isCompiling ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Play className="w-4 h-4" />}
             Compile
@@ -478,15 +479,15 @@ export default function UnifiedSandbox({
           <button
             onClick={deploy}
             disabled={!compilationResult?.success}
-            className="flex items-center gap-1.5 px-3 py-1.5 bg-orange-600 hover:bg-orange-700 rounded text-sm font-medium disabled:opacity-50"
+            className="flex items-center gap-1.5 px-3 py-1.5 bg-s-warn/10 text-s-warn hover:bg-s-warn/20 rounded text-sm font-medium disabled:opacity-50"
           >
             <Rocket className="w-4 h-4" />
             Deploy
           </button>
-          <div className="w-px h-6 bg-gray-700" />
+          <div className="w-px h-6 bg-s-line" />
           <button
             onClick={() => setIsFullscreen(!isFullscreen)}
-            className="p-2 hover:bg-gray-700 rounded"
+            className="p-2 hover:bg-s-raised rounded"
           >
             {isFullscreen ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
           </button>
@@ -496,9 +497,9 @@ export default function UnifiedSandbox({
       {/* Main */}
       <div className="flex flex-1 overflow-hidden">
         {/* Editor Section */}
-        <div className="flex-1 flex flex-col border-r border-gray-700">
+        <div className="flex-1 flex flex-col border-r border-s-line">
           {/* Tabs */}
-          <div className="flex bg-gray-800 border-b border-gray-700">
+          <div className="flex bg-s-panel border-b border-s-line">
             {EDITOR_TABS.map(tab => (
               <button
                 key={tab.id}
@@ -506,8 +507,8 @@ export default function UnifiedSandbox({
                 className={cn(
                   "flex items-center gap-2 px-4 py-2.5 text-sm font-medium transition-colors",
                   activeTab === tab.id
-                    ? "bg-gray-900 text-white border-b-2 border-purple-500"
-                    : "text-gray-400 hover:text-gray-200"
+                    ? "bg-s-sunken text-s-text border-b-2 border-s-accent"
+                    : "text-s-muted hover:text-s-text"
                 )}
               >
                 <tab.icon className="w-4 h-4" />
@@ -518,7 +519,7 @@ export default function UnifiedSandbox({
             {activeTab === 'frontend' && (
               <button
                 onClick={regenerateFrontend}
-                className="ml-auto mr-2 flex items-center gap-1 px-2 py-1 text-xs text-gray-400 hover:text-white hover:bg-gray-700 rounded"
+                className="ml-auto mr-2 flex items-center gap-1 px-2 py-1 text-xs text-s-muted hover:text-s-text hover:bg-s-raised rounded"
               >
                 <RefreshCw className="w-3 h-3" />
                 Regenerate
@@ -533,7 +534,8 @@ export default function UnifiedSandbox({
                 height="100%"
                 language="sol"
                 value={contract}
-                theme={mode === 'dark' ? 'vs-dark' : 'light'}
+                theme={studioTheme(mode)}
+                beforeMount={defineStudioThemes}
                 onChange={(v) => setContract(v || '')}
                 options={{
                   fontSize: 14,
@@ -550,7 +552,8 @@ export default function UnifiedSandbox({
                 height="100%"
                 language="javascript"
                 value={frontend}
-                theme={mode === 'dark' ? 'vs-dark' : 'light'}
+                theme={studioTheme(mode)}
+                beforeMount={defineStudioThemes}
                 onChange={(v) => setFrontend(v || '')}
                 options={{
                   fontSize: 14,
@@ -573,22 +576,22 @@ export default function UnifiedSandbox({
         </div>
         
         {/* Right Panel - Deployed Contracts */}
-        <div className="w-72 bg-gray-850 flex flex-col">
-          <div className="p-3 border-b border-gray-700">
+        <div className="w-72 bg-s-panel flex flex-col">
+          <div className="p-3 border-b border-s-line">
             <h3 className="font-semibold text-sm flex items-center gap-2">
-              <Box className="w-4 h-4 text-orange-400" />
+              <Box className="w-4 h-4 text-s-warn" />
               Deployed Contracts
             </h3>
           </div>
           
           <div className="flex-1 overflow-y-auto p-2 space-y-2">
             {deployedContracts.length === 0 ? (
-              <div className="text-center text-gray-500 text-sm py-8">
+              <div className="text-center text-s-muted text-sm py-8">
                 No contracts deployed yet
               </div>
             ) : (
               deployedContracts.map(c => (
-                <div key={c.id} className="bg-gray-800 rounded-lg overflow-hidden">
+                <div key={c.id} className="bg-s-panel rounded-lg overflow-hidden">
                   <button
                     onClick={() => setExpandedContracts(prev => {
                       const next = new Set(prev);
@@ -596,19 +599,19 @@ export default function UnifiedSandbox({
                       else next.add(c.id);
                       return next;
                     })}
-                    className="w-full flex items-center gap-2 p-3 hover:bg-gray-700/50"
+                    className="w-full flex items-center gap-2 p-3 hover:bg-s-raised"
                   >
                     {expandedContracts.has(c.id) ? (
-                      <ChevronDown className="w-4 h-4 text-gray-400" />
+                      <ChevronDown className="w-4 h-4 text-s-faint" />
                     ) : (
-                      <ChevronRight className="w-4 h-4 text-gray-400" />
+                      <ChevronRight className="w-4 h-4 text-s-faint" />
                     )}
-                    <span className="font-medium text-orange-400">{c.name}</span>
+                    <span className="font-medium text-s-warn">{c.name}</span>
                   </button>
                   
                   {expandedContracts.has(c.id) && (
                     <div className="p-3 pt-0 space-y-2">
-                      <div className="text-xs font-mono text-gray-400 bg-gray-900 p-2 rounded flex items-center justify-between">
+                      <div className="text-xs font-mono text-s-muted bg-s-sunken p-2 rounded flex items-center justify-between">
                         <span>{c.address.slice(0, 10)}...</span>
                         <button onClick={() => navigator.clipboard.writeText(c.address)}>
                           <Copy className="w-3 h-3" />
@@ -626,7 +629,7 @@ export default function UnifiedSandbox({
                                 placeholder={`${input.name || 'arg'} (${input.type})`}
                                 value={functionInputs[c.id]?.[func.name]?.[input.name] || ''}
                                 onChange={(e) => updateFunctionInput(c.id, func.name, input.name, e.target.value)}
-                                className="w-full bg-gray-900 border border-gray-700 rounded px-2 py-1 text-xs font-mono"
+                                className="w-full bg-s-sunken border border-s-line rounded px-2 py-1 text-xs font-mono"
                               />
                             ))}
                             <button
@@ -634,8 +637,8 @@ export default function UnifiedSandbox({
                               className={cn(
                                 "w-full flex items-center justify-between px-2 py-1.5 rounded text-xs font-medium",
                                 isView
-                                  ? "bg-blue-600/20 text-blue-400 hover:bg-blue-600/30"
-                                  : "bg-orange-600/20 text-orange-400 hover:bg-orange-600/30"
+                                  ? "bg-s-accent-soft text-s-accent hover:bg-s-raised"
+                                  : "bg-s-warn/10 text-s-warn hover:bg-s-warn/20"
                               )}
                             >
                               <span>{func.name}</span>
@@ -655,18 +658,18 @@ export default function UnifiedSandbox({
       
       {/* Console */}
       {showConsole && (
-        <div className="h-32 bg-gray-900 border-t border-gray-700 flex flex-col">
-          <div className="flex items-center justify-between px-3 py-1.5 bg-gray-800 border-b border-gray-700">
+        <div className="h-32 bg-s-sunken border-t border-s-line flex flex-col">
+          <div className="flex items-center justify-between px-3 py-1.5 bg-s-panel border-b border-s-line">
             <div className="flex items-center gap-2">
-              <Terminal className="w-4 h-4 text-gray-400" />
-              <span className="text-xs font-medium text-gray-400">Console</span>
+              <Terminal className="w-4 h-4 text-s-faint" />
+              <span className="text-xs font-medium text-s-muted">Console</span>
             </div>
             <div className="flex items-center gap-1">
-              <button onClick={clearConsole} className="p-1 hover:bg-gray-700 rounded">
-                <Trash2 className="w-3.5 h-3.5 text-gray-400" />
+              <button onClick={clearConsole} className="p-1 hover:bg-s-raised rounded">
+                <Trash2 className="w-3.5 h-3.5 text-s-faint" />
               </button>
-              <button onClick={() => setShowConsole(false)} className="p-1 hover:bg-gray-700 rounded">
-                <X className="w-3.5 h-3.5 text-gray-400" />
+              <button onClick={() => setShowConsole(false)} className="p-1 hover:bg-s-raised rounded">
+                <X className="w-3.5 h-3.5 text-s-faint" />
               </button>
             </div>
           </div>
@@ -675,13 +678,13 @@ export default function UnifiedSandbox({
               <div
                 key={msg.id}
                 className={cn(
-                  msg.type === 'error' && 'text-red-400',
-                  msg.type === 'warn' && 'text-yellow-400',
-                  msg.type === 'info' && 'text-blue-400',
-                  msg.type === 'log' && 'text-gray-300'
+                  msg.type === 'error' && 'text-s-err',
+                  msg.type === 'warn' && 'text-s-warn',
+                  msg.type === 'info' && 'text-s-accent',
+                  msg.type === 'log' && 'text-s-muted'
                 )}
               >
-                <span className="text-gray-600">[{msg.timestamp.toLocaleTimeString()}]</span>{' '}
+                <span className="text-s-muted">[{msg.timestamp.toLocaleTimeString()}]</span>{' '}
                 {msg.message}
               </div>
             ))}

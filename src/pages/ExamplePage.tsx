@@ -390,7 +390,7 @@ export default function ExamplePage() {
   if (!exampleId) {
     return (
       <div className="container py-12">
-        <p className="text-center text-gray-600 dark:text-gray-400">
+        <p className="text-center text-s-muted">
           Example not found
         </p>
       </div>
@@ -404,13 +404,13 @@ export default function ExamplePage() {
   if (!ExampleComponent || !meta) {
     return (
       <div className="container py-12">
-        <Link to="/" className="inline-flex items-center space-x-2 text-primary-600 hover:text-primary-700 mb-8">
+        <Link to="/" className="inline-flex items-center space-x-2 text-s-accent hover:text-s-accent mb-8">
           <ArrowLeft className="w-4 h-4" />
           <span>Back to Examples</span>
         </Link>
         <div className="text-center py-16">
-          <h2 className="text-2xl font-bold mb-4">Example Coming Soon</h2>
-          <p className="text-gray-600 dark:text-gray-400 mb-8">
+          <h2 className="text-[20px] tracking-tight font-semibold mb-4">Example Coming Soon</h2>
+          <p className="text-s-muted mb-8">
             This example is currently under development. Check back soon!
           </p>
           <Link to="/" className="btn-primary">
@@ -434,17 +434,17 @@ export default function ExamplePage() {
     return (
       <div className="h-screen flex flex-col">
         {/* Mini header with back button and view toggle */}
-        <div className="bg-gray-800 border-b border-gray-700 px-4 py-2 flex items-center justify-between">
+        <div className="bg-s-panel border-b border-s-line px-4 py-2 flex items-center justify-between">
           <div className="flex items-center gap-4">
             <Link 
               to="/examples" 
-              className="flex items-center gap-2 text-gray-400 hover:text-white transition-colors"
+              className="flex items-center gap-2 text-s-muted hover:text-s-text transition-colors"
             >
               <ArrowLeft className="w-4 h-4" />
               <span className="text-sm">Examples</span>
             </Link>
-            <div className="w-px h-5 bg-gray-700" />
-            <span className="text-white font-medium">{meta.title}</span>
+            <div className="w-px h-5 bg-s-line" />
+            <span className="text-s-text font-medium">{meta.title}</span>
           </div>
           
           <div className="flex items-center gap-2">
@@ -452,8 +452,8 @@ export default function ExamplePage() {
               onClick={() => setSearchParams({ view: 'sandbox' })}
               className={`flex items-center gap-1.5 px-3 py-1.5 rounded text-sm font-medium transition-colors ${
                 viewParam !== 'tutorial' 
-                  ? 'bg-purple-600 text-white' 
-                  : 'bg-gray-700 text-gray-300 hover:bg-gray-600'
+                  ? 'bg-s-accent text-s-accent-ink' 
+                  : 'bg-s-raised text-s-muted hover:bg-s-line'
               }`}
             >
               <Layers className="w-4 h-4" />
@@ -463,8 +463,8 @@ export default function ExamplePage() {
               onClick={() => setSearchParams({ view: 'tutorial' })}
               className={`flex items-center gap-1.5 px-3 py-1.5 rounded text-sm font-medium transition-colors ${
                 viewParam === 'tutorial' 
-                  ? 'bg-purple-600 text-white' 
-                  : 'bg-gray-700 text-gray-300 hover:bg-gray-600'
+                  ? 'bg-s-accent text-s-accent-ink' 
+                  : 'bg-s-raised text-s-muted hover:bg-s-line'
               }`}
             >
               <Code2 className="w-4 h-4" />
@@ -493,7 +493,7 @@ export default function ExamplePage() {
 
   return (
     <div className="container py-8">
-      <Link to="/" className="inline-flex items-center space-x-2 text-primary-600 hover:text-primary-700 mb-8">
+      <Link to="/" className="inline-flex items-center space-x-2 text-s-accent hover:text-s-accent mb-8">
         <ArrowLeft className="w-4 h-4" />
         <span>Back to Examples</span>
       </Link>

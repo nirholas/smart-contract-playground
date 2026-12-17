@@ -12,30 +12,30 @@ export default function NotFoundPage() {
 
   return (
     <section className="container mx-auto px-4 py-24 text-center" aria-labelledby="not-found-title">
-      <p className="text-sm font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">Error 404</p>
-      <h1 id="not-found-title" className="mt-2 text-4xl font-bold text-gray-900 dark:text-white">
+      <p className="text-sm font-semibold uppercase tracking-wide text-s-muted">Error 404</p>
+      <h1 id="not-found-title" className="mt-2 text-[28px] tracking-tight font-semibold text-s-text">
         Page not found
       </h1>
-      <p className="mx-auto mt-4 max-w-xl text-gray-600 dark:text-gray-400">
-        Nothing lives at <code className="break-all rounded bg-gray-100 px-1.5 py-0.5 text-sm dark:bg-white/10">{pathname}</code>.
+      <p className="mx-auto mt-4 max-w-xl text-s-muted">
+        Nothing lives at <code className="break-all rounded bg-s-raised px-1.5 py-0.5 text-sm">{pathname}</code>.
         Check the address, or pick up from one of these.
       </p>
       <div className="mt-8 flex flex-wrap justify-center gap-3">
         <Link
           to="/"
-          className="rounded-lg bg-gray-900 px-5 py-2.5 font-semibold text-white transition-colors hover:bg-gray-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:bg-white dark:text-gray-900 dark:hover:bg-gray-200"
+          className="bg-s-accent text-s-accent-ink rounded-lg px-5 py-2.5 font-semibold transition-colors hover:bg-s-accent/90 focus:outline-none focus-visible:ring-2 focus-visible:ring-s-accent"
         >
           Home
         </Link>
         <Link
           to="/ide"
-          className="rounded-lg border border-gray-300 px-5 py-2.5 font-semibold text-gray-900 transition-colors hover:bg-gray-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:border-white/20 dark:text-white dark:hover:bg-white/10"
+          className="rounded-lg border border-s-line px-5 py-2.5 font-semibold text-s-text transition-colors hover:bg-s-raised focus:outline-none focus-visible:ring-2 focus-visible:ring-s-accent"
         >
           Open the IDE
         </Link>
         <Link
           to="/tutorials"
-          className="rounded-lg border border-gray-300 px-5 py-2.5 font-semibold text-gray-900 transition-colors hover:bg-gray-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:border-white/20 dark:text-white dark:hover:bg-white/10"
+          className="rounded-lg border border-s-line px-5 py-2.5 font-semibold text-s-text transition-colors hover:bg-s-raised focus:outline-none focus-visible:ring-2 focus-visible:ring-s-accent"
         >
           Browse tutorials
         </Link>

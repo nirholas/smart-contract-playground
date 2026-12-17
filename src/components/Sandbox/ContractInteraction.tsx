@@ -116,11 +116,11 @@ export default function ContractInteraction({ contract, onLog }: ContractInterac
   if (!contract) {
     return (
       <div className="p-8 text-center">
-        <Box className="w-16 h-16 mx-auto mb-4 text-gray-300 dark:text-gray-600" />
-        <h3 className="text-lg font-semibold text-gray-700 dark:text-gray-300 mb-2">
+        <Box className="w-16 h-16 mx-auto mb-4 text-s-muted" />
+        <h3 className="text-[15px] font-semibold text-s-muted mb-2">
           No Contract Deployed
         </h3>
-        <p className="text-sm text-gray-500 dark:text-gray-400">
+        <p className="text-sm text-s-muted">
           Compile and deploy a contract to interact with it
         </p>
       </div>
@@ -130,26 +130,26 @@ export default function ContractInteraction({ contract, onLog }: ContractInterac
   return (
     <div className="p-4">
       {/* Contract Info */}
-      <div className="mb-6 p-4 bg-gray-50 dark:bg-gray-900 rounded-lg">
-        <h3 className="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">
+      <div className="mb-6 p-4 bg-s-raised rounded-lg">
+        <h3 className="text-[14px] font-semibold text-s-muted mb-2">
           Deployed Contract
         </h3>
         <div className="space-y-2 text-sm">
           <div className="flex items-center justify-between">
-            <span className="text-gray-600 dark:text-gray-400">Address:</span>
-            <code className="text-xs bg-white dark:bg-gray-800 px-2 py-1 rounded">
+            <span className="text-s-muted">Address:</span>
+            <code className="text-xs bg-s-panel px-2 py-1 rounded">
               {contract.address.substring(0, 10)}...{contract.address.substring(38)}
             </code>
           </div>
           <div className="flex items-center justify-between">
-            <span className="text-gray-600 dark:text-gray-400">Network:</span>
+            <span className="text-s-muted">Network:</span>
             <span className="font-medium capitalize">{contract.network}</span>
           </div>
           <a
             href={`https://sepolia.etherscan.io/address/${contract.address}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-2 text-blue-600 hover:underline"
+            className="flex items-center gap-2 text-s-accent hover:underline"
           >
             View on Explorer
             <ExternalLink className="w-3 h-3" />
@@ -159,12 +159,12 @@ export default function ContractInteraction({ contract, onLog }: ContractInterac
 
       {/* Functions */}
       <div className="space-y-2">
-        <h3 className="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-3">
+        <h3 className="text-[14px] font-semibold text-s-muted mb-3">
           Contract Functions
         </h3>
 
         {functions.length === 0 ? (
-          <p className="text-sm text-gray-500">No public functions found</p>
+          <p className="text-sm text-s-muted">No public functions found</p>
         ) : (
           functions.map((func) => {
             const key = func.name;
@@ -174,26 +174,26 @@ export default function ContractInteraction({ contract, onLog }: ContractInterac
             return (
               <div
                 key={key}
-                className="border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden"
+                className="border border-s-line rounded-lg overflow-hidden"
               >
                 {/* Function Header */}
                 <button
                   onClick={() => setExpandedFunction(isExpanded ? null : key)}
-                  className="w-full px-4 py-3 bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-750 flex items-center justify-between"
+                  className="w-full px-4 py-3 bg-s-panel hover:bg-s-raised flex items-center justify-between"
                 >
                   <div className="flex items-center gap-3">
                     {isReadOnly ? (
-                      <Eye className="w-4 h-4 text-blue-500" />
+                      <Eye className="w-4 h-4 text-s-accent" />
                     ) : (
-                      <Send className="w-4 h-4 text-green-500" />
+                      <Send className="w-4 h-4 text-s-ok" />
                     )}
                     <span className="font-mono text-sm font-semibold">
                       {func.name}
                     </span>
                     <span className={`text-xs px-2 py-0.5 rounded ${
                       isReadOnly 
-                        ? 'bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300'
-                        : 'bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-300'
+                        ? 'bg-s-accent-soft text-s-accent'
+                        : 'bg-s-ok/10 text-s-ok'
                     }`}>
                       {func.stateMutability}
                     </span>
@@ -207,22 +207,22 @@ export default function ContractInteraction({ contract, onLog }: ContractInterac
 
                 {/* Function Body */}
                 {isExpanded && (
-                  <div className="p-4 bg-gray-50 dark:bg-gray-900 border-t border-gray-200 dark:border-gray-700">
+                  <div className="p-4 bg-s-raised border-t border-s-line">
                     {/* Inputs */}
                     {func.inputs.length > 0 && (
                       <div className="mb-4 space-y-2">
                         {func.inputs.map((input, idx) => (
                           <div key={idx}>
-                            <label className="block text-xs font-medium text-gray-700 dark:text-gray-300 mb-1">
+                            <label className="block text-xs font-medium text-s-muted mb-1">
                               {input.name || `param${idx}`}
-                              <span className="ml-2 text-gray-500">({input.type})</span>
+                              <span className="ml-2 text-s-muted">({input.type})</span>
                             </label>
                             <input
                               type="text"
                               value={inputValues[`${func.name}_${input.name}`] || ''}
                               onChange={(e) => handleInputChange(func.name, input.name, e.target.value)}
                               placeholder={`Enter ${input.type}`}
-                              className="w-full px-3 py-2 text-sm border border-gray-300 dark:border-gray-600 rounded bg-white dark:bg-gray-800"
+                              className="w-full px-3 py-2 text-sm border border-s-line rounded bg-s-panel"
                             />
                           </div>
                         ))}
@@ -235,8 +235,8 @@ export default function ContractInteraction({ contract, onLog }: ContractInterac
                       disabled={loading[key]}
                       className={`w-full px-4 py-2 rounded font-medium text-sm flex items-center justify-center gap-2 ${
                         isReadOnly
-                          ? 'bg-blue-600 hover:bg-blue-700 disabled:bg-gray-400 text-white'
-                          : 'bg-green-600 hover:bg-green-700 disabled:bg-gray-400 text-white'
+                          ? 'bg-s-accent text-s-accent-ink hover:bg-s-accent/90 disabled:bg-s-raised disabled:text-s-faint'
+                          : 'bg-s-ok/10 text-s-ok hover:bg-s-ok/20 disabled:bg-s-raised disabled:text-s-faint'
                       }`}
                     >
                       {loading[key] ? (
@@ -254,11 +254,11 @@ export default function ContractInteraction({ contract, onLog }: ContractInterac
 
                     {/* Result */}
                     {results[key] && (
-                      <div className="mt-3 p-3 bg-white dark:bg-gray-800 rounded border border-gray-200 dark:border-gray-700">
-                        <div className="text-xs font-medium text-gray-600 dark:text-gray-400 mb-1">
+                      <div className="mt-3 p-3 bg-s-panel rounded border border-s-line">
+                        <div className="text-xs font-medium text-s-muted mb-1">
                           Result:
                         </div>
-                        <div className="text-sm font-mono text-gray-900 dark:text-gray-100 break-all">
+                        <div className="text-sm font-mono text-s-text break-all">
                           {results[key]}
                         </div>
                       </div>

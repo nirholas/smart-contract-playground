@@ -129,7 +129,7 @@ export default function AccessibilityButton() {
       {/* Quick Menu Popup */}
       {isQuickMenuOpen && (
         <div
-          className="fixed z-50 bg-white dark:bg-gray-900 rounded-2xl shadow-2xl p-4 border border-gray-200 dark:border-gray-700 min-w-[280px]"
+          className="fixed z-50 bg-s-panel rounded-xl shadow-lg p-4 border border-s-line min-w-[280px]"
           style={{ 
             left: Math.min(position.x, window.innerWidth - 300),
             top: Math.max(20, position.y - 280)
@@ -138,13 +138,13 @@ export default function AccessibilityButton() {
           aria-label="Accessibility quick menu"
         >
           <div className="flex items-center justify-between mb-4">
-            <h3 className="font-bold text-lg flex items-center gap-2">
-              <Accessibility className="w-5 h-5 text-primary-600" />
+            <h3 className="font-semibold text-[15px] flex items-center gap-2">
+              <Accessibility className="w-5 h-5 text-s-accent" />
               Quick Access
             </h3>
             <button
               onClick={() => setIsQuickMenuOpen(false)}
-              className="p-1 hover:bg-gray-100 dark:hover:bg-gray-800 rounded"
+              className="p-1 hover:bg-s-raised rounded"
               aria-label="Close quick menu"
             >
               <X className="w-5 h-5" />
@@ -153,12 +153,12 @@ export default function AccessibilityButton() {
 
           <div className="space-y-3">
             {/* Font Size Controls */}
-            <div className="flex items-center justify-between p-2 bg-gray-50 dark:bg-gray-800 rounded-lg">
+            <div className="flex items-center justify-between p-2 bg-s-raised rounded-lg">
               <span className="text-sm font-medium">Text Size</span>
               <div className="flex items-center gap-2">
                 <button
                   onClick={decreaseFontSize}
-                  className="p-2 hover:bg-gray-200 dark:hover:bg-gray-700 rounded-lg transition"
+                  className="p-2 hover:bg-s-raised rounded-lg transition"
                   aria-label="Decrease font size"
                   disabled={settings.fontSize === 'normal'}
                 >
@@ -167,7 +167,7 @@ export default function AccessibilityButton() {
                 <span className="text-sm min-w-[60px] text-center capitalize">{settings.fontSize}</span>
                 <button
                   onClick={increaseFontSize}
-                  className="p-2 hover:bg-gray-200 dark:hover:bg-gray-700 rounded-lg transition"
+                  className="p-2 hover:bg-s-raised rounded-lg transition"
                   aria-label="Increase font size"
                   disabled={settings.fontSize === 'xx-large'}
                 >
@@ -179,21 +179,21 @@ export default function AccessibilityButton() {
             {/* Quick Toggles */}
             <button
               onClick={toggleDarkMode}
-              className="w-full flex items-center justify-between p-3 hover:bg-gray-50 dark:hover:bg-gray-800 rounded-lg transition"
+              className="w-full flex items-center justify-between p-3 hover:bg-s-raised rounded-lg transition"
               role="menuitem"
             >
               <span className="flex items-center gap-3">
                 {document.documentElement.classList.contains('dark') ? (
-                  <Sun className="w-5 h-5 text-yellow-500" />
+                  <Sun className="w-5 h-5 text-s-warn" />
                 ) : (
-                  <Moon className="w-5 h-5 text-gray-600" />
+                  <Moon className="w-5 h-5 text-s-muted" />
                 )}
                 <span>Dark Mode</span>
               </span>
               <span className={`text-xs px-2 py-1 rounded ${
                 document.documentElement.classList.contains('dark') 
-                  ? 'bg-green-100 text-green-700 dark:bg-green-900 dark:text-green-300' 
-                  : 'bg-gray-100 dark:bg-gray-700'
+                  ? 'bg-s-ok/10 text-s-ok' 
+                  : 'bg-s-raised'
               }`}>
                 {document.documentElement.classList.contains('dark') ? 'On' : 'Off'}
               </span>
@@ -201,17 +201,17 @@ export default function AccessibilityButton() {
 
             <button
               onClick={toggleHighContrast}
-              className="w-full flex items-center justify-between p-3 hover:bg-gray-50 dark:hover:bg-gray-800 rounded-lg transition"
+              className="w-full flex items-center justify-between p-3 hover:bg-s-raised rounded-lg transition"
               role="menuitem"
             >
               <span className="flex items-center gap-3">
-                <Eye className="w-5 h-5 text-blue-500" />
+                <Eye className="w-5 h-5 text-s-accent" />
                 <span>High Contrast</span>
               </span>
               <span className={`text-xs px-2 py-1 rounded ${
                 settings.highContrast 
-                  ? 'bg-green-100 text-green-700 dark:bg-green-900 dark:text-green-300' 
-                  : 'bg-gray-100 dark:bg-gray-700'
+                  ? 'bg-s-ok/10 text-s-ok' 
+                  : 'bg-s-raised'
               }`}>
                 {settings.highContrast ? 'On' : 'Off'}
               </span>
@@ -219,21 +219,21 @@ export default function AccessibilityButton() {
 
             <button
               onClick={toggleTextToSpeech}
-              className="w-full flex items-center justify-between p-3 hover:bg-gray-50 dark:hover:bg-gray-800 rounded-lg transition"
+              className="w-full flex items-center justify-between p-3 hover:bg-s-raised rounded-lg transition"
               role="menuitem"
             >
               <span className="flex items-center gap-3">
                 {settings.textToSpeech ? (
-                  <Volume2 className="w-5 h-5 text-green-500" />
+                  <Volume2 className="w-5 h-5 text-s-ok" />
                 ) : (
-                  <VolumeX className="w-5 h-5 text-gray-500" />
+                  <VolumeX className="w-5 h-5 text-s-muted" />
                 )}
                 <span>Text to Speech</span>
               </span>
               <span className={`text-xs px-2 py-1 rounded ${
                 settings.textToSpeech 
-                  ? 'bg-green-100 text-green-700 dark:bg-green-900 dark:text-green-300' 
-                  : 'bg-gray-100 dark:bg-gray-700'
+                  ? 'bg-s-ok/10 text-s-ok' 
+                  : 'bg-s-raised'
               }`}>
                 {settings.textToSpeech ? 'On' : 'Off'}
               </span>
@@ -245,15 +245,15 @@ export default function AccessibilityButton() {
                 setIsQuickMenuOpen(false);
                 setIsPanelOpen(true);
               }}
-              className="w-full flex items-center justify-center gap-2 p-3 bg-gradient-to-r from-primary-600 to-secondary-600 text-white rounded-lg hover:opacity-90 transition"
+              className="bg-s-accent text-s-accent-ink w-full flex items-center justify-center gap-2 p-3 rounded-lg hover:opacity-90 transition"
               role="menuitem"
             >
               <Settings className="w-5 h-5" />
               <span>All Accessibility Settings</span>
             </button>
 
-            <p className="text-xs text-gray-500 text-center mt-2">
-              Keyboard shortcut: <kbd className="px-1 py-0.5 bg-gray-200 dark:bg-gray-700 rounded">Alt + A</kbd>
+            <p className="text-xs text-s-muted text-center mt-2">
+              Keyboard shortcut: <kbd className="px-1 py-0.5 bg-s-raised rounded">Alt + A</kbd>
             </p>
           </div>
         </div>

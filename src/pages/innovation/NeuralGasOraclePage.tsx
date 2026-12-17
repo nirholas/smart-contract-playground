@@ -67,27 +67,27 @@ export default function NeuralGasOraclePage() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
+    <div className="min-h-screen bg-s-bg">
       {/* Header */}
-      <div className="bg-gradient-to-r from-cyan-600 to-blue-600 text-white">
+      <div className="bg-s-panel text-s-text">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           <Link 
             to="/innovation" 
-            className="inline-flex items-center gap-2 text-cyan-200 hover:text-white mb-4 transition-colors"
+            className="inline-flex items-center gap-2 text-s-muted hover:text-s-text mb-4 transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
             Back to Innovation Hub
           </Link>
           <div className="flex items-center gap-4">
-            <div className="p-3 bg-white/10 rounded-xl">
+            <div className="p-3 bg-s-raised rounded-xl">
               <Brain className="w-8 h-8" />
             </div>
             <div>
-              <h1 className="text-3xl font-bold flex items-center gap-2">
+              <h1 className="text-[28px] tracking-tight font-semibold flex items-center gap-2">
                 Gas Pattern Scanner
-                <Sparkles className="w-6 h-6 text-yellow-300" />
+                <Sparkles className="w-6 h-6 text-s-warn" />
               </h1>
-              <p className="text-cyan-200 mt-1">
+              <p className="text-s-muted mt-1">
                 Pattern-matching scan of your Solidity for gas-heavy code, with the usual fixes. A heuristic, not a trained model.
               </p>
             </div>
@@ -99,21 +99,21 @@ export default function NeuralGasOraclePage() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {/* Code Editor */}
-          <div className="bg-white dark:bg-gray-800 rounded-xl shadow-lg overflow-hidden">
-            <div className="border-b border-gray-200 dark:border-gray-700 px-4 py-3">
-              <h2 className="font-semibold text-gray-900 dark:text-white">Contract to Analyze</h2>
-              <p className="text-sm text-gray-500 dark:text-gray-400">The scanner counts gas-relevant patterns in this code</p>
+          <div className="bg-s-panel rounded-xl overflow-hidden">
+            <div className="border-b border-s-line px-4 py-3">
+              <h2 className="font-semibold text-s-text">Contract to Analyze</h2>
+              <p className="text-sm text-s-muted">The scanner counts gas-relevant patterns in this code</p>
             </div>
             <textarea
               value={code}
               onChange={(e) => setCode(e.target.value)}
-              className="w-full h-96 p-4 font-mono text-sm bg-gray-900 text-gray-100 resize-none focus:outline-none"
+              className="w-full h-96 p-4 font-mono text-sm bg-s-sunken text-s-text resize-none focus:outline-none"
               spellCheck={false}
             />
           </div>
 
           {/* Gas Pattern Scanner Panel */}
-          <div className="bg-white dark:bg-gray-800 rounded-xl shadow-lg overflow-hidden">
+          <div className="bg-s-panel rounded-xl overflow-hidden">
             <NeuralGasOracle 
               code={code}
               onLog={handleLog}
@@ -123,17 +123,17 @@ export default function NeuralGasOraclePage() {
 
         {/* Logs */}
         {logs.length > 0 && (
-          <div className="mt-6 bg-white dark:bg-gray-800 rounded-xl shadow-lg p-4">
-            <h3 className="font-semibold text-gray-900 dark:text-white mb-3">Scan Log</h3>
+          <div className="mt-6 bg-s-panel rounded-xl p-4">
+            <h3 className="font-semibold text-s-text mb-3">Scan Log</h3>
             <div className="space-y-2 max-h-48 overflow-y-auto">
               {logs.slice(-10).reverse().map((log, i) => (
                 <div 
                   key={i}
                   className={`text-sm px-3 py-2 rounded ${
-                    log.type === 'error' ? 'bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-300' :
-                    log.type === 'warning' ? 'bg-yellow-100 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-300' :
-                    log.type === 'success' ? 'bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-300' :
-                    'bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300'
+                    log.type === 'error' ? 'bg-s-err/10 text-s-err' :
+                    log.type === 'warning' ? 'bg-s-warn/10 text-s-warn' :
+                    log.type === 'success' ? 'bg-s-ok/10 text-s-ok' :
+                    'bg-s-raised text-s-muted'
                   }`}
                 >
                   {log.message}
@@ -144,9 +144,9 @@ export default function NeuralGasOraclePage() {
         )}
 
         {/* What it does */}
-        <div className="mt-8 bg-white dark:bg-gray-800 rounded-lg p-6 shadow">
-          <h3 className="font-semibold text-cyan-600 dark:text-cyan-400">What this tool does</h3>
-          <p className="text-sm text-gray-600 dark:text-gray-400 mt-2">
+        <div className="mt-8 bg-s-panel rounded-lg p-6">
+          <h3 className="font-semibold text-s-accent">What this tool does</h3>
+          <p className="text-sm text-s-muted mt-2">
             It strips comments, then counts mappings, dynamic arrays, loops, external calls, revert strings and events
             with regular expressions and lists the standard fix for each. There is no machine-learning model, no gas
             measurement and no price prediction behind it. To see real gas numbers, compile the contract in the IDE.

@@ -111,7 +111,7 @@ function AppContent() {
     // Render without navbar and footer
     return (
       <div className={`min-h-screen ${mode === 'dark' ? 'dark' : ''}`}>
-        <div className="bg-white dark:bg-black text-gray-900 dark:text-gray-100 min-h-screen">
+        <div className="bg-s-panel text-s-text min-h-screen">
           <Suspense fallback={<PageLoader message="Loading IDE..." />}>
             <Routes>
               <Route path="/ide" element={<SandboxPage />} />

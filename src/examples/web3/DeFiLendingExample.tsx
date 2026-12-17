@@ -72,8 +72,8 @@ export default function DeFiLendingExample() {
   return (
     <div className="max-w-6xl mx-auto">
       <div className="mb-8">
-        <h1 className="text-3xl font-bold mb-2">DeFi Lending Protocol</h1>
-        <p className="text-gray-600 dark:text-gray-400">
+        <h1 className="text-[28px] tracking-tight font-semibold mb-2">DeFi Lending Protocol</h1>
+        <p className="text-s-muted">
           Deposit assets to earn interest and borrow against your collateral
         </p>
       </div>
@@ -82,29 +82,29 @@ export default function DeFiLendingExample() {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
         <div className="card">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-sm text-gray-600 dark:text-gray-400">Total Deposited</span>
-            <ArrowDownCircle className="w-5 h-5 text-green-600" />
+            <span className="text-sm text-s-muted">Total Deposited</span>
+            <ArrowDownCircle className="w-5 h-5 text-s-ok" />
           </div>
-          <p className="text-2xl font-bold">${collateralValue.toFixed(2)}</p>
+          <p className="text-2xl font-semibold">${collateralValue.toFixed(2)}</p>
         </div>
         
         <div className="card">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-sm text-gray-600 dark:text-gray-400">Total Borrowed</span>
-            <ArrowUpCircle className="w-5 h-5 text-red-600" />
+            <span className="text-sm text-s-muted">Total Borrowed</span>
+            <ArrowUpCircle className="w-5 h-5 text-s-err" />
           </div>
-          <p className="text-2xl font-bold">${borrowValue.toFixed(2)}</p>
+          <p className="text-2xl font-semibold">${borrowValue.toFixed(2)}</p>
         </div>
         
         <div className="card">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-sm text-gray-600 dark:text-gray-400">Health Factor</span>
-            <DollarSign className="w-5 h-5 text-blue-600" />
+            <span className="text-sm text-s-muted">Health Factor</span>
+            <DollarSign className="w-5 h-5 text-s-accent" />
           </div>
-          <p className={`text-2xl font-bold ${
-            healthFactor < 1.2 ? 'text-red-600' : 
-            healthFactor < 1.5 ? 'text-yellow-600' : 
-            'text-green-600'
+          <p className={`text-2xl font-semibold ${
+            healthFactor < 1.2 ? 'text-s-err' : 
+            healthFactor < 1.5 ? 'text-s-warn' : 
+            'text-s-ok'
           }`}>
             {healthFactor === Infinity ? '∞' : healthFactor.toFixed(2)}
           </p>
@@ -114,8 +114,8 @@ export default function DeFiLendingExample() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
         {/* Deposit Section */}
         <div className="card">
-          <h2 className="text-xl font-bold mb-4 flex items-center">
-            <ArrowDownCircle className="w-5 h-5 mr-2 text-green-600" />
+          <h2 className="text-[17px] font-semibold mb-4 flex items-center">
+            <ArrowDownCircle className="w-5 h-5 mr-2 text-s-ok" />
             Deposit & Earn
           </h2>
           
@@ -124,7 +124,7 @@ export default function DeFiLendingExample() {
             <select
               value={selectedAsset}
               onChange={(e) => setSelectedAsset(e.target.value)}
-              className="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800"
+              className="w-full px-4 py-2 rounded-lg border border-s-line bg-s-panel"
             >
               {assets.map(asset => (
                 <option key={asset.symbol} value={asset.symbol}>
@@ -141,7 +141,7 @@ export default function DeFiLendingExample() {
               value={depositAmount}
               onChange={(e) => setDepositAmount(e.target.value)}
               placeholder="0.0"
-              className="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800"
+              className="w-full px-4 py-2 rounded-lg border border-s-line bg-s-panel"
             />
           </div>
 
@@ -153,7 +153,7 @@ export default function DeFiLendingExample() {
           </button>
 
           {Object.keys(deposits).length > 0 && (
-            <div className="mt-4 pt-4 border-t border-gray-200 dark:border-gray-700">
+            <div className="mt-4 pt-4 border-t border-s-line">
               <p className="text-sm font-medium mb-2">Your Deposits:</p>
               {Object.entries(deposits).map(([symbol, amount]) => (
                 <div key={symbol} className="flex justify-between text-sm py-1">
@@ -167,8 +167,8 @@ export default function DeFiLendingExample() {
 
         {/* Borrow Section */}
         <div className="card">
-          <h2 className="text-xl font-bold mb-4 flex items-center">
-            <ArrowUpCircle className="w-5 h-5 mr-2 text-red-600" />
+          <h2 className="text-[17px] font-semibold mb-4 flex items-center">
+            <ArrowUpCircle className="w-5 h-5 mr-2 text-s-err" />
             Borrow
           </h2>
           
@@ -177,7 +177,7 @@ export default function DeFiLendingExample() {
             <select
               value={selectedAsset}
               onChange={(e) => setSelectedAsset(e.target.value)}
-              className="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800"
+              className="w-full px-4 py-2 rounded-lg border border-s-line bg-s-panel"
             >
               {assets.map(asset => (
                 <option key={asset.symbol} value={asset.symbol}>
@@ -194,9 +194,9 @@ export default function DeFiLendingExample() {
               value={borrowAmount}
               onChange={(e) => setBorrowAmount(e.target.value)}
               placeholder="0.0"
-              className="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800"
+              className="w-full px-4 py-2 rounded-lg border border-s-line bg-s-panel"
             />
-            <p className="text-xs text-gray-500 mt-1">
+            <p className="text-xs text-s-muted mt-1">
               Available to borrow: ${(collateralValue * 0.75 - borrowValue).toFixed(2)}
             </p>
           </div>
@@ -210,7 +210,7 @@ export default function DeFiLendingExample() {
           </button>
 
           {Object.keys(borrows).length > 0 && (
-            <div className="mt-4 pt-4 border-t border-gray-200 dark:border-gray-700">
+            <div className="mt-4 pt-4 border-t border-s-line">
               <p className="text-sm font-medium mb-2">Your Borrows:</p>
               {Object.entries(borrows).map(([symbol, amount]) => (
                 <div key={symbol} className="flex justify-between text-sm py-1">
@@ -225,11 +225,11 @@ export default function DeFiLendingExample() {
 
       {/* Market Info */}
       <div className="card mt-8">
-        <h2 className="text-xl font-bold mb-4">Market Rates</h2>
+        <h2 className="text-[17px] font-semibold mb-4">Market Rates</h2>
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
-              <tr className="border-b border-gray-200 dark:border-gray-700">
+              <tr className="border-b border-s-line">
                 <th className="text-left py-2">Asset</th>
                 <th className="text-right py-2">Deposit APY</th>
                 <th className="text-right py-2">Borrow Rate</th>
@@ -238,10 +238,10 @@ export default function DeFiLendingExample() {
             </thead>
             <tbody>
               {assets.map(asset => (
-                <tr key={asset.symbol} className="border-b border-gray-100 dark:border-gray-800">
+                <tr key={asset.symbol} className="border-b border-s-line">
                   <td className="py-2 font-medium">{asset.symbol}</td>
-                  <td className="text-right text-green-600">{asset.apy}%</td>
-                  <td className="text-right text-red-600">{asset.borrowRate}%</td>
+                  <td className="text-right text-s-ok">{asset.apy}%</td>
+                  <td className="text-right text-s-err">{asset.borrowRate}%</td>
                   <td className="text-right">${asset.price.toLocaleString()}</td>
                 </tr>
               ))}
@@ -251,8 +251,8 @@ export default function DeFiLendingExample() {
       </div>
 
       {/* Demo Notice */}
-      <div className="card bg-blue-50 dark:bg-blue-900/20 border-blue-200 dark:border-blue-800 mt-6">
-        <p className="text-sm text-blue-900 dark:text-blue-200">
+      <div className="card bg-s-accent-soft border-s-accent/30 mt-6">
+        <p className="text-sm text-s-text">
           <strong>Demo Mode:</strong> This is a simulation of a DeFi lending protocol like Aave or Compound. 
           In production, this would interact with smart contracts on-chain for deposits, borrows, and interest accrual.
         </p>

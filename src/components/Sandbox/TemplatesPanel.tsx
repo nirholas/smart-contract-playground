@@ -38,9 +38,9 @@ const CATEGORIES = [
 ] as const;
 
 const DIFFICULTY_COLORS = {
-  beginner: 'bg-green-500/20 text-green-400',
-  intermediate: 'bg-yellow-500/20 text-yellow-400',
-  advanced: 'bg-red-500/20 text-red-400',
+  beginner: 'bg-s-ok/10 text-s-ok',
+  intermediate: 'bg-s-warn/10 text-s-warn',
+  advanced: 'bg-s-err/10 text-s-err',
 };
 
 export default function TemplatesPanel({ onSelectTemplate, onClose }: TemplatesPanelProps) {
@@ -91,29 +91,29 @@ export default function TemplatesPanel({ onSelectTemplate, onClose }: TemplatesP
   };
 
   return (
-    <div className="flex flex-col h-full bg-gray-800 text-white">
+    <div className="flex flex-col h-full bg-s-panel text-s-text">
       {/* Header */}
-      <div className="flex items-center justify-between p-4 border-b border-gray-700">
+      <div className="flex items-center justify-between p-4 border-b border-s-line">
         <h2 className="font-semibold flex items-center gap-2">
-          <Sparkles className="w-5 h-5 text-primary-500" />
+          <Sparkles className="w-5 h-5 text-s-accent" />
           Templates
         </h2>
         {onClose && (
-          <button onClick={onClose} className="p-1 hover:bg-gray-700 rounded">
+          <button onClick={onClose} className="p-1 hover:bg-s-raised rounded">
             <X className="w-5 h-5" />
           </button>
         )}
       </div>
 
       {/* Tabs */}
-      <div className="flex border-b border-gray-700">
+      <div className="flex border-b border-s-line">
         <button
           onClick={() => setActiveTab('templates')}
           className={cn(
             "flex-1 py-3 text-sm font-medium transition-colors",
             activeTab === 'templates'
-              ? "text-primary-400 border-b-2 border-primary-500"
-              : "text-gray-400 hover:text-white"
+              ? "text-s-accent border-b-2 border-s-accent"
+              : "text-s-muted hover:text-s-text"
           )}
         >
           Templates
@@ -123,8 +123,8 @@ export default function TemplatesPanel({ onSelectTemplate, onClose }: TemplatesP
           className={cn(
             "flex-1 py-3 text-sm font-medium transition-colors flex items-center justify-center gap-2",
             activeTab === 'ai'
-              ? "text-primary-400 border-b-2 border-primary-500"
-              : "text-gray-400 hover:text-white"
+              ? "text-s-accent border-b-2 border-s-accent"
+              : "text-s-muted hover:text-s-text"
           )}
         >
           <Sparkles className="w-4 h-4" />
@@ -135,7 +135,7 @@ export default function TemplatesPanel({ onSelectTemplate, onClose }: TemplatesP
       {activeTab === 'ai' ? (
         /* AI Builder Tab */
         <div className="p-4 flex flex-col gap-4">
-          <p className="text-sm text-gray-400">
+          <p className="text-sm text-s-muted">
             Describe what you want to build and AI will generate it.
           </p>
           
@@ -143,13 +143,13 @@ export default function TemplatesPanel({ onSelectTemplate, onClose }: TemplatesP
             value={aiPrompt}
             onChange={(e) => setAiPrompt(e.target.value)}
             placeholder="e.g., A crypto wallet dashboard with balance display..."
-            className="w-full h-32 p-3 bg-gray-900 border border-gray-700 rounded-lg text-sm resize-none focus:outline-none focus:border-primary-500"
+            className="w-full h-32 p-3 bg-s-sunken border border-s-line rounded-lg text-sm resize-none focus:outline-none focus:border-s-accent"
           />
           
           <button
             onClick={handleAIGenerate}
             disabled={isGenerating || !aiPrompt.trim()}
-            className="w-full py-3 bg-gradient-to-r from-primary-600 to-purple-600 rounded-lg font-medium flex items-center justify-center gap-2 disabled:opacity-50 hover:opacity-90 transition-opacity"
+            className="bg-s-panel border-s-line border w-full py-3 rounded-lg font-medium flex items-center justify-center gap-2 disabled:opacity-50 hover:opacity-90 transition-opacity"
           >
             {isGenerating ? (
               <>
@@ -165,13 +165,13 @@ export default function TemplatesPanel({ onSelectTemplate, onClose }: TemplatesP
           </button>
 
           <div className="mt-4">
-            <p className="text-xs text-gray-500 mb-2">Try these:</p>
+            <p className="text-xs text-s-muted mb-2">Try these:</p>
             <div className="flex flex-wrap gap-2">
               {['Wallet connect UI', 'NFT gallery', 'Todo app', 'Dashboard'].map((prompt) => (
                 <button
                   key={prompt}
                   onClick={() => setAiPrompt(prompt)}
-                  className="px-3 py-1.5 text-xs bg-gray-700 hover:bg-gray-600 rounded-full transition-colors"
+                  className="px-3 py-1.5 text-xs bg-s-raised hover:bg-s-line rounded-full transition-colors"
                 >
                   {prompt}
                 </button>
@@ -185,13 +185,13 @@ export default function TemplatesPanel({ onSelectTemplate, onClose }: TemplatesP
           {/* Search */}
           <div className="p-3">
             <div className="relative">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500" />
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-s-muted" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search templates..."
-                className="w-full pl-10 pr-4 py-2 bg-gray-900 border border-gray-700 rounded-lg text-sm focus:outline-none focus:border-primary-500"
+                className="w-full pl-10 pr-4 py-2 bg-s-sunken border border-s-line rounded-lg text-sm focus:outline-none focus:border-s-accent"
               />
             </div>
           </div>
@@ -207,8 +207,8 @@ export default function TemplatesPanel({ onSelectTemplate, onClose }: TemplatesP
                   className={cn(
                     "flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-colors",
                     selectedCategory === cat.id
-                      ? "bg-primary-600 text-white"
-                      : "bg-gray-700 text-gray-300 hover:bg-gray-600"
+                      ? "bg-s-accent text-s-accent-ink"
+                      : "bg-s-raised text-s-muted hover:bg-s-line"
                   )}
                 >
                   <Icon className="w-3.5 h-3.5" />
@@ -221,7 +221,7 @@ export default function TemplatesPanel({ onSelectTemplate, onClose }: TemplatesP
           {/* Template List */}
           <div className="flex-1 overflow-y-auto px-3 pb-3 space-y-2">
             {filteredTemplates.length === 0 ? (
-              <div className="text-center py-8 text-gray-500">
+              <div className="text-center py-8 text-s-muted">
                 No templates found
               </div>
             ) : (
@@ -229,18 +229,18 @@ export default function TemplatesPanel({ onSelectTemplate, onClose }: TemplatesP
                 <button
                   key={template.id}
                   onClick={() => handleSelectTemplate(template)}
-                  className="w-full p-4 bg-gray-900 hover:bg-gray-700 rounded-lg text-left transition-colors group"
+                  className="w-full p-4 bg-s-sunken hover:bg-s-raised rounded-lg text-left transition-colors group"
                 >
                   <div className="flex items-start justify-between">
                     <div className="flex-1 min-w-0">
-                      <h3 className="font-medium text-sm truncate group-hover:text-primary-400 transition-colors">
+                      <h3 className="font-medium text-[14px] truncate group-hover:text-s-accent transition-colors">
                         {template.name}
                       </h3>
-                      <p className="text-xs text-gray-500 mt-1 line-clamp-2">
+                      <p className="text-xs text-s-muted mt-1 line-clamp-2">
                         {template.description}
                       </p>
                     </div>
-                    <ChevronRight className="w-4 h-4 text-gray-600 group-hover:text-primary-400 flex-shrink-0 ml-2" />
+                    <ChevronRight className="w-4 h-4 text-s-muted group-hover:text-s-accent flex-shrink-0 ml-2" />
                   </div>
                   <div className="flex items-center gap-2 mt-2">
                     <span className={cn(
@@ -249,7 +249,7 @@ export default function TemplatesPanel({ onSelectTemplate, onClose }: TemplatesP
                     )}>
                       {template.difficulty}
                     </span>
-                    <span className="text-xs text-gray-600">
+                    <span className="text-xs text-s-muted">
                       {template.files.length} files
                     </span>
                   </div>

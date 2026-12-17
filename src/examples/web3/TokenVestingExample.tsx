@@ -102,8 +102,8 @@ export default function TokenVestingExample() {
   return (
     <div className="max-w-6xl mx-auto">
       <div className="mb-8">
-        <h1 className="text-3xl font-bold mb-2">Token Vesting</h1>
-        <p className="text-gray-600 dark:text-gray-400">
+        <h1 className="text-[28px] tracking-tight font-semibold mb-2">Token Vesting</h1>
+        <p className="text-s-muted">
           Time-locked token distribution for team members and investors
         </p>
       </div>
@@ -112,28 +112,28 @@ export default function TokenVestingExample() {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
         <div className="card">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-sm text-gray-600 dark:text-gray-400">Total Schedules</span>
-            <Clock className="w-5 h-5 text-blue-600" />
+            <span className="text-sm text-s-muted">Total Schedules</span>
+            <Clock className="w-5 h-5 text-s-accent" />
           </div>
-          <p className="text-2xl font-bold">{schedules.length}</p>
+          <p className="text-2xl font-semibold">{schedules.length}</p>
         </div>
         
         <div className="card">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-sm text-gray-600 dark:text-gray-400">Total Locked</span>
-            <Lock className="w-5 h-5 text-purple-600" />
+            <span className="text-sm text-s-muted">Total Locked</span>
+            <Lock className="w-5 h-5 text-s-accent" />
           </div>
-          <p className="text-2xl font-bold">
+          <p className="text-2xl font-semibold">
             {schedules.reduce((sum, s) => sum + (s.totalAmount - s.released), 0).toLocaleString()}
           </p>
         </div>
         
         <div className="card">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-sm text-gray-600 dark:text-gray-400">Total Released</span>
-            <Unlock className="w-5 h-5 text-green-600" />
+            <span className="text-sm text-s-muted">Total Released</span>
+            <Unlock className="w-5 h-5 text-s-ok" />
           </div>
-          <p className="text-2xl font-bold">
+          <p className="text-2xl font-semibold">
             {schedules.reduce((sum, s) => sum + s.released, 0).toLocaleString()}
           </p>
         </div>
@@ -141,7 +141,7 @@ export default function TokenVestingExample() {
 
       {/* Create New Schedule */}
       <div className="card mb-8">
-        <h2 className="text-xl font-bold mb-4">Create Vesting Schedule</h2>
+        <h2 className="text-[17px] font-semibold mb-4">Create Vesting Schedule</h2>
         
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
@@ -151,7 +151,7 @@ export default function TokenVestingExample() {
               value={newSchedule.beneficiary}
               onChange={(e) => setNewSchedule({ ...newSchedule, beneficiary: e.target.value })}
               placeholder="0x..."
-              className="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800"
+              className="w-full px-4 py-2 rounded-lg border border-s-line bg-s-panel"
             />
           </div>
 
@@ -162,7 +162,7 @@ export default function TokenVestingExample() {
               value={newSchedule.amount}
               onChange={(e) => setNewSchedule({ ...newSchedule, amount: e.target.value })}
               placeholder="0"
-              className="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800"
+              className="w-full px-4 py-2 rounded-lg border border-s-line bg-s-panel"
             />
           </div>
 
@@ -172,7 +172,7 @@ export default function TokenVestingExample() {
               type="number"
               value={newSchedule.duration}
               onChange={(e) => setNewSchedule({ ...newSchedule, duration: e.target.value })}
-              className="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800"
+              className="w-full px-4 py-2 rounded-lg border border-s-line bg-s-panel"
             />
           </div>
 
@@ -182,7 +182,7 @@ export default function TokenVestingExample() {
               type="number"
               value={newSchedule.cliff}
               onChange={(e) => setNewSchedule({ ...newSchedule, cliff: e.target.value })}
-              className="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800"
+              className="w-full px-4 py-2 rounded-lg border border-s-line bg-s-panel"
             />
           </div>
         </div>
@@ -194,7 +194,7 @@ export default function TokenVestingExample() {
 
       {/* Vesting Schedules */}
       <div className="space-y-4">
-        <h2 className="text-xl font-bold">Vesting Schedules</h2>
+        <h2 className="text-[17px] font-semibold">Vesting Schedules</h2>
         
         {schedules.map((schedule, index) => {
           const vested = calculateVestedAmount(schedule);
@@ -207,24 +207,24 @@ export default function TokenVestingExample() {
             <div key={index} className="card">
               <div className="flex items-start justify-between mb-4">
                 <div className="flex-1">
-                  <h3 className="font-bold mb-1">
+                  <h3 className="font-semibold mb-1">
                     Beneficiary: <span className="font-mono text-sm">{schedule.beneficiary}</span>
                   </h3>
                   <div className="grid grid-cols-2 gap-2 text-sm">
                     <div>
-                      <span className="text-gray-600 dark:text-gray-400">Total Amount:</span>
+                      <span className="text-s-muted">Total Amount:</span>
                       <span className="font-semibold ml-2">{schedule.totalAmount.toLocaleString()}</span>
                     </div>
                     <div>
-                      <span className="text-gray-600 dark:text-gray-400">Duration:</span>
+                      <span className="text-s-muted">Duration:</span>
                       <span className="font-semibold ml-2">{schedule.duration} days</span>
                     </div>
                     <div>
-                      <span className="text-gray-600 dark:text-gray-400">Cliff:</span>
+                      <span className="text-s-muted">Cliff:</span>
                       <span className="font-semibold ml-2">{schedule.cliffDuration} days</span>
                     </div>
                     <div>
-                      <span className="text-gray-600 dark:text-gray-400">Elapsed:</span>
+                      <span className="text-s-muted">Elapsed:</span>
                       <span className="font-semibold ml-2">{elapsedDays} days</span>
                     </div>
                   </div>
@@ -232,8 +232,8 @@ export default function TokenVestingExample() {
               </div>
 
               {isCliffActive && (
-                <div className="mb-4 p-3 bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-lg">
-                  <p className="text-sm text-yellow-900 dark:text-yellow-200">
+                <div className="mb-4 p-3 bg-s-warn/10 border border-s-warn/30 rounded-lg">
+                  <p className="text-sm text-s-text">
                     <Lock className="w-4 h-4 inline mr-1" />
                     Cliff period active. {schedule.cliffDuration - elapsedDays} days remaining.
                   </p>
@@ -246,9 +246,9 @@ export default function TokenVestingExample() {
                   <span>Vesting Progress</span>
                   <span className="font-semibold">{vestedPercentage.toFixed(1)}%</span>
                 </div>
-                <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-3">
+                <div className="w-full bg-s-raised rounded-full h-3">
                   <div
-                    className="bg-gradient-to-r from-blue-500 to-green-500 h-3 rounded-full transition-all"
+                    className="bg-s-accent h-3 rounded-full transition-all"
                     style={{ width: `${Math.min(vestedPercentage, 100)}%` }}
                   />
                 </div>
@@ -256,17 +256,17 @@ export default function TokenVestingExample() {
 
               {/* Token Breakdown */}
               <div className="grid grid-cols-3 gap-4 mb-4">
-                <div className="text-center p-3 bg-gray-50 dark:bg-gray-700/50 rounded-lg">
-                  <p className="text-xs text-gray-600 dark:text-gray-400 mb-1">Vested</p>
-                  <p className="font-bold text-blue-600">{Math.floor(vested).toLocaleString()}</p>
+                <div className="text-center p-3 bg-s-raised rounded-lg">
+                  <p className="text-xs text-s-muted mb-1">Vested</p>
+                  <p className="font-semibold text-s-accent">{Math.floor(vested).toLocaleString()}</p>
                 </div>
-                <div className="text-center p-3 bg-gray-50 dark:bg-gray-700/50 rounded-lg">
-                  <p className="text-xs text-gray-600 dark:text-gray-400 mb-1">Released</p>
-                  <p className="font-bold text-green-600">{schedule.released.toLocaleString()}</p>
+                <div className="text-center p-3 bg-s-raised rounded-lg">
+                  <p className="text-xs text-s-muted mb-1">Released</p>
+                  <p className="font-semibold text-s-ok">{schedule.released.toLocaleString()}</p>
                 </div>
-                <div className="text-center p-3 bg-gray-50 dark:bg-gray-700/50 rounded-lg">
-                  <p className="text-xs text-gray-600 dark:text-gray-400 mb-1">Releasable</p>
-                  <p className="font-bold text-purple-600">{Math.floor(releasable).toLocaleString()}</p>
+                <div className="text-center p-3 bg-s-raised rounded-lg">
+                  <p className="text-xs text-s-muted mb-1">Releasable</p>
+                  <p className="font-semibold text-s-accent">{Math.floor(releasable).toLocaleString()}</p>
                 </div>
               </div>
 
@@ -283,8 +283,8 @@ export default function TokenVestingExample() {
       </div>
 
       {/* Demo Notice */}
-      <div className="card bg-blue-50 dark:bg-blue-900/20 border-blue-200 dark:border-blue-800 mt-6">
-        <p className="text-sm text-blue-900 dark:text-blue-200">
+      <div className="card bg-s-accent-soft border-s-accent/30 mt-6">
+        <p className="text-sm text-s-text">
           <strong>Demo Mode:</strong> This demonstrates token vesting contracts used for team allocations and investor lockups. 
           Tokens vest linearly over time after an optional cliff period, ensuring long-term alignment.
         </p>

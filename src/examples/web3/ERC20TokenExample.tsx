@@ -57,8 +57,8 @@ export default function ERC20TokenExample() {
   return (
     <div className="max-w-4xl mx-auto">
       <div className="mb-8">
-        <h1 className="text-3xl font-bold mb-2">ERC-20 Token</h1>
-        <p className="text-gray-600 dark:text-gray-400">
+        <h1 className="text-[28px] tracking-tight font-semibold mb-2">ERC-20 Token</h1>
+        <p className="text-s-muted">
           Fungible token standard for cryptocurrencies
         </p>
       </div>
@@ -66,7 +66,7 @@ export default function ERC20TokenExample() {
       {/* Token Info */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
         <div className="card">
-          <h3 className="text-sm text-gray-600 dark:text-gray-400 mb-2">Token Information</h3>
+          <h3 className="text-[14px] text-s-muted mb-2">Token Information</h3>
           <div className="space-y-2">
             <div className="flex justify-between">
               <span className="text-sm">Name:</span>
@@ -89,16 +89,16 @@ export default function ERC20TokenExample() {
 
         <div className="card">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-sm text-gray-600 dark:text-gray-400">Your Balance</span>
-            <Coins className="w-5 h-5 text-blue-600" />
+            <span className="text-sm text-s-muted">Your Balance</span>
+            <Coins className="w-5 h-5 text-s-accent" />
           </div>
-          <p className="text-3xl font-bold">{tokenInfo.yourBalance.toLocaleString()} {tokenInfo.symbol}</p>
+          <p className="text-3xl font-semibold">{tokenInfo.yourBalance.toLocaleString()} {tokenInfo.symbol}</p>
         </div>
       </div>
 
       {/* Transfer Section */}
       <div className="card mb-8">
-        <h2 className="text-xl font-bold mb-4">Transfer Tokens</h2>
+        <h2 className="text-[17px] font-semibold mb-4">Transfer Tokens</h2>
         
         <div className="space-y-4">
           <div>
@@ -108,7 +108,7 @@ export default function ERC20TokenExample() {
               value={recipient}
               onChange={(e) => setRecipient(e.target.value)}
               placeholder="0x..."
-              className="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800"
+              className="w-full px-4 py-2 rounded-lg border border-s-line bg-s-panel"
             />
           </div>
 
@@ -119,9 +119,9 @@ export default function ERC20TokenExample() {
               value={amount}
               onChange={(e) => setAmount(e.target.value)}
               placeholder="0.0"
-              className="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800"
+              className="w-full px-4 py-2 rounded-lg border border-s-line bg-s-panel"
             />
-            <p className="text-xs text-gray-500 mt-1">
+            <p className="text-xs text-s-muted mt-1">
               Available: {tokenInfo.yourBalance} {tokenInfo.symbol}
             </p>
           </div>
@@ -135,15 +135,15 @@ export default function ERC20TokenExample() {
       {/* Transaction History */}
       {transactions.length > 0 && (
         <div className="card">
-          <h2 className="text-xl font-bold mb-4">Recent Transactions</h2>
+          <h2 className="text-[17px] font-semibold mb-4">Recent Transactions</h2>
           <div className="space-y-2">
             {transactions.map((tx, idx) => (
-              <div key={idx} className="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-700/50 rounded-lg">
+              <div key={idx} className="flex items-center justify-between p-3 bg-s-raised rounded-lg">
                 <div className="flex-1">
                   <p className="text-sm font-medium">
                     {tx.from} → {tx.to}
                   </p>
-                  <p className="text-xs text-gray-500">
+                  <p className="text-xs text-s-muted">
                     {new Date(tx.timestamp).toLocaleString()}
                   </p>
                 </div>
@@ -156,8 +156,8 @@ export default function ERC20TokenExample() {
 
       {/* Smart Contract Code Preview */}
       <div className="card mt-8">
-        <h2 className="text-xl font-bold mb-4">Sample ERC-20 Contract</h2>
-        <pre className="bg-gray-900 text-gray-100 p-4 rounded-lg overflow-x-auto text-xs">
+        <h2 className="text-[17px] font-semibold mb-4">Sample ERC-20 Contract</h2>
+        <pre className="bg-s-sunken text-s-text p-4 rounded-lg overflow-x-auto text-xs">
 {`// SPDX-License-Identifier: MIT
 pragma solidity ^0.8.0;
 
@@ -206,8 +206,8 @@ contract ERC20Token {
       </div>
 
       {/* Demo Notice */}
-      <div className="card bg-blue-50 dark:bg-blue-900/20 border-blue-200 dark:border-blue-800 mt-6">
-        <p className="text-sm text-blue-900 dark:text-blue-200">
+      <div className="card bg-s-accent-soft border-s-accent/30 mt-6">
+        <p className="text-sm text-s-text">
           <strong>Demo Mode:</strong> This demonstrates the ERC-20 token standard used by most cryptocurrencies on Ethereum. 
           The standard defines transfer, approve, and transferFrom functions for token transfers and allowances.
         </p>

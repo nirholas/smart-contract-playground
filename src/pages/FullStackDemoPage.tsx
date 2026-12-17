@@ -278,45 +278,45 @@ export default function FullStackDemoPage() {
           showContractTemplates={true}
         />
       )}
-      <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
+      <div className="min-h-screen bg-s-bg">
         {/* Header */}
-        <div className="bg-gradient-to-r from-purple-600 via-blue-600 to-cyan-500 text-white">
+        <div className="bg-s-panel text-s-text">
           <div className="max-w-7xl mx-auto px-4 py-8">
             <Link 
               to="/examples" 
-              className="inline-flex items-center gap-2 text-white/80 hover:text-white mb-4 transition-colors"
+              className="inline-flex items-center gap-2 text-s-muted hover:text-s-text mb-4 transition-colors"
             >
               <ArrowLeft className="w-4 h-4" />
               Back to Examples
             </Link>
             
             <div className="flex items-center gap-3 mb-4">
-              <div className="p-3 bg-white/20 rounded-xl">
+              <div className="p-3 bg-s-raised rounded-xl">
                 <Rocket className="w-8 h-8" />
               </div>
               <div>
-                <h1 className="text-3xl font-bold">Full-Stack Playground</h1>
-                <p className="text-white/80">Edit React + Solidity + CSS with live preview</p>
+                <h1 className="text-[28px] tracking-tight font-semibold">Full-Stack Playground</h1>
+                <p className="text-s-muted">Edit React + Solidity + CSS with live preview</p>
               </div>
             </div>
 
             <div className="flex flex-wrap gap-2 mt-4">
               <button
                 onClick={() => setShowTemplateSelector(true)}
-                className="px-4 py-1.5 bg-white/20 hover:bg-white/30 rounded-full text-sm flex items-center gap-2 transition-colors"
+                className="px-4 py-1.5 bg-s-raised hover:bg-s-line rounded-full text-sm flex items-center gap-2 transition-colors"
               >
                 <FileCode className="w-4 h-4" />
                 Load Template (46 available)
               </button>
-              <span className="px-3 py-1 bg-white/20 rounded-full text-sm flex items-center gap-1">
+              <span className="px-3 py-1 bg-s-raised rounded-full text-sm flex items-center gap-1">
                 <Sparkles className="w-3 h-3" /> Live Preview
               </span>
-              <span className="px-3 py-1 bg-white/20 rounded-full text-sm flex items-center gap-1">
+              <span className="px-3 py-1 bg-s-raised rounded-full text-sm flex items-center gap-1">
                 <Zap className="w-3 h-3" /> Multi-File Editor
             </span>
-            <span className="px-3 py-1 bg-purple-400/30 rounded-full text-sm">React</span>
-            <span className="px-3 py-1 bg-blue-400/30 rounded-full text-sm">Solidity</span>
-            <span className="px-3 py-1 bg-pink-400/30 rounded-full text-sm">CSS</span>
+            <span className="px-3 py-1 bg-s-accent-soft rounded-full text-sm">React</span>
+            <span className="px-3 py-1 bg-s-accent-soft rounded-full text-sm">Solidity</span>
+            <span className="px-3 py-1 bg-s-accent-soft rounded-full text-sm">CSS</span>
           </div>
         </div>
       </div>
@@ -324,14 +324,14 @@ export default function FullStackDemoPage() {
       {/* Main Content */}
       <div className="max-w-7xl mx-auto px-4 py-8">
         {/* Info Banner */}
-        <div className="mb-8 p-4 bg-gradient-to-r from-purple-50 to-blue-50 dark:from-purple-900/20 dark:to-blue-900/20 border border-purple-200 dark:border-purple-800 rounded-xl">
+        <div className="bg-s-panel mb-8 p-4 border border-s-accent/30 rounded-xl">
           <div className="flex items-start gap-3">
-            <Sparkles className="w-5 h-5 text-purple-600 dark:text-purple-400 mt-0.5" />
+            <Sparkles className="w-5 h-5 text-s-accent mt-0.5" />
             <div>
-              <h3 className="font-semibold text-purple-900 dark:text-purple-100">
+              <h3 className="font-semibold text-s-text">
                 🎉 New! Full-Stack Code Editing
               </h3>
-              <p className="text-sm text-purple-700 dark:text-purple-300 mt-1">
+              <p className="text-sm text-s-muted mt-1">
                 Edit the React component and see changes instantly! The Solidity contract shows the backend logic. 
                 Switch between files using the tabs above the editor.
               </p>
@@ -348,24 +348,24 @@ export default function FullStackDemoPage() {
 
         {/* Next Steps */}
         <div className="mt-8 grid md:grid-cols-3 gap-4">
-          <div className="p-4 bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700">
+          <div className="p-4 bg-s-panel rounded-xl border border-s-line">
             <div className="text-2xl mb-2">1️⃣</div>
             <h4 className="font-semibold mb-1">Edit the React Code</h4>
-            <p className="text-sm text-gray-600 dark:text-gray-400">
+            <p className="text-sm text-s-muted">
               Try changing button colors, text, or add new features to the WalletButton component.
             </p>
           </div>
-          <div className="p-4 bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700">
+          <div className="p-4 bg-s-panel rounded-xl border border-s-line">
             <div className="text-2xl mb-2">2️⃣</div>
             <h4 className="font-semibold mb-1">View the Contract</h4>
-            <p className="text-sm text-gray-600 dark:text-gray-400">
+            <p className="text-sm text-s-muted">
               Switch to the Solidity tab to see the smart contract that would power this on-chain.
             </p>
           </div>
-          <div className="p-4 bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700">
+          <div className="p-4 bg-s-panel rounded-xl border border-s-line">
             <div className="text-2xl mb-2">3️⃣</div>
             <h4 className="font-semibold mb-1">Customize Styles</h4>
-            <p className="text-sm text-gray-600 dark:text-gray-400">
+            <p className="text-sm text-s-muted">
               Edit the CSS file to change colors, animations, and styling of components.
             </p>
           </div>

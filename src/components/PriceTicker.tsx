@@ -30,14 +30,14 @@ function formatPrice(price: number): string {
 }
 
 const COIN_SYMBOLS: Record<string, { symbol: string; color: string }> = {
-  bitcoin: { symbol: '₿', color: 'text-orange-400' },
-  ethereum: { symbol: 'Ξ', color: 'text-purple-400' },
-  solana: { symbol: '◎', color: 'text-gradient-to-r from-purple-500 to-cyan-500' },
-  bnb: { symbol: 'BNB', color: 'text-yellow-400' },
-  cardano: { symbol: 'ADA', color: 'text-blue-400' },
-  polkadot: { symbol: 'DOT', color: 'text-pink-400' },
-  avalanche: { symbol: 'AVAX', color: 'text-red-400' },
-  polygon: { symbol: 'MATIC', color: 'text-purple-500' },
+  bitcoin: { symbol: '₿', color: 'text-s-warn' },
+  ethereum: { symbol: 'Ξ', color: 'text-s-accent' },
+  solana: { symbol: '◎', color: 'text-s-accent' },
+  bnb: { symbol: 'BNB', color: 'text-s-warn' },
+  cardano: { symbol: 'ADA', color: 'text-s-accent' },
+  polkadot: { symbol: 'DOT', color: 'text-s-accent' },
+  avalanche: { symbol: 'AVAX', color: 'text-s-err' },
+  polygon: { symbol: 'MATIC', color: 'text-s-accent' },
 };
 
 export default function PriceTicker({
@@ -53,8 +53,8 @@ export default function PriceTicker({
       <div className="flex items-center gap-4 text-sm animate-pulse">
         {coins.map((coin) => (
           <div key={coin} className="flex items-center gap-2">
-            <div className="w-4 h-4 bg-gray-700 rounded-full"></div>
-            <div className="w-16 h-4 bg-gray-700 rounded"></div>
+            <div className="w-4 h-4 bg-s-raised rounded-full"></div>
+            <div className="w-16 h-4 bg-s-raised rounded"></div>
           </div>
         ))}
       </div>
@@ -72,7 +72,7 @@ export default function PriceTicker({
           const priceData = data[coin];
           if (!priceData) return null;
           
-          const coinInfo = COIN_SYMBOLS[coin] || { symbol: coin.charAt(0).toUpperCase(), color: 'text-gray-400' };
+          const coinInfo = COIN_SYMBOLS[coin] || { symbol: coin.charAt(0).toUpperCase(), color: 'text-s-muted' };
           const isPositive = priceData.usd_24h_change >= 0;
           
           return (
@@ -81,9 +81,9 @@ export default function PriceTicker({
               className={`flex items-center gap-2 ${compact ? 'gap-1' : 'gap-2'} group-hover:opacity-75 transition-opacity`}
             >
               <span className={coinInfo.color}>{coinInfo.symbol}</span>
-              <span className="text-white font-medium">{formatPrice(priceData.usd)}</span>
+              <span className="text-s-text font-medium">{formatPrice(priceData.usd)}</span>
               {showChange && (
-                <span className={`text-xs ${isPositive ? 'text-green-400' : 'text-red-400'}`}>
+                <span className={`text-xs ${isPositive ? 'text-s-ok' : 'text-s-err'}`}>
                   {isPositive ? '+' : ''}{priceData.usd_24h_change.toFixed(2)}%
                 </span>
               )}
@@ -108,14 +108,14 @@ export function MiniPriceTicker() {
     <Link to="/markets" className="flex items-center gap-3 text-xs">
       {btc && (
         <span className="flex items-center gap-1">
-          <span className="text-orange-400">₿</span>
-          <span className="text-white">{formatPrice(btc.usd)}</span>
+          <span className="text-s-warn">₿</span>
+          <span className="text-s-text">{formatPrice(btc.usd)}</span>
         </span>
       )}
       {eth && (
         <span className="flex items-center gap-1">
-          <span className="text-purple-400">Ξ</span>
-          <span className="text-white">{formatPrice(eth.usd)}</span>
+          <span className="text-s-accent">Ξ</span>
+          <span className="text-s-text">{formatPrice(eth.usd)}</span>
         </span>
       )}
     </Link>

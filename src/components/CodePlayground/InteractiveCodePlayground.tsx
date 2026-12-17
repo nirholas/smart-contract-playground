@@ -4,6 +4,7 @@
  * 💫 Your dedication inspires others 🌠
  */
 
+import { defineStudioThemes, studioTheme } from '@/studio/monacoTheme';
 import { useState } from 'react';
 import Editor from '@monaco-editor/react';
 import {
@@ -150,8 +151,8 @@ export default function InteractiveCodePlayground({
       {/* Header */}
       <div className="flex items-start justify-between">
         <div className="flex-1">
-          <h2 className="text-2xl font-bold mb-2">{title}</h2>
-          <p className="text-gray-600 dark:text-gray-400">{description}</p>
+          <h2 className="text-[20px] tracking-tight font-semibold mb-2">{title}</h2>
+          <p className="text-s-muted">{description}</p>
         </div>
         <div className="flex items-center gap-2">
           {tutorial && (
@@ -159,8 +160,8 @@ export default function InteractiveCodePlayground({
               onClick={() => setShowTutorial(!showTutorial)}
               className={`px-3 py-2 rounded-lg flex items-center gap-2 text-sm font-medium ${
                 showTutorial
-                  ? 'bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-300'
-                  : 'bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700'
+                  ? 'bg-s-accent-soft text-s-accent'
+                  : 'bg-s-raised hover:bg-s-line'
               }`}
             >
               <BookOpen className="w-4 h-4" />
@@ -172,8 +173,8 @@ export default function InteractiveCodePlayground({
               onClick={() => setShowChallenges(!showChallenges)}
               className={`px-3 py-2 rounded-lg flex items-center gap-2 text-sm font-medium ${
                 showChallenges
-                  ? 'bg-orange-100 dark:bg-orange-900/30 text-orange-700 dark:text-orange-300'
-                  : 'bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700'
+                  ? 'bg-s-warn/10 text-s-warn'
+                  : 'bg-s-raised hover:bg-s-line'
               }`}
             >
               <Zap className="w-4 h-4" />
@@ -185,12 +186,12 @@ export default function InteractiveCodePlayground({
 
       {/* Tutorial Panel */}
       {showTutorial && tutorial && (
-        <div className="bg-purple-50 dark:bg-purple-900/20 border border-purple-200 dark:border-purple-800 rounded-lg p-6">
+        <div className="bg-s-accent-soft border border-s-accent/30 rounded-lg p-6">
           <h3 className="text-lg font-semibold mb-4 flex items-center gap-2">
-            <BookOpen className="w-5 h-5 text-purple-600 dark:text-purple-400" />
+            <BookOpen className="w-5 h-5 text-s-accent" />
             {tutorial.title}
           </h3>
-          <p className="text-sm text-gray-700 dark:text-gray-300 mb-4">{tutorial.description}</p>
+          <p className="text-sm text-s-muted mb-4">{tutorial.description}</p>
           
           <div className="space-y-4">
             {tutorial.steps.map((step, index) => (
@@ -198,23 +199,23 @@ export default function InteractiveCodePlayground({
                 key={index}
                 className={`p-4 rounded-lg border-2 transition-colors ${
                   currentStep === index
-                    ? 'border-purple-400 bg-white dark:bg-gray-800'
-                    : 'border-transparent bg-purple-100/50 dark:bg-purple-900/10'
+                    ? 'border-s-accent bg-s-panel'
+                    : 'border-transparent bg-s-accent-soft'
                 }`}
               >
                 <div className="flex items-start gap-3">
-                  <div className={`flex-shrink-0 w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold ${
+                  <div className={`flex-shrink-0 w-6 h-6 rounded-full flex items-center justify-center text-xs font-semibold ${
                     currentStep > index
-                      ? 'bg-green-500 text-white'
+                      ? 'bg-s-ok/10 text-s-ok'
                       : currentStep === index
-                      ? 'bg-purple-500 text-white'
-                      : 'bg-gray-300 dark:bg-gray-700 text-gray-600 dark:text-gray-400'
+                      ? 'bg-s-accent text-s-accent-ink'
+                      : 'bg-s-line-strong text-s-muted'
                   }`}>
                     {currentStep > index ? '✓' : index + 1}
                   </div>
                   <div className="flex-1">
                     <h4 className="font-semibold mb-1">{step.title}</h4>
-                    <p className="text-sm text-gray-600 dark:text-gray-400">{step.content}</p>
+                    <p className="text-sm text-s-muted">{step.content}</p>
                   </div>
                 </div>
               </div>
@@ -225,14 +226,14 @@ export default function InteractiveCodePlayground({
             <button
               onClick={() => setCurrentStep(Math.max(0, currentStep - 1))}
               disabled={currentStep === 0}
-              className="px-4 py-2 bg-purple-600 hover:bg-purple-700 disabled:bg-gray-400 text-white rounded-lg text-sm font-medium"
+              className="bg-s-accent text-s-accent-ink px-4 py-2 hover:bg-s-accent/90 disabled:bg-s-raised disabled:text-s-faint rounded-lg text-sm font-medium"
             >
               Previous
             </button>
             <button
               onClick={() => setCurrentStep(Math.min(tutorial.steps.length - 1, currentStep + 1))}
               disabled={currentStep === tutorial.steps.length - 1}
-              className="px-4 py-2 bg-purple-600 hover:bg-purple-700 disabled:bg-gray-400 text-white rounded-lg text-sm font-medium"
+              className="bg-s-accent text-s-accent-ink px-4 py-2 hover:bg-s-accent/90 disabled:bg-s-raised disabled:text-s-faint rounded-lg text-sm font-medium"
             >
               Next
             </button>
@@ -242,39 +243,39 @@ export default function InteractiveCodePlayground({
 
       {/* Challenges Panel */}
       {showChallenges && challenges && (
-        <div className="bg-orange-50 dark:bg-orange-900/20 border border-orange-200 dark:border-orange-800 rounded-lg p-6">
+        <div className="bg-s-warn/10 border border-s-warn/30 rounded-lg p-6">
           <h3 className="text-lg font-semibold mb-4 flex items-center gap-2">
-            <Zap className="w-5 h-5 text-orange-600 dark:text-orange-400" />
+            <Zap className="w-5 h-5 text-s-warn" />
             Coding Challenges
           </h3>
           <div className="space-y-4">
             {challenges.map((challenge, index) => (
               <details key={index} className="group">
-                <summary className="cursor-pointer p-4 bg-white dark:bg-gray-800 rounded-lg border border-orange-200 dark:border-orange-700 hover:border-orange-400 dark:hover:border-orange-500">
+                <summary className="cursor-pointer p-4 bg-s-panel rounded-lg border border-s-warn/30 hover:border-s-warn">
                   <div className="flex items-center justify-between">
                     <span className="font-semibold">{challenge.title}</span>
-                    <Lightbulb className="w-4 h-4 text-orange-500 group-open:rotate-180 transition-transform" />
+                    <Lightbulb className="w-4 h-4 text-s-warn group-open:rotate-180 transition-transform" />
                   </div>
-                  <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">{challenge.description}</p>
+                  <p className="text-sm text-s-muted mt-1">{challenge.description}</p>
                 </summary>
-                <div className="mt-2 p-4 bg-white dark:bg-gray-800 rounded-lg border border-orange-200 dark:border-orange-700">
+                <div className="mt-2 p-4 bg-s-panel rounded-lg border border-s-warn/30">
                   <div className="mb-4">
                     <h4 className="font-medium text-sm mb-2">Task:</h4>
-                    <p className="text-sm text-gray-700 dark:text-gray-300">{challenge.task}</p>
+                    <p className="text-sm text-s-muted">{challenge.task}</p>
                   </div>
                   {challenge.hint && (
                     <details className="mb-4">
-                      <summary className="cursor-pointer text-sm font-medium text-orange-600 dark:text-orange-400">
+                      <summary className="cursor-pointer text-sm font-medium text-s-warn">
                         Show Hint
                       </summary>
-                      <p className="mt-2 text-sm text-gray-600 dark:text-gray-400">{challenge.hint}</p>
+                      <p className="mt-2 text-sm text-s-muted">{challenge.hint}</p>
                     </details>
                   )}
                   <details>
-                    <summary className="cursor-pointer text-sm font-medium text-green-600 dark:text-green-400">
+                    <summary className="cursor-pointer text-sm font-medium text-s-ok">
                       Show Solution
                     </summary>
-                    <pre className="mt-2 p-3 bg-gray-100 dark:bg-gray-900 rounded text-xs overflow-x-auto">
+                    <pre className="mt-2 p-3 bg-s-raised rounded text-xs overflow-x-auto">
                       <code>{challenge.solution}</code>
                     </pre>
                   </details>
@@ -286,9 +287,9 @@ export default function InteractiveCodePlayground({
       )}
 
       {/* Main Playground */}
-      <div className="border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden bg-white dark:bg-gray-800">
+      <div className="border border-s-line rounded-lg overflow-hidden bg-s-panel">
         {/* Toolbar */}
-        <div className="border-b border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 px-4 py-2 flex items-center justify-between">
+        <div className="border-b border-s-line bg-s-raised px-4 py-2 flex items-center justify-between">
           <div className="flex items-center gap-2">
             {/* Language Tabs */}
             {tabs.map(tab => (
@@ -297,8 +298,8 @@ export default function InteractiveCodePlayground({
                 onClick={() => setActiveTab(tab.id)}
                 className={`px-3 py-1.5 rounded text-sm font-medium transition-colors ${
                   activeTab === tab.id
-                    ? 'bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300'
-                    : 'text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-700'
+                    ? 'bg-s-accent-soft text-s-accent'
+                    : 'text-s-muted hover:bg-s-raised'
                 }`}
               >
                 {tab.label}
@@ -311,7 +312,7 @@ export default function InteractiveCodePlayground({
               <button
                 onClick={handleRun}
                 disabled={isRunning}
-                className="px-3 py-1.5 bg-green-600 hover:bg-green-700 disabled:bg-gray-400 text-white rounded text-sm font-medium flex items-center gap-2"
+                className="bg-s-accent text-s-accent-ink px-3 py-1.5 hover:bg-s-accent/90 disabled:bg-s-raised disabled:text-s-faint rounded text-sm font-medium flex items-center gap-2"
               >
                 {isRunning ? (
                   <>
@@ -328,29 +329,29 @@ export default function InteractiveCodePlayground({
             )}
             <button
               onClick={handleCopy}
-              className="p-1.5 hover:bg-gray-200 dark:hover:bg-gray-700 rounded"
+              className="p-1.5 hover:bg-s-raised rounded"
               title="Copy code"
             >
-              {copied ? <CheckCircle className="w-4 h-4 text-green-500" /> : <Copy className="w-4 h-4" />}
+              {copied ? <CheckCircle className="w-4 h-4 text-s-ok" /> : <Copy className="w-4 h-4" />}
             </button>
             <button
               onClick={handleDownload}
-              className="p-1.5 hover:bg-gray-200 dark:hover:bg-gray-700 rounded"
+              className="p-1.5 hover:bg-s-raised rounded"
               title="Download"
             >
               <Download className="w-4 h-4" />
             </button>
             <button
               onClick={handleReset}
-              className="p-1.5 hover:bg-gray-200 dark:hover:bg-gray-700 rounded"
+              className="p-1.5 hover:bg-s-raised rounded"
               title="Reset to original"
             >
               <RefreshCw className="w-4 h-4" />
             </button>
-            <div className="h-4 w-px bg-gray-300 dark:bg-gray-600" />
+            <div className="h-4 w-px bg-s-line-strong" />
             <button
               onClick={() => setLayout(layout === 'split' ? 'editor' : layout === 'editor' ? 'preview' : 'split')}
-              className="p-1.5 hover:bg-gray-200 dark:hover:bg-gray-700 rounded"
+              className="p-1.5 hover:bg-s-raised rounded"
               title="Toggle layout"
             >
               {layout === 'split' ? <Code2 className="w-4 h-4" /> : layout === 'editor' ? <Eye className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
@@ -360,7 +361,7 @@ export default function InteractiveCodePlayground({
 
         {/* Tab Description */}
         {activeTabData?.description && (
-          <div className="px-4 py-2 bg-blue-50 dark:bg-blue-900/20 border-b border-blue-200 dark:border-blue-800 text-sm text-blue-800 dark:text-blue-200">
+          <div className="px-4 py-2 bg-s-accent-soft border-b border-s-accent/30 text-sm text-s-accent">
             {activeTabData.description}
           </div>
         )}
@@ -369,13 +370,14 @@ export default function InteractiveCodePlayground({
         <div className={`flex ${layout === 'split' ? 'flex-row' : 'flex-col'}`}>
           {/* Editor */}
           {layout !== 'preview' && (
-            <div className={`${layout === 'split' ? 'w-1/2 border-r dark:border-gray-700' : 'w-full'}`}>
+            <div className={`${layout === 'split' ? 'w-1/2 border-r border-s-line' : 'w-full'}`}>
               <Editor
                 height="600px"
                 language={activeTabData?.language || 'javascript'}
                 value={currentCode}
                 onChange={(value) => setCode(prev => ({ ...prev, [activeTab]: value || '' }))}
-                theme={mode === 'dark' ? 'vs-dark' : 'light'}
+                theme={studioTheme(mode)}
+                beforeMount={defineStudioThemes}
                 options={{
                   minimap: { enabled: false },
                   fontSize: 14,
@@ -391,7 +393,7 @@ export default function InteractiveCodePlayground({
 
           {/* Preview/Output */}
           {layout !== 'editor' && (livePreview || output || error) && (
-            <div className={`${layout === 'split' ? 'w-1/2' : 'w-full'} bg-gray-50 dark:bg-gray-900`}>
+            <div className={`${layout === 'split' ? 'w-1/2' : 'w-full'} bg-s-raised`}>
               {livePreview && previewComponent ? (
                 <div className="h-[500px] overflow-auto p-4">
                   {previewComponent}
@@ -399,17 +401,17 @@ export default function InteractiveCodePlayground({
               ) : (
                 <div className="h-[500px] overflow-auto p-4 font-mono text-sm">
                   {error ? (
-                    <div className="flex items-start gap-2 text-red-600 dark:text-red-400">
+                    <div className="flex items-start gap-2 text-s-err">
                       <AlertCircle className="w-4 h-4 flex-shrink-0 mt-0.5" />
                       <pre className="whitespace-pre-wrap">{error}</pre>
                     </div>
                   ) : output ? (
-                    <div className="flex items-start gap-2 text-green-600 dark:text-green-400">
+                    <div className="flex items-start gap-2 text-s-ok">
                       <CheckCircle className="w-4 h-4 flex-shrink-0 mt-0.5" />
                       <pre className="whitespace-pre-wrap">{output}</pre>
                     </div>
                   ) : (
-                    <div className="h-full flex items-center justify-center text-gray-400">
+                    <div className="h-full flex items-center justify-center text-s-muted">
                       <div className="text-center">
                         <Eye className="w-12 h-12 mx-auto mb-2 opacity-50" />
                         <p>Output will appear here</p>
@@ -424,12 +426,12 @@ export default function InteractiveCodePlayground({
       </div>
 
       {/* Learning Notes */}
-      <div className="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg p-4">
+      <div className="bg-s-accent-soft border border-s-accent/30 rounded-lg p-4">
         <h3 className="font-semibold text-sm mb-2 flex items-center gap-2">
-          <Lightbulb className="w-4 h-4 text-blue-600 dark:text-blue-400" />
+          <Lightbulb className="w-4 h-4 text-s-accent" />
           Key Concepts
         </h3>
-        <ul className="text-sm text-gray-700 dark:text-gray-300 space-y-1 ml-6 list-disc">
+        <ul className="text-sm text-s-muted space-y-1 ml-6 list-disc">
           <li>This code is a learning example. Test and audit it before using it in a real project</li>
           <li>Try modifying the code to see how it changes the behavior</li>
           <li>Check the challenges above to test your understanding</li>

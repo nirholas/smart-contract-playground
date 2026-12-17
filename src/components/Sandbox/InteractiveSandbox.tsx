@@ -4,6 +4,7 @@
  * 💫 The future is being built right here 🏗️
  */
 
+import { defineStudioThemes, studioTheme } from '@/studio/monacoTheme';
 import { useState, useRef, useEffect } from 'react';
 import Editor from '@monaco-editor/react';
 import {
@@ -378,13 +379,13 @@ export default function InteractiveSandbox() {
           showContractTemplates={true}
         />
       )}
-      <div className="h-screen flex flex-col bg-gray-50 dark:bg-gray-900">
+      <div className="h-screen flex flex-col bg-s-raised">
       {/* Top Toolbar */}
-      <div className="bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 px-4 py-2 flex items-center justify-between">
+      <div className="bg-s-panel border-b border-s-line px-4 py-2 flex items-center justify-between">
         <div className="flex items-center gap-2">
           <button
             onClick={() => setShowFileTree(!showFileTree)}
-            className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded"
+            className="p-2 hover:bg-s-raised rounded"
             title="Toggle file tree"
           >
             <FileCode className="w-4 h-4" />
@@ -392,19 +393,19 @@ export default function InteractiveSandbox() {
           
           <button
             onClick={() => setShowTemplateSelector(true)}
-            className="px-3 py-1.5 bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 rounded text-sm font-medium flex items-center gap-2"
+            className="px-3 py-1.5 bg-s-raised hover:bg-s-line rounded text-sm font-medium flex items-center gap-2"
             title="Load template"
           >
             <PlusCircle className="w-4 h-4" />
             Template
           </button>
           
-          <div className="h-6 w-px bg-gray-300 dark:bg-gray-600" />
+          <div className="h-6 w-px bg-s-line-strong" />
           
           <select
             value={solcVersion}
             onChange={(e) => setSolcVersion(e.target.value)}
-            className="px-2 py-1 text-sm bg-gray-100 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded"
+            className="px-2 py-1 text-sm bg-s-raised border border-s-line rounded"
           >
             <option value="0.8.20">v0.8.20</option>
             <option value="0.8.19">v0.8.19</option>
@@ -415,7 +416,7 @@ export default function InteractiveSandbox() {
           <button
             onClick={handleCompile}
             disabled={isCompiling || !activeFile}
-            className="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 disabled:bg-gray-400 text-white rounded text-sm font-medium flex items-center gap-2"
+            className="bg-s-accent text-s-accent-ink px-3 py-1.5 hover:bg-s-accent/90 disabled:bg-s-raised disabled:text-s-faint rounded text-sm font-medium flex items-center gap-2"
           >
             {isCompiling ? (
               <>
@@ -433,7 +434,7 @@ export default function InteractiveSandbox() {
           <button
             onClick={handleDeploy}
             disabled={isDeploying || !compiledData || !isConnected}
-            className="px-3 py-1.5 bg-green-600 hover:bg-green-700 disabled:bg-gray-400 text-white rounded text-sm font-medium flex items-center gap-2"
+            className="bg-s-accent text-s-accent-ink px-3 py-1.5 hover:bg-s-accent/90 disabled:bg-s-raised disabled:text-s-faint rounded text-sm font-medium flex items-center gap-2"
           >
             {isDeploying ? (
               <>
@@ -449,21 +450,21 @@ export default function InteractiveSandbox() {
           </button>
 
           {compiledData && !deployedContract && (
-            <CheckCircle className="w-5 h-5 text-green-500" />
+            <CheckCircle className="w-5 h-5 text-s-ok" />
           )}
           {deployedContract && (
-            <div className="flex items-center gap-2 px-2 py-1 bg-green-50 dark:bg-green-900/20 rounded text-sm">
-              <CheckCircle className="w-4 h-4 text-green-500" />
-              <span className="text-green-700 dark:text-green-300">Deployed</span>
+            <div className="flex items-center gap-2 px-2 py-1 bg-s-ok/10 rounded text-sm">
+              <CheckCircle className="w-4 h-4 text-s-ok" />
+              <span className="text-s-ok">Deployed</span>
             </div>
           )}
         </div>
 
         <div className="flex items-center gap-2">
           {!isConnected && (
-            <div className="flex items-center gap-2 px-3 py-1 bg-orange-50 dark:bg-orange-900/20 rounded">
-              <AlertCircle className="w-4 h-4 text-orange-500" />
-              <span className="text-sm text-orange-700 dark:text-orange-300">
+            <div className="flex items-center gap-2 px-3 py-1 bg-s-warn/10 rounded">
+              <AlertCircle className="w-4 h-4 text-s-warn" />
+              <span className="text-sm text-s-warn">
                 Wallet not connected
               </span>
             </div>
@@ -471,7 +472,7 @@ export default function InteractiveSandbox() {
           
           <button
             onClick={handleReset}
-            className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded"
+            className="p-2 hover:bg-s-raised rounded"
             title="Reset sandbox"
           >
             <RefreshCw className="w-4 h-4" />
@@ -479,17 +480,17 @@ export default function InteractiveSandbox() {
 
           <button
             onClick={() => setShowAI(!showAI)}
-            className={`p-2 rounded ${showAI ? 'bg-purple-100 dark:bg-purple-900/30' : 'hover:bg-gray-100 dark:hover:bg-gray-700'}`}
+            className={`p-2 rounded ${showAI ? 'bg-s-accent-soft' : 'hover:bg-s-raised'}`}
             title="Toggle AI assistant"
           >
             <Zap className="w-4 h-4" />
           </button>
 
-          <div className="h-6 w-px bg-gray-300 dark:bg-gray-600" />
+          <div className="h-6 w-px bg-s-line-strong" />
 
           <button
             onClick={handleShare}
-            className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded"
+            className="p-2 hover:bg-s-raised rounded"
             title="Share"
           >
             <Share2 className="w-4 h-4" />
@@ -497,7 +498,7 @@ export default function InteractiveSandbox() {
 
           <button
             onClick={handleExport}
-            className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded"
+            className="p-2 hover:bg-s-raised rounded"
             title="Export workspace"
           >
             <Download className="w-4 h-4" />
@@ -505,7 +506,7 @@ export default function InteractiveSandbox() {
 
           <button
             onClick={() => setLayout(layout === 'horizontal' ? 'vertical' : 'horizontal')}
-            className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded"
+            className="p-2 hover:bg-s-raised rounded"
             title="Toggle layout"
           >
             {layout === 'horizontal' ? <Maximize2 className="w-4 h-4" /> : <Minimize2 className="w-4 h-4" />}
@@ -516,10 +517,10 @@ export default function InteractiveSandbox() {
       {/* Main Content */}
       <div className={`flex-1 flex ${layout === 'horizontal' ? 'flex-row' : 'flex-col'} overflow-hidden`}>
         {/* Left/Top Panel - Editor */}
-        <div className={`flex ${layout === 'horizontal' ? 'flex-1' : 'h-1/2'} border-r dark:border-gray-700`}>
+        <div className={`flex ${layout === 'horizontal' ? 'flex-1' : 'h-1/2'} border-r border-s-line`}>
           {/* File Tree */}
           {showFileTree && (
-            <div className="w-64 bg-white dark:bg-gray-800 border-r border-gray-200 dark:border-gray-700 overflow-y-auto">
+            <div className="w-64 bg-s-panel border-r border-s-line overflow-y-auto">
               <FileTree onLog={addLog} />
             </div>
           )}
@@ -528,20 +529,20 @@ export default function InteractiveSandbox() {
           <div className="flex-1 flex flex-col">
             {/* File Tabs */}
             {workspace && (
-              <div className="bg-gray-100 dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 px-2 py-1 flex items-center gap-1 overflow-x-auto">
+              <div className="bg-s-raised border-b border-s-line px-2 py-1 flex items-center gap-1 overflow-x-auto">
                 {workspace.files.map((file) => (
                   <button
                     key={file.id}
                     onClick={() => setActiveFile(workspace.id, file.id)}
                     className={`px-3 py-1.5 text-sm rounded flex items-center gap-2 ${
                       file.id === activeFile?.id
-                        ? 'bg-white dark:bg-gray-700 text-gray-900 dark:text-white'
-                        : 'text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-700'
+                        ? 'bg-s-panel text-s-text'
+                        : 'text-s-muted hover:bg-s-raised'
                     }`}
                   >
                     <FileCode className="w-4 h-4" />
                     {file.name}
-                    {file.isModified && <span className="text-blue-500">●</span>}
+                    {file.isModified && <span className="text-s-accent">●</span>}
                   </button>
                 ))}
               </div>
@@ -556,7 +557,8 @@ export default function InteractiveSandbox() {
                   value={activeFile.content}
                   onChange={handleEditorChange}
                   onMount={handleEditorMount}
-                  theme={mode === 'dark' ? 'vs-dark' : 'light'}
+                  theme={studioTheme(mode)}
+                  beforeMount={defineStudioThemes}
                   options={{
                     minimap: { enabled: true },
                     fontSize: 14,
@@ -568,7 +570,7 @@ export default function InteractiveSandbox() {
                   }}
                 />
               ) : (
-                <div className="h-full flex items-center justify-center text-gray-500">
+                <div className="h-full flex items-center justify-center text-s-muted">
                   <div className="text-center">
                     <FileCode className="w-12 h-12 mx-auto mb-2 opacity-50" />
                     <p>No file selected</p>
@@ -580,15 +582,15 @@ export default function InteractiveSandbox() {
         </div>
 
         {/* Right/Bottom Panel - Interaction & Console */}
-        <div className={`flex flex-col ${layout === 'horizontal' ? 'w-1/2' : 'h-1/2'} bg-white dark:bg-gray-800`}>
+        <div className={`flex flex-col ${layout === 'horizontal' ? 'w-1/2' : 'h-1/2'} bg-s-panel`}>
           {/* Panel Tabs */}
-          <div className="border-b border-gray-200 dark:border-gray-700 px-4 py-2 flex items-center gap-2">
+          <div className="border-b border-s-line px-4 py-2 flex items-center gap-2">
             <button
               onClick={() => setActivePanel('preview')}
               className={`px-3 py-1.5 text-sm rounded ${
                 activePanel === 'preview'
-                  ? 'bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300'
-                  : 'text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700'
+                  ? 'bg-s-accent-soft text-s-accent'
+                  : 'text-s-muted hover:bg-s-raised'
               }`}
             >
               <Play className="w-4 h-4 inline mr-2" />
@@ -598,8 +600,8 @@ export default function InteractiveSandbox() {
               onClick={() => setActivePanel('interaction')}
               className={`px-3 py-1.5 text-sm rounded ${
                 activePanel === 'interaction'
-                  ? 'bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300'
-                  : 'text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700'
+                  ? 'bg-s-accent-soft text-s-accent'
+                  : 'text-s-muted hover:bg-s-raised'
               }`}
             >
               <Box className="w-4 h-4 inline mr-2" />
@@ -609,8 +611,8 @@ export default function InteractiveSandbox() {
               onClick={() => setActivePanel('console')}
               className={`px-3 py-1.5 text-sm rounded ${
                 activePanel === 'console'
-                  ? 'bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300'
-                  : 'text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700'
+                  ? 'bg-s-accent-soft text-s-accent'
+                  : 'text-s-muted hover:bg-s-raised'
               }`}
             >
               <Terminal className="w-4 h-4 inline mr-2" />
@@ -621,8 +623,8 @@ export default function InteractiveSandbox() {
                 onClick={() => setActivePanel('ai')}
                 className={`px-3 py-1.5 text-sm rounded ${
                   activePanel === 'ai'
-                    ? 'bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300'
-                    : 'text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700'
+                    ? 'bg-s-accent-soft text-s-accent'
+                    : 'text-s-muted hover:bg-s-raised'
                 }`}
               >
                 <Zap className="w-4 h-4 inline mr-2" />
@@ -633,10 +635,10 @@ export default function InteractiveSandbox() {
             {/* Innovation Features Toggle */}
             <button
               onClick={() => setInnovationMode(!innovationMode)}
-              className={`ml-auto px-3 py-1.5 text-sm rounded font-bold ${
+              className={`ml-auto px-3 py-1.5 text-sm rounded font-semibold ${
                 innovationMode
-                  ? 'bg-gradient-to-r from-purple-500 to-pink-500 text-white animate-pulse'
-                  : 'bg-gray-200 dark:bg-gray-700 text-gray-600 dark:text-gray-400'
+                  ? 'bg-s-panel text-s-text animate-pulse'
+                  : 'bg-s-raised text-s-muted'
               }`}
             >
               ✨ {innovationMode ? 'Innovation Mode ON' : 'Activate Innovation'}
@@ -645,13 +647,13 @@ export default function InteractiveSandbox() {
 
           {/* Innovation Mode Tabs */}
           {innovationMode && (
-            <div className="border-b border-gray-200 dark:border-gray-700 px-4 py-2 flex items-center gap-2 bg-gradient-to-r from-purple-100 to-pink-100 dark:from-purple-900/20 dark:to-pink-900/20">
+            <div className="bg-s-panel border-b border-s-line px-4 py-2 flex items-center gap-2">
               <button
                 onClick={() => setActivePanel('whisperer')}
                 className={`px-3 py-1.5 text-xs rounded ${
                   activePanel === 'whisperer'
-                    ? 'bg-purple-500 text-white'
-                    : 'text-gray-600 dark:text-gray-400 hover:bg-purple-100 dark:hover:bg-purple-900/30'
+                    ? 'bg-s-accent text-s-accent-ink'
+                    : 'text-s-muted hover:bg-s-raised'
                 }`}
               >
                 🧠 AI Whisperer
@@ -660,8 +662,8 @@ export default function InteractiveSandbox() {
                 onClick={() => setActivePanel('timemachine')}
                 className={`px-3 py-1.5 text-xs rounded ${
                   activePanel === 'timemachine'
-                    ? 'bg-indigo-500 text-white'
-                    : 'text-gray-600 dark:text-gray-400 hover:bg-indigo-100 dark:hover:bg-indigo-900/30'
+                    ? 'bg-s-accent text-s-accent-ink'
+                    : 'text-s-muted hover:bg-s-raised'
                 }`}
               >
                 ⏰ Time Machine
@@ -670,8 +672,8 @@ export default function InteractiveSandbox() {
                 onClick={() => setActivePanel('exploit')}
                 className={`px-3 py-1.5 text-xs rounded ${
                   activePanel === 'exploit'
-                    ? 'bg-red-500 text-white'
-                    : 'text-gray-600 dark:text-gray-400 hover:bg-red-100 dark:hover:bg-red-900/30'
+                    ? 'bg-s-err/10 text-s-err'
+                    : 'text-s-muted hover:bg-s-err/20'
                 }`}
               >
                 🛡️ Exploit Lab
@@ -680,8 +682,8 @@ export default function InteractiveSandbox() {
                 onClick={() => setActivePanel('arena')}
                 className={`px-3 py-1.5 text-xs rounded ${
                   activePanel === 'arena'
-                    ? 'bg-violet-500 text-white'
-                    : 'text-gray-600 dark:text-gray-400 hover:bg-violet-100 dark:hover:bg-violet-900/30'
+                    ? 'bg-s-accent text-s-accent-ink'
+                    : 'text-s-muted hover:bg-s-raised'
                 }`}
               >
                 👥 Arena
@@ -690,8 +692,8 @@ export default function InteractiveSandbox() {
                 onClick={() => setActivePanel('neural')}
                 className={`px-3 py-1.5 text-xs rounded ${
                   activePanel === 'neural'
-                    ? 'bg-cyan-500 text-white'
-                    : 'text-gray-600 dark:text-gray-400 hover:bg-cyan-100 dark:hover:bg-cyan-900/30'
+                    ? 'bg-s-accent text-s-accent-ink'
+                    : 'text-s-muted hover:bg-s-raised'
                 }`}
               >
                 🔮 Gas Scanner
@@ -700,8 +702,8 @@ export default function InteractiveSandbox() {
                 onClick={() => setActivePanel('crosschain')}
                 className={`px-3 py-1.5 text-xs rounded ${
                   activePanel === 'crosschain'
-                    ? 'bg-emerald-500 text-white'
-                    : 'text-gray-600 dark:text-gray-400 hover:bg-emerald-100 dark:hover:bg-emerald-900/30'
+                    ? 'bg-s-ok/10 text-s-ok'
+                    : 'text-s-muted hover:bg-s-ok/20'
                 }`}
               >
                 🌐 Cross-Chain

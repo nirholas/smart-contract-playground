@@ -40,28 +40,28 @@ export default function ProgressiveLevels({
 
   const levelColors: Record<DifficultyLevel, { bg: string; border: string; text: string; badge: string }> = {
     beginner: {
-      bg: 'bg-green-50 dark:bg-green-900/20',
-      border: 'border-green-200 dark:border-green-800',
-      text: 'text-green-700 dark:text-green-300',
-      badge: 'bg-green-100 dark:bg-green-900 text-green-700 dark:text-green-300'
+      bg: 'bg-s-ok/10',
+      border: 'border-s-ok/30',
+      text: 'text-s-ok',
+      badge: 'bg-s-ok/10 text-s-ok'
     },
     intermediate: {
-      bg: 'bg-blue-50 dark:bg-blue-900/20',
-      border: 'border-blue-200 dark:border-blue-800',
-      text: 'text-blue-700 dark:text-blue-300',
-      badge: 'bg-blue-100 dark:bg-blue-900 text-blue-700 dark:text-blue-300'
+      bg: 'bg-s-accent-soft',
+      border: 'border-s-accent/30',
+      text: 'text-s-muted',
+      badge: 'bg-s-accent-soft text-s-accent'
     },
     advanced: {
-      bg: 'bg-purple-50 dark:bg-purple-900/20',
-      border: 'border-purple-200 dark:border-purple-800',
-      text: 'text-purple-700 dark:text-purple-300',
-      badge: 'bg-purple-100 dark:bg-purple-900 text-purple-700 dark:text-purple-300'
+      bg: 'bg-s-accent-soft',
+      border: 'border-s-accent/30',
+      text: 'text-s-muted',
+      badge: 'bg-s-accent-soft text-s-accent'
     },
     expert: {
-      bg: 'bg-orange-50 dark:bg-orange-900/20',
-      border: 'border-orange-200 dark:border-orange-800',
-      text: 'text-orange-700 dark:text-orange-300',
-      badge: 'bg-orange-100 dark:bg-orange-900 text-orange-700 dark:text-orange-300'
+      bg: 'bg-s-warn/10',
+      border: 'border-s-warn/30',
+      text: 'text-s-warn',
+      badge: 'bg-s-warn/10 text-s-warn'
     }
   };
 
@@ -87,32 +87,32 @@ export default function ProgressiveLevels({
       {/* Progress Header */}
       {userProgress && (
         <div className="grid grid-cols-3 gap-4 mb-6">
-          <div className="bg-gradient-to-br from-primary-50 to-primary-100 dark:from-primary-900/20 dark:to-primary-800/20 p-4 rounded-lg border border-primary-200 dark:border-primary-800">
+          <div className="bg-s-panel p-4 rounded-lg border border-s-accent/30">
             <div className="flex items-center gap-2 mb-1">
-              <Trophy className="w-4 h-4 text-primary-600 dark:text-primary-400" />
-              <span className="text-xs font-medium text-primary-700 dark:text-primary-300">Points</span>
+              <Trophy className="w-4 h-4 text-s-accent" />
+              <span className="text-xs font-medium text-s-muted">Points</span>
             </div>
-            <p className="text-2xl font-bold text-primary-900 dark:text-primary-100">
+            <p className="text-2xl font-semibold text-s-text">
               {userProgress.totalPoints}
             </p>
           </div>
 
-          <div className="bg-gradient-to-br from-orange-50 to-orange-100 dark:from-orange-900/20 dark:to-orange-800/20 p-4 rounded-lg border border-orange-200 dark:border-orange-800">
+          <div className="bg-s-panel p-4 rounded-lg border border-s-warn/30">
             <div className="flex items-center gap-2 mb-1">
-              <Star className="w-4 h-4 text-orange-600 dark:text-orange-400" />
-              <span className="text-xs font-medium text-orange-700 dark:text-orange-300">Streak</span>
+              <Star className="w-4 h-4 text-s-warn" />
+              <span className="text-xs font-medium text-s-warn">Streak</span>
             </div>
-            <p className="text-2xl font-bold text-orange-900 dark:text-orange-100">
+            <p className="text-2xl font-semibold text-s-text">
               {userProgress.currentStreak} days
             </p>
           </div>
 
-          <div className="bg-gradient-to-br from-green-50 to-green-100 dark:from-green-900/20 dark:to-green-800/20 p-4 rounded-lg border border-green-200 dark:border-green-800">
+          <div className="bg-s-panel p-4 rounded-lg border border-s-ok/30">
             <div className="flex items-center gap-2 mb-1">
-              <BookOpen className="w-4 h-4 text-green-600 dark:text-green-400" />
-              <span className="text-xs font-medium text-green-700 dark:text-green-300">Completed</span>
+              <BookOpen className="w-4 h-4 text-s-ok" />
+              <span className="text-xs font-medium text-s-ok">Completed</span>
             </div>
-            <p className="text-2xl font-bold text-green-900 dark:text-green-100">
+            <p className="text-2xl font-semibold text-s-text">
               {userProgress.completedLevels.length}/{levels.length}
             </p>
           </div>
@@ -132,7 +132,7 @@ export default function ProgressiveLevels({
               key={levelInfo.level}
               className={`
                 border-2 rounded-lg overflow-hidden transition-all
-                ${isCurrent ? colors.border + ' shadow-lg' : 'border-gray-200 dark:border-gray-700'}
+                ${isCurrent ? colors.border + ' shadow-lg' : 'border-s-line'}
                 ${!levelInfo.unlocked ? 'opacity-60' : ''}
               `}
             >
@@ -146,9 +146,8 @@ export default function ProgressiveLevels({
                 disabled={!levelInfo.unlocked}
                 className={`
                   w-full px-4 py-3 flex items-center justify-between
-                  ${isCurrent ? colors.bg : 'bg-white dark:bg-gray-800'}
-                  hover:bg-gray-50 dark:hover:bg-gray-700/50
-                  transition-colors disabled:cursor-not-allowed
+                  ${isCurrent ? colors.bg : 'bg-s-panel'}
+                  hover:bg-s-raised transition-colors disabled:cursor-not-allowed
                 `}
               >
                 <div className="flex items-center gap-3">
@@ -158,29 +157,29 @@ export default function ProgressiveLevels({
 
                   <div className="text-left">
                     <div className="flex items-center gap-2">
-                      <h3 className={`font-semibold ${isCurrent ? colors.text : 'text-gray-900 dark:text-white'}`}>
+                      <h3 className={`font-semibold ${isCurrent ? colors.text : 'text-s-text'}`}>
                         {levelInfo.title}
                       </h3>
                       {isCompleted && (
-                        <span className="flex items-center gap-1 px-2 py-0.5 bg-green-100 dark:bg-green-900 text-green-700 dark:text-green-300 text-xs font-medium rounded">
+                        <span className="flex items-center gap-1 px-2 py-0.5 bg-s-ok/10 text-s-ok text-xs font-medium rounded">
                           <Trophy className="w-3 h-3" />
                           Completed
                         </span>
                       )}
                       {isCurrent && !isCompleted && (
-                        <span className="px-2 py-0.5 bg-primary-100 dark:bg-primary-900 text-primary-700 dark:text-primary-300 text-xs font-medium rounded">
+                        <span className="px-2 py-0.5 bg-s-accent-soft text-s-accent text-xs font-medium rounded">
                           In Progress
                         </span>
                       )}
                     </div>
-                    <p className="text-sm text-gray-600 dark:text-gray-400">
+                    <p className="text-sm text-s-muted">
                       {levelInfo.description}
                     </p>
                   </div>
                 </div>
 
                 <div className="flex items-center gap-4">
-                  <div className="flex items-center gap-1 text-sm text-gray-500 dark:text-gray-400">
+                  <div className="flex items-center gap-1 text-sm text-s-muted">
                     <Clock className="w-4 h-4" />
                     {levelInfo.estimatedTime}
                   </div>
@@ -189,18 +188,18 @@ export default function ProgressiveLevels({
 
               {/* Expanded Content */}
               {isExpanded && levelInfo.unlocked && (
-                <div className="px-4 py-3 border-t border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800/50">
+                <div className="px-4 py-3 border-t border-s-line bg-s-raised">
                   <div className="space-y-3">
                     {/* Topics */}
                     <div>
-                      <h4 className="text-sm font-medium text-gray-900 dark:text-white mb-2">
+                      <h4 className="text-[14px] font-medium text-s-text mb-2">
                         What you'll learn:
                       </h4>
                       <div className="flex flex-wrap gap-2">
                         {levelInfo.topics.map((topic, idx) => (
                           <span
                             key={idx}
-                            className="px-2 py-1 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 text-xs text-gray-700 dark:text-gray-300 rounded"
+                            className="px-2 py-1 bg-s-panel border border-s-line text-xs text-s-muted rounded"
                           >
                             {topic}
                           </span>
@@ -211,13 +210,13 @@ export default function ProgressiveLevels({
                     {/* Prerequisites */}
                     {levelInfo.prerequisites && levelInfo.prerequisites.length > 0 && (
                       <div>
-                        <h4 className="text-sm font-medium text-gray-900 dark:text-white mb-2">
+                        <h4 className="text-[14px] font-medium text-s-text mb-2">
                           Prerequisites:
                         </h4>
                         <ul className="space-y-1">
                           {levelInfo.prerequisites.map((prereq, idx) => (
-                            <li key={idx} className="text-sm text-gray-600 dark:text-gray-400 flex items-center gap-2">
-                              <span className="w-1 h-1 bg-gray-400 rounded-full" />
+                            <li key={idx} className="text-sm text-s-muted flex items-center gap-2">
+                              <span className="w-1 h-1 bg-s-line-strong rounded-full" />
                               {prereq}
                             </li>
                           ))}
@@ -229,7 +228,7 @@ export default function ProgressiveLevels({
                     {!isCurrent && (
                       <button
                         onClick={() => onLevelChange(levelInfo.level)}
-                        className="w-full py-2 px-4 bg-primary-600 hover:bg-primary-700 text-white font-medium rounded-lg transition-colors"
+                        className="bg-s-accent text-s-accent-ink w-full py-2 px-4 hover:bg-s-accent/90 font-medium rounded-lg transition-colors"
                       >
                         {isCompleted ? 'Review Level' : 'Start Learning'}
                       </button>

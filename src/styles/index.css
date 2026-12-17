@@ -34,15 +34,14 @@
     -webkit-tap-highlight-color: transparent;
   }
 
-  /* Pure black dark mode base */
+  /* Dark mode base, matching the studio background */
   html.dark {
-    background-color: #000000;
+    background-color: rgb(var(--s-bg));
     color-scheme: dark;
   }
 
   body {
-    @apply bg-white text-gray-900;
-    @apply dark:bg-black dark:text-white;
+    @apply bg-s-bg text-s-text;
     font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -116,71 +115,36 @@
     }
   }
 
-  /* Updated card style - subtle elevation on dark backgrounds */
-  .card {
-    @apply rounded-xl bg-white p-6 transition-all duration-200;
-    @apply border border-gray-200;
-    @apply shadow-sm;
-    @apply hover:shadow-md hover:border-gray-300;
-    /* Dark mode: subtle zinc background for visual separation */
-    @apply dark:bg-zinc-950 dark:border-white/[0.08];
-    @apply dark:shadow-[0_0_0_1px_rgba(255,255,255,0.02)];
-    @apply dark:hover:border-white/[0.15] dark:hover:shadow-[0_0_30px_-5px_rgba(255,255,255,0.06)];
-  }
-
-  /* Elevated card variant - for featured content */
-  .card-elevated {
-    @apply rounded-xl bg-white p-6 transition-all duration-200;
-    @apply border border-gray-200;
-    @apply shadow-lg;
-    @apply dark:bg-zinc-900 dark:border-white/[0.1];
-    @apply dark:shadow-[0_8px_30px_-5px_rgba(0,0,0,0.5)];
-    @apply dark:hover:border-white/[0.2] dark:hover:shadow-[0_8px_40px_-5px_rgba(255,255,255,0.08)];
-  }
-
-  /* Glass-morphism card variant */
+  /* Legacy component classes, on the studio tokens (docs/design-standards.md).
+     New code uses the primitives in src/studio/ui.tsx. */
+  .card,
+  .card-elevated,
   .card-glass {
-    @apply rounded-xl p-6 transition-all duration-200;
-    @apply bg-white/90 dark:bg-white/[0.03];
-    @apply backdrop-blur-xl;
-    @apply border border-gray-200/50 dark:border-white/[0.08];
-    @apply shadow-lg dark:shadow-[0_0_40px_-10px_rgba(255,255,255,0.05)];
-    @apply hover:dark:shadow-[0_0_50px_-10px_rgba(255,255,255,0.08)] hover:dark:border-white/[0.12];
+    @apply rounded-xl border border-s-line bg-s-panel p-6 transition-colors duration-150;
   }
 
   .btn {
-    @apply inline-flex items-center justify-center rounded-lg px-4 py-2.5 text-sm font-semibold transition-all duration-200;
-    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2;
+    @apply inline-flex items-center justify-center rounded-lg px-3.5 py-2 text-sm font-medium transition-colors duration-150;
     @apply disabled:pointer-events-none disabled:opacity-50;
   }
 
   .btn-primary {
-    @apply btn bg-white text-black;
-    @apply hover:bg-gray-100 hover:shadow-lg;
-    @apply dark:bg-white dark:text-black dark:hover:bg-gray-100;
-    @apply dark:hover:shadow-[0_0_20px_rgba(255,255,255,0.2)];
+    @apply btn bg-s-accent text-s-accent-ink hover:bg-s-accent/90 active:bg-s-accent/80;
   }
 
   .btn-secondary {
-    @apply btn bg-transparent text-gray-700 dark:text-white;
-    @apply border border-gray-300 dark:border-white/20;
-    @apply hover:bg-gray-50 dark:hover:bg-white/[0.05];
-    @apply hover:border-gray-400 dark:hover:border-white/30;
+    @apply btn border border-s-line bg-s-panel text-s-text;
+    @apply hover:border-s-line-strong hover:bg-s-raised active:bg-s-sunken;
   }
 
   .btn-ghost {
-    @apply btn bg-transparent text-gray-600 dark:text-gray-400;
-    @apply hover:bg-gray-100 dark:hover:bg-white/[0.05];
-    @apply hover:text-gray-900 dark:hover:text-white;
+    @apply btn text-s-muted hover:bg-s-raised hover:text-s-text active:bg-s-sunken;
   }
 
   .input {
-    @apply flex h-10 w-full rounded-md px-3 py-2 text-sm transition-all;
-    @apply bg-white dark:bg-black;
-    @apply border border-gray-300 dark:border-white/10;
-    @apply placeholder:text-gray-400 dark:placeholder:text-gray-600;
-    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/20;
-    @apply focus-visible:border-white/30;
+    @apply flex h-9 w-full rounded-lg border border-s-line bg-s-panel px-3 py-2 text-sm text-s-text transition-colors;
+    @apply placeholder:text-s-faint hover:border-s-line-strong;
+    @apply focus:border-s-accent focus:outline-none focus:ring-2 focus:ring-s-accent/25;
     @apply disabled:cursor-not-allowed disabled:opacity-50;
     @apply file:border-0 file:bg-transparent file:text-sm file:font-medium;
   }
@@ -193,15 +157,15 @@
 }
 
 ::-webkit-scrollbar-track {
-  @apply bg-gray-100 dark:bg-gray-800;
+  @apply bg-transparent;
 }
 
 ::-webkit-scrollbar-thumb {
-  @apply bg-gray-300 dark:bg-gray-600 rounded-full;
+  @apply bg-s-line-strong rounded-full;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  @apply bg-gray-400 dark:bg-gray-500;
+  @apply bg-s-faint;
 }
 
 /* Loading animation */
@@ -216,12 +180,8 @@
 
 .animate-shimmer {
   animation: shimmer 2s infinite;
-  background: linear-gradient(to right, #f6f7f8 0%, #edeef1 20%, #f6f7f8 40%, #f6f7f8 100%);
+  background: linear-gradient(to right, rgb(var(--s-raised)) 0%, rgb(var(--s-line)) 20%, rgb(var(--s-raised)) 40%, rgb(var(--s-raised)) 100%);
   background-size: 1000px 100%;
-}
-
-.dark .animate-shimmer {
-  background: linear-gradient(to right, #1a1a1a 0%, #2a2a2a 20%, #1a1a1a 40%, #1a1a1a 100%);
 }
 
 /* Gradient animation for CTA banner */
@@ -277,7 +237,7 @@
 /* Skip link - appears on tab for keyboard users */
 .skip-link {
   @apply sr-only;
-  @apply bg-primary-600 text-white px-4 py-2 rounded-md font-medium;
+  @apply bg-s-accent text-s-accent-ink px-4 py-2 rounded-md font-medium;
   z-index: 9999;
 }
 
@@ -298,7 +258,7 @@
 
 /* Enhanced focus indicators for keyboard navigation */
 :focus-visible {
-  outline: 2px solid var(--tw-ring-color, #525252);
+  outline: 2px solid rgb(var(--s-accent));
   outline-offset: 2px;
 }
 
@@ -356,14 +316,14 @@
   --tw-text-opacity: 1;
 }
 
-.contrast-more .text-gray-500,
-.contrast-more .text-gray-400 {
-  @apply text-gray-700 dark:text-gray-200;
+.contrast-more .text-s-muted,
+.contrast-more .text-s-faint {
+  @apply text-s-text;
 }
 
-.contrast-more .border-gray-200,
-.contrast-more .border-gray-300 {
-  @apply border-gray-500 dark:border-gray-400;
+.contrast-more .border-s-line,
+.contrast-more .border-s-line-strong {
+  @apply border-s-muted;
 }
 
 .contrast-more button,
@@ -379,7 +339,7 @@
 
 /* Visual focus for interactive elements */
 .focus-ring {
-  @apply focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 dark:focus:ring-offset-gray-900;
+  @apply focus:outline-none focus:ring-2 focus:ring-s-accent focus:ring-offset-2 focus:ring-offset-s-bg;
 }
 
 /* Slide-in animation for toasts (respects reduced motion) */
@@ -547,8 +507,8 @@
   top: -100%;
   left: 50%;
   transform: translateX(-50%);
-  background: #262626;
-  color: white;
+  background: rgb(var(--s-accent));
+  color: rgb(var(--s-accent-ink));
   padding: 0.75rem 1.5rem;
   border-radius: 0 0 0.5rem 0.5rem;
   font-weight: 600;
@@ -559,19 +519,14 @@
 
 .skip-link:focus {
   top: 0;
-  outline: 3px solid #737373;
+  outline: 2px solid rgb(var(--s-accent));
   outline-offset: 2px;
 }
 
 /* Enhanced focus styles for better visibility */
 *:focus-visible {
-  outline: 3px solid #525252;
+  outline: 2px solid rgb(var(--s-accent));
   outline-offset: 2px;
-}
-
-/* High contrast focus for dark mode */
-.dark *:focus-visible {
-  outline-color: #d4d4d4;
 }
 
 /* Remove default focus outline when using mouse (but keep for keyboard) */
@@ -587,19 +542,9 @@ select:focus-visible,
 textarea:focus-visible,
 [role="button"]:focus-visible,
 [tabindex]:focus-visible {
-  outline: 3px solid #525252;
+  outline: 2px solid rgb(var(--s-accent));
   outline-offset: 2px;
   border-radius: 4px;
-}
-
-.dark a:focus-visible,
-.dark button:focus-visible,
-.dark input:focus-visible,
-.dark select:focus-visible,
-.dark textarea:focus-visible,
-.dark [role="button"]:focus-visible,
-.dark [tabindex]:focus-visible {
-  outline-color: #d4d4d4;
 }
 
 /* High contrast mode support */
@@ -617,14 +562,9 @@ textarea:focus-visible,
   }
   
   /* Increase text contrast */
-  .text-gray-400,
-  .text-gray-500 {
-    color: #374151 !important;
-  }
-  
-  .dark .text-gray-400,
-  .dark .text-gray-500 {
-    color: #d1d5db !important;
+  .text-s-muted,
+  .text-s-faint {
+    color: rgb(var(--s-text)) !important;
   }
 }
 
@@ -662,7 +602,7 @@ textarea:focus-visible,
   left: 0;
   right: 0;
   height: 3px;
-  background: linear-gradient(90deg, #525252, #737373, #525252);
+  background: linear-gradient(90deg, rgb(var(--s-line-strong)), rgb(var(--s-accent)), rgb(var(--s-line-strong)));
   background-size: 200% 100%;
   animation: loading-progress 1.5s infinite;
 }
@@ -688,19 +628,19 @@ textarea:focus-visible,
 }
 
 .status-indicator.status-success::before {
-  background-color: #737373;
+  background-color: rgb(var(--s-ok));
 }
 
 .status-indicator.status-error::before {
-  background-color: #171717;
+  background-color: rgb(var(--s-err));
 }
 
 .status-indicator.status-warning::before {
-  background-color: #525252;
+  background-color: rgb(var(--s-warn));
 }
 
 .status-indicator.status-info::before {
-  background-color: #a3a3a3;
+  background-color: rgb(var(--s-accent));
 }
 
 /* Pulsing indicator for active/connected states */
@@ -722,63 +662,5 @@ textarea:focus-visible,
 @media (prefers-reduced-motion: reduce) {
   .status-indicator.status-active::before {
     animation: none;
-  }
-}
-
-/* ============================================
-   DARK THEME UTILITIES - Pure Black Design
-   ============================================ */
-
-@layer utilities {
-  /* Background utilities for dark theme */
-  .dark-bg {
-    @apply bg-black;
-  }
-
-  .dark-bg-elevated {
-    @apply bg-black;
-    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.05);
-  }
-
-  .dark-bg-card {
-    @apply bg-black border border-white/5;
-    box-shadow: 
-      0 0 0 1px rgba(255, 255, 255, 0.03),
-      0 2px 8px rgba(0, 0, 0, 0.3);
-  }
-
-  .dark-bg-card:hover {
-    border-color: rgba(255, 255, 255, 0.1);
-    box-shadow: 
-      0 0 0 1px rgba(255, 255, 255, 0.05),
-      0 4px 16px rgba(0, 0, 0, 0.4),
-      0 0 20px rgba(255, 255, 255, 0.02);
-  }
-
-  /* Glow effects */
-  .glow-subtle {
-    box-shadow: 0 0 20px rgba(255, 255, 255, 0.03);
-  }
-
-  .glow-hover:hover {
-    box-shadow: 0 0 30px rgba(255, 255, 255, 0.05);
-  }
-
-  /* Border utilities for dark theme */
-  .border-dark {
-    @apply border-white/5;
-  }
-
-  .border-dark-hover:hover {
-    @apply border-white/10;
-  }
-
-  /* Text utilities */
-  .text-muted {
-    @apply text-gray-500 dark:text-gray-400;
-  }
-
-  .text-subtle {
-    @apply text-gray-400 dark:text-gray-500;
   }
 }

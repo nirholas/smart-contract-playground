@@ -67,10 +67,10 @@ export default function TemplateSelector({
 
   const getDifficultyColor = (difficulty: string) => {
     switch (difficulty) {
-      case 'beginner': return 'text-green-600 dark:text-green-400';
-      case 'intermediate': return 'text-yellow-600 dark:text-yellow-400';
-      case 'advanced': return 'text-red-600 dark:text-red-400';
-      default: return 'text-gray-600 dark:text-gray-400';
+      case 'beginner': return 'text-s-ok';
+      case 'intermediate': return 'text-s-warn';
+      case 'advanced': return 'text-s-err';
+      default: return 'text-s-muted';
     }
   };
 
@@ -92,27 +92,27 @@ export default function TemplateSelector({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
-      <div className="bg-white dark:bg-gray-800 rounded-lg shadow-xl w-full max-w-5xl max-h-[85vh] flex flex-col">
+      <div className="bg-s-panel rounded-lg w-full max-w-5xl max-h-[85vh] flex flex-col">
         {/* Header */}
-        <div className="flex items-center justify-between p-4 border-b border-gray-200 dark:border-gray-700">
+        <div className="flex items-center justify-between p-4 border-b border-s-line">
           <div>
-            <h2 className="text-xl font-bold text-gray-900 dark:text-white">
+            <h2 className="text-[17px] font-semibold text-s-text">
               Choose a Template
             </h2>
-            <p className="text-sm text-gray-600 dark:text-gray-400">
+            <p className="text-sm text-s-muted">
               {totalCount} templates available ({workspaceCount} workspace, {contractCount} contracts)
             </p>
           </div>
           <button
             onClick={onClose}
-            className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded"
+            className="p-2 hover:bg-s-raised rounded"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Type Toggle + Search */}
-        <div className="p-4 border-b border-gray-200 dark:border-gray-700 space-y-3">
+        <div className="p-4 border-b border-s-line space-y-3">
           {/* Type Toggle */}
           {showContractTemplates && (
             <div className="flex gap-2">
@@ -120,8 +120,8 @@ export default function TemplateSelector({
                 onClick={() => setTemplateType('all')}
                 className={`px-3 py-1.5 rounded-lg text-sm font-medium flex items-center gap-2 ${
                   templateType === 'all'
-                    ? 'bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-300'
-                    : 'bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600'
+                    ? 'bg-s-accent-soft text-s-accent'
+                    : 'bg-s-raised text-s-muted hover:bg-s-line'
                 }`}
               >
                 <Layers className="w-4 h-4" />
@@ -131,8 +131,8 @@ export default function TemplateSelector({
                 onClick={() => setTemplateType('workspace')}
                 className={`px-3 py-1.5 rounded-lg text-sm font-medium flex items-center gap-2 ${
                   templateType === 'workspace'
-                    ? 'bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300'
-                    : 'bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600'
+                    ? 'bg-s-accent-soft text-s-accent'
+                    : 'bg-s-raised text-s-muted hover:bg-s-line'
                 }`}
               >
                 <FileCode className="w-4 h-4" />
@@ -142,8 +142,8 @@ export default function TemplateSelector({
                 onClick={() => setTemplateType('contract')}
                 className={`px-3 py-1.5 rounded-lg text-sm font-medium flex items-center gap-2 ${
                   templateType === 'contract'
-                    ? 'bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-300'
-                    : 'bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600'
+                    ? 'bg-s-ok/10 text-s-ok'
+                    : 'bg-s-raised text-s-muted hover:bg-s-line'
                 }`}
               >
                 <Code2 className="w-4 h-4" />
@@ -158,12 +158,12 @@ export default function TemplateSelector({
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search templates..."
-            className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+            className="w-full px-4 py-2 border border-s-line rounded-lg bg-s-panel text-s-text"
           />
         </div>
 
         {/* Categories */}
-        <div className="px-4 py-3 border-b border-gray-200 dark:border-gray-700 overflow-x-auto">
+        <div className="px-4 py-3 border-b border-s-line overflow-x-auto">
           <div className="flex gap-2">
             {categories.map(cat => (
               <button
@@ -171,8 +171,8 @@ export default function TemplateSelector({
                 onClick={() => setSelectedCategory(cat.id)}
                 className={`px-3 py-1.5 rounded-lg text-sm font-medium whitespace-nowrap ${
                   selectedCategory === cat.id
-                    ? 'bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300'
-                    : 'bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600'
+                    ? 'bg-s-accent-soft text-s-accent'
+                    : 'bg-s-raised text-s-muted hover:bg-s-line'
                 }`}
               >
                 {cat.label}
@@ -184,7 +184,7 @@ export default function TemplateSelector({
         {/* Templates Grid */}
         <div className="flex-1 overflow-y-auto p-4">
           {filteredTemplates.length === 0 ? (
-            <div className="flex flex-col items-center justify-center h-full text-gray-500">
+            <div className="flex flex-col items-center justify-center h-full text-s-muted">
               <FileCode className="w-16 h-16 mb-4 opacity-50" />
               <p>No templates found</p>
             </div>
@@ -194,21 +194,21 @@ export default function TemplateSelector({
                 <button
                   key={`${template._type}-${template.id}`}
                   onClick={() => handleSelect(template)}
-                  className="text-left p-4 border-2 border-gray-200 dark:border-gray-700 rounded-lg hover:border-blue-500 dark:hover:border-blue-500 hover:shadow-lg transition-all group"
+                  className="text-left p-4 border-2 border-s-line rounded-lg hover:border-s-accent transition-all group"
                 >
                   <div className="flex items-start justify-between mb-2">
                     <div className="flex-1">
                       <div className="flex items-center gap-2">
                         {template._type === 'contract' ? (
-                          <Code2 className="w-4 h-4 text-purple-500" />
+                          <Code2 className="w-4 h-4 text-s-accent" />
                         ) : (
-                          <FileCode className="w-4 h-4 text-blue-500" />
+                          <FileCode className="w-4 h-4 text-s-accent" />
                         )}
-                        <h3 className="font-semibold text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 text-sm">
+                        <h3 className="font-semibold text-s-text group-hover:text-s-accent text-[14px]">
                           {template.name}
                         </h3>
                       </div>
-                      <p className="text-xs text-gray-600 dark:text-gray-400 mt-1 line-clamp-2">
+                      <p className="text-xs text-s-muted mt-1 line-clamp-2">
                         {template.description}
                       </p>
                     </div>
@@ -218,15 +218,15 @@ export default function TemplateSelector({
                     <span className={`font-medium capitalize ${getDifficultyColor(template.difficulty)}`}>
                       {template.difficulty}
                     </span>
-                    <span className="text-gray-500">•</span>
-                    <span className="text-gray-600 dark:text-gray-400">
+                    <span className="text-s-muted">•</span>
+                    <span className="text-s-muted">
                       {template._type === 'contract' 
                         ? ('blockchain' in template ? template.blockchain : 'ethereum')
                         : `${(template as SandboxTemplate).files.length} files`
                       }
                     </span>
-                    <span className="text-gray-500">•</span>
-                    <span className="text-gray-600 dark:text-gray-400 capitalize">
+                    <span className="text-s-muted">•</span>
+                    <span className="text-s-muted capitalize">
                       {template.category}
                     </span>
                   </div>
@@ -237,8 +237,8 @@ export default function TemplateSelector({
         </div>
 
         {/* Footer */}
-        <div className="p-4 border-t border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900">
-          <p className="text-xs text-gray-600 dark:text-gray-400 text-center">
+        <div className="p-4 border-t border-s-line bg-s-raised">
+          <p className="text-xs text-s-muted text-center">
             {filteredTemplates.length} templates shown • Select a template to start coding
           </p>
         </div>

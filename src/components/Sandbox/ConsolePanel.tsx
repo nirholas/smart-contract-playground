@@ -49,26 +49,26 @@ export default function ConsolePanel({ logs, onClear }: ConsolePanelProps) {
   const getLogIcon = (type: Log['type']) => {
     switch (type) {
       case 'success':
-        return <CheckCircle className="w-4 h-4 text-green-500" />;
+        return <CheckCircle className="w-4 h-4 text-s-ok" />;
       case 'error':
-        return <AlertCircle className="w-4 h-4 text-red-500" />;
+        return <AlertCircle className="w-4 h-4 text-s-err" />;
       case 'warning':
-        return <AlertTriangle className="w-4 h-4 text-orange-500" />;
+        return <AlertTriangle className="w-4 h-4 text-s-warn" />;
       default:
-        return <Info className="w-4 h-4 text-blue-500" />;
+        return <Info className="w-4 h-4 text-s-accent" />;
     }
   };
 
   const getLogColor = (type: Log['type']) => {
     switch (type) {
       case 'success':
-        return 'text-green-700 dark:text-green-300';
+        return 'text-s-ok';
       case 'error':
-        return 'text-red-700 dark:text-red-300';
+        return 'text-s-err';
       case 'warning':
-        return 'text-orange-700 dark:text-orange-300';
+        return 'text-s-warn';
       default:
-        return 'text-blue-700 dark:text-blue-300';
+        return 'text-s-muted';
     }
   };
 
@@ -107,19 +107,19 @@ export default function ConsolePanel({ logs, onClear }: ConsolePanelProps) {
   ];
 
   return (
-    <div className="h-full flex flex-col bg-gray-50 dark:bg-gray-900">
+    <div className="h-full flex flex-col bg-s-raised">
       {/* Toolbar */}
-      <div className="p-3 border-b border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800">
+      <div className="p-3 border-b border-s-line bg-s-panel">
         <div className="flex items-center gap-2 mb-2">
           {/* Search */}
           <div className="flex-1 relative">
-            <Search className="absolute left-2 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+            <Search className="absolute left-2 top-1/2 -translate-y-1/2 w-4 h-4 text-s-faint" />
             <input
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search logs..."
-              className="w-full pl-8 pr-3 py-1.5 text-sm border border-gray-300 dark:border-gray-600 rounded bg-white dark:bg-gray-700"
+              className="w-full pl-8 pr-3 py-1.5 text-sm border border-s-line rounded bg-s-panel"
             />
           </div>
 
@@ -127,7 +127,7 @@ export default function ConsolePanel({ logs, onClear }: ConsolePanelProps) {
           <button
             onClick={handleExport}
             disabled={logs.length === 0}
-            className="p-1.5 hover:bg-gray-100 dark:hover:bg-gray-700 rounded disabled:opacity-50"
+            className="p-1.5 hover:bg-s-raised rounded disabled:opacity-50"
             title="Export logs"
           >
             <Download className="w-4 h-4" />
@@ -135,7 +135,7 @@ export default function ConsolePanel({ logs, onClear }: ConsolePanelProps) {
           <button
             onClick={onClear}
             disabled={logs.length === 0}
-            className="p-1.5 hover:bg-gray-100 dark:hover:bg-gray-700 rounded disabled:opacity-50"
+            className="p-1.5 hover:bg-s-raised rounded disabled:opacity-50"
             title="Clear console"
           >
             <Trash2 className="w-4 h-4" />
@@ -150,12 +150,12 @@ export default function ConsolePanel({ logs, onClear }: ConsolePanelProps) {
               onClick={() => setFilter(option.value)}
               className={`px-2 py-1 text-xs rounded flex items-center gap-1 ${
                 filter === option.value
-                  ? 'bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300'
-                  : 'text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700'
+                  ? 'bg-s-accent-soft text-s-accent'
+                  : 'text-s-muted hover:bg-s-raised'
               }`}
             >
               {option.label}
-              <span className="px-1 bg-gray-200 dark:bg-gray-600 rounded">
+              <span className="px-1 bg-s-raised rounded">
                 {option.count}
               </span>
             </button>
@@ -169,7 +169,7 @@ export default function ConsolePanel({ logs, onClear }: ConsolePanelProps) {
         className="flex-1 overflow-y-auto p-2 font-mono text-sm"
       >
         {filteredLogs.length === 0 ? (
-          <div className="h-full flex items-center justify-center text-gray-500">
+          <div className="h-full flex items-center justify-center text-s-muted">
             <div className="text-center">
               <Terminal className="w-12 h-12 mx-auto mb-2 opacity-50" />
               <p>
@@ -184,9 +184,9 @@ export default function ConsolePanel({ logs, onClear }: ConsolePanelProps) {
             {filteredLogs.map((log) => (
               <div
                 key={log.id}
-                className="flex gap-2 px-2 py-1 hover:bg-white dark:hover:bg-gray-800 rounded"
+                className="flex gap-2 px-2 py-1 hover:bg-s-panel rounded"
               >
-                <span className="text-gray-400 text-xs flex-shrink-0">
+                <span className="text-s-muted text-xs flex-shrink-0">
                   {formatTimestamp(log.timestamp)}
                 </span>
                 <div className="flex-shrink-0">
@@ -202,7 +202,7 @@ export default function ConsolePanel({ logs, onClear }: ConsolePanelProps) {
       </div>
 
       {/* Status Bar */}
-      <div className="px-3 py-2 border-t border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-xs text-gray-500">
+      <div className="px-3 py-2 border-t border-s-line bg-s-panel text-xs text-s-muted">
         {filteredLogs.length} / {logs.length} logs
       </div>
     </div>

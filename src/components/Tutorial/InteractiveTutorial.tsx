@@ -4,6 +4,7 @@
  * 💫 Every line of code is a step toward something amazing ✨
  */
 
+import { defineStudioThemes, studioTheme } from '@/studio/monacoTheme';
 import { useState, useRef, useEffect, useEffectEvent } from 'react';
 import Editor, { type OnMount } from '@monaco-editor/react';
 import {
@@ -311,25 +312,25 @@ export default function InteractiveTutorial({ tutorial, onComplete }: Interactiv
   };
 
   return (
-    <div className={`flex flex-col h-screen ${isFullscreen ? 'fixed inset-0 z-50 bg-white dark:bg-gray-900' : ''}`}>
+    <div className={`flex flex-col h-screen ${isFullscreen ? 'fixed inset-0 z-50 bg-s-panel' : ''}`}>
       {/* Header */}
-      <div className="border-b border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800">
+      <div className="border-b border-s-line bg-s-panel">
         <div className="px-6 py-4">
           <div className="flex items-center justify-between mb-3">
             <div>
-              <h1 className="text-2xl font-bold text-gray-900 dark:text-white">{tutorial.title}</h1>
-              <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">{tutorial.description}</p>
+              <h1 className="text-[28px] tracking-tight font-semibold text-s-text">{tutorial.title}</h1>
+              <p className="text-sm text-s-muted mt-1">{tutorial.description}</p>
             </div>
             <div className="flex items-center space-x-4">
               <div className="flex items-center space-x-2 text-sm">
-                <span className="px-3 py-1 rounded-full bg-primary-100 dark:bg-primary-900 text-primary-700 dark:text-primary-300">
+                <span className="px-3 py-1 rounded-full bg-s-accent-soft text-s-accent">
                   {tutorial.difficulty}
                 </span>
-                <span className="text-gray-600 dark:text-gray-400">
+                <span className="text-s-muted">
                   ⏱️ {tutorial.estimatedTime}
                 </span>
                 {progressState.completedAt && (
-                  <span className="text-green-600 dark:text-green-400 font-medium">
+                  <span className="text-s-ok font-medium">
                     Completed
                   </span>
                 )}
@@ -337,13 +338,13 @@ export default function InteractiveTutorial({ tutorial, onComplete }: Interactiv
               <div className="flex items-center space-x-2">
                 <button
                   onClick={handleResetProgress}
-                  className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded text-sm"
+                  className="p-2 hover:bg-s-raised rounded text-sm"
                 >
                   Reset Progress
                 </button>
                 <button
                   onClick={() => setIsFullscreen(!isFullscreen)}
-                  className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded"
+                  className="p-2 hover:bg-s-raised rounded"
                 >
                   {isFullscreen ? <Minimize2 className="w-5 h-5" /> : <Maximize2 className="w-5 h-5" />}
                 </button>
@@ -353,13 +354,13 @@ export default function InteractiveTutorial({ tutorial, onComplete }: Interactiv
           
           {/* Progress Bar */}
           <div className="flex items-center space-x-4">
-            <div className="flex-1 bg-gray-200 dark:bg-gray-700 rounded-full h-2">
+            <div className="flex-1 bg-s-raised rounded-full h-2">
               <div
-                className="bg-primary-600 h-2 rounded-full transition-all duration-300"
+                className="bg-s-accent h-2 rounded-full transition-all duration-300"
                 style={{ width: `${progressPercentage}%` }}
               />
             </div>
-            <span className="text-sm text-gray-600 dark:text-gray-400 whitespace-nowrap">
+            <span className="text-sm text-s-muted whitespace-nowrap">
               Step {currentStepIndex + 1} of {tutorial.steps.length}
             </span>
           </div>
@@ -369,28 +370,28 @@ export default function InteractiveTutorial({ tutorial, onComplete }: Interactiv
       {/* Main Content */}
       <div className="flex-1 flex overflow-hidden">
         {/* Left Sidebar - Step Info */}
-        <div className="w-80 border-r border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 overflow-y-auto">
+        <div className="w-80 border-r border-s-line bg-s-raised overflow-y-auto">
           <div className="p-6">
             <div className="flex items-center space-x-2 mb-4">
-              <BookOpen className="w-5 h-5 text-primary-600" />
-              <h2 className="text-lg font-semibold text-gray-900 dark:text-white">
+              <BookOpen className="w-5 h-5 text-s-accent" />
+              <h2 className="text-[15px] font-semibold text-s-text">
                 {currentStep.title}
               </h2>
             </div>
             
-            <p className="text-gray-700 dark:text-gray-300 mb-6 leading-relaxed">
+            <p className="text-s-muted mb-6 leading-relaxed">
               {currentStep.description}
             </p>
 
             {currentStep.explanation && (
-              <div className="mb-6 p-4 bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg">
+              <div className="mb-6 p-4 bg-s-accent-soft border border-s-accent/30 rounded-lg">
                 <div className="flex items-start space-x-2">
-                  <Lightbulb className="w-5 h-5 text-blue-600 dark:text-blue-400 flex-shrink-0 mt-0.5" />
+                  <Lightbulb className="w-5 h-5 text-s-accent flex-shrink-0 mt-0.5" />
                   <div>
-                    <h3 className="font-semibold text-blue-900 dark:text-blue-200 mb-2">
+                    <h3 className="font-semibold text-s-text mb-2">
                       Understanding the Code
                     </h3>
-                    <p className="text-sm text-blue-800 dark:text-blue-300 leading-relaxed">
+                    <p className="text-sm text-s-text leading-relaxed">
                       {currentStep.explanation}
                     </p>
                   </div>
@@ -403,7 +404,7 @@ export default function InteractiveTutorial({ tutorial, onComplete }: Interactiv
               <div className="mb-6">
                 <button
                   onClick={() => setShowHints(!showHints)}
-                  className="flex items-center space-x-2 text-yellow-600 dark:text-yellow-400 hover:text-yellow-700 dark:hover:text-yellow-300 mb-2"
+                  className="flex items-center space-x-2 text-s-warn hover:text-s-warn mb-2"
                 >
                   <Target className="w-4 h-4" />
                   <span className="text-sm font-medium">
@@ -415,7 +416,7 @@ export default function InteractiveTutorial({ tutorial, onComplete }: Interactiv
                     {currentStep.hints.map((hint, index) => (
                       <div
                         key={index}
-                        className="p-3 bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded text-sm text-yellow-900 dark:text-yellow-200"
+                        className="p-3 bg-s-warn/10 border border-s-warn/30 rounded text-sm text-s-warn"
                       >
                         💡 {hint}
                       </div>
@@ -430,7 +431,7 @@ export default function InteractiveTutorial({ tutorial, onComplete }: Interactiv
               <div className="mb-6">
                 <button
                   onClick={() => setShowChallenge(!showChallenge)}
-                  className="flex items-center space-x-2 text-green-600 dark:text-green-400 hover:text-green-700 dark:hover:text-green-300 mb-2"
+                  className="flex items-center space-x-2 text-s-ok hover:text-s-ok mb-2"
                 >
                   <Zap className="w-4 h-4" />
                   <span className="text-sm font-medium">
@@ -438,16 +439,16 @@ export default function InteractiveTutorial({ tutorial, onComplete }: Interactiv
                   </span>
                 </button>
                 {showChallenge && (
-                  <div className="p-4 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg">
-                    <h4 className="font-semibold text-green-900 dark:text-green-200 mb-2">
+                  <div className="p-4 bg-s-ok/10 border border-s-ok/30 rounded-lg">
+                    <h4 className="font-semibold text-s-text mb-2">
                       Now You Try! 🎯
                     </h4>
-                    <p className="text-sm text-green-800 dark:text-green-300 mb-3">
+                    <p className="text-sm text-s-text mb-3">
                       {currentStep.challenge.prompt}
                     </p>
                     <button
                       onClick={handleShowSolution}
-                      className="text-xs text-green-600 dark:text-green-400 hover:text-green-700 dark:hover:text-green-300 underline"
+                      className="text-xs text-s-ok hover:text-s-ok underline"
                     >
                       {showSolution ? '✓ Solution shown' : 'Show solution'}
                     </button>
@@ -458,7 +459,7 @@ export default function InteractiveTutorial({ tutorial, onComplete }: Interactiv
 
             {/* Step Navigation */}
             <div className="space-y-2">
-              <p className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wide mb-3">
+              <p className="text-xs font-semibold text-s-muted uppercase tracking-wide mb-3">
                 All Steps
               </p>
               {tutorial.steps.map((step, index) => (
@@ -467,20 +468,20 @@ export default function InteractiveTutorial({ tutorial, onComplete }: Interactiv
                   onClick={() => setCurrentStepIndex(index)}
                   className={`w-full text-left p-3 rounded-lg transition-colors ${
                     index === currentStepIndex
-                      ? 'bg-primary-100 dark:bg-primary-900 border-2 border-primary-500'
-                      : 'bg-white dark:bg-gray-700 border border-gray-200 dark:border-gray-600 hover:border-primary-300'
+                      ? 'bg-s-accent-soft border-2 border-s-accent'
+                      : 'bg-s-panel border border-s-line hover:border-s-accent/30'
                   }`}
                 >
                   <div className="flex items-center space-x-3">
                     {completedSteps.has(step.id) ? (
-                      <CheckCircle className="w-5 h-5 text-green-500 flex-shrink-0" />
+                      <CheckCircle className="w-5 h-5 text-s-ok flex-shrink-0" />
                     ) : (
-                      <Circle className="w-5 h-5 text-gray-400 flex-shrink-0" />
+                      <Circle className="w-5 h-5 text-s-faint flex-shrink-0" />
                     )}
                     <span className={`text-sm ${
                       index === currentStepIndex
-                        ? 'font-semibold text-primary-700 dark:text-primary-300'
-                        : 'text-gray-700 dark:text-gray-300'
+                        ? 'font-semibold text-s-muted'
+                        : 'text-s-muted'
                     }`}>
                       {index + 1}. {step.title}
                     </span>
@@ -494,7 +495,7 @@ export default function InteractiveTutorial({ tutorial, onComplete }: Interactiv
         {/* Main Editor Area */}
         <div className="flex-1 flex flex-col overflow-hidden">
           {/* Language Tabs & Controls */}
-          <div className="border-b border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800">
+          <div className="border-b border-s-line bg-s-panel">
             <div className="flex items-center justify-between px-4 py-2">
               <div className="flex items-center space-x-1">
                 {tutorial.languages.map((lang) => (
@@ -503,8 +504,8 @@ export default function InteractiveTutorial({ tutorial, onComplete }: Interactiv
                     onClick={() => handleLanguageChange(lang)}
                     className={`px-4 py-2 text-sm font-medium rounded-t transition-colors ${
                       activeLanguage === lang
-                        ? 'bg-gray-100 dark:bg-gray-700 text-primary-600 dark:text-primary-400 border-b-2 border-primary-600'
-                        : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200'
+                        ? 'bg-s-raised text-s-accent border-b-2 border-s-accent'
+                        : 'text-s-muted hover:text-s-text'
                     }`}
                   >
                     <span className="mr-2">{getLanguageIcon(lang)}</span>
@@ -517,14 +518,14 @@ export default function InteractiveTutorial({ tutorial, onComplete }: Interactiv
                 <div className="flex items-center space-x-1 mr-2">
                   <button
                     onClick={() => setViewMode('code')}
-                    className={`p-2 rounded ${viewMode === 'code' ? 'bg-gray-200 dark:bg-gray-700' : 'hover:bg-gray-100 dark:hover:bg-gray-700'}`}
+                    className={`p-2 rounded ${viewMode === 'code' ? 'bg-s-raised' : 'hover:bg-s-raised'}`}
                     title="Code only"
                   >
                     <Code className="w-4 h-4" />
                   </button>
                   <button
                     onClick={() => setViewMode('split')}
-                    className={`p-2 rounded ${viewMode === 'split' ? 'bg-gray-200 dark:bg-gray-700' : 'hover:bg-gray-100 dark:hover:bg-gray-700'}`}
+                    className={`p-2 rounded ${viewMode === 'split' ? 'bg-s-raised' : 'hover:bg-s-raised'}`}
                     title="Split view"
                   >
                     <div className="w-4 h-4 grid grid-cols-2 gap-0.5">
@@ -534,7 +535,7 @@ export default function InteractiveTutorial({ tutorial, onComplete }: Interactiv
                   </button>
                   <button
                     onClick={() => setViewMode('preview')}
-                    className={`p-2 rounded ${viewMode === 'preview' ? 'bg-gray-200 dark:bg-gray-700' : 'hover:bg-gray-100 dark:hover:bg-gray-700'}`}
+                    className={`p-2 rounded ${viewMode === 'preview' ? 'bg-s-raised' : 'hover:bg-s-raised'}`}
                     title="Preview only"
                   >
                     <Eye className="w-4 h-4" />
@@ -543,17 +544,17 @@ export default function InteractiveTutorial({ tutorial, onComplete }: Interactiv
                 
                 <button
                   onClick={handleResetCode}
-                  className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded"
+                  className="p-2 hover:bg-s-raised rounded"
                   title="Reset code"
                 >
                   <RefreshCw className="w-4 h-4" />
                 </button>
                 <button
                   onClick={handleCopyCode}
-                  className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded"
+                  className="p-2 hover:bg-s-raised rounded"
                   title="Copy code"
                 >
-                  {copied ? <Check className="w-4 h-4 text-green-500" /> : <Copy className="w-4 h-4" />}
+                  {copied ? <Check className="w-4 h-4 text-s-ok" /> : <Copy className="w-4 h-4" />}
                 </button>
                 <button
                   onClick={handleRunCode}
@@ -571,14 +572,15 @@ export default function InteractiveTutorial({ tutorial, onComplete }: Interactiv
           <div className="flex-1 flex overflow-hidden">
             {/* Code Editor */}
             {(viewMode === 'code' || viewMode === 'split') && (
-              <div className={viewMode === 'split' ? 'w-1/2 border-r border-gray-200 dark:border-gray-700' : 'w-full'}>
+              <div className={viewMode === 'split' ? 'w-1/2 border-r border-s-line' : 'w-full'}>
                 <Editor
                   height="100%"
                   language={activeLanguage === 'react' || activeLanguage === 'vue' ? 'typescript' : activeLanguage}
                   value={code}
                   onChange={(value) => handleCodeChange(value || '')}
                   onMount={handleEditorMount}
-                  theme={mode === 'dark' ? 'vs-dark' : 'light'}
+                  theme={studioTheme(mode)}
+                  beforeMount={defineStudioThemes}
                   options={{
                     minimap: { enabled: false },
                     fontSize: 14,
@@ -596,19 +598,19 @@ export default function InteractiveTutorial({ tutorial, onComplete }: Interactiv
             {/* Live Preview / Output */}
             {(viewMode === 'preview' || viewMode === 'split') && (
               <div className={viewMode === 'split' ? 'w-1/2' : 'w-full'}>
-                <div className="h-full flex flex-col bg-gray-50 dark:bg-gray-900">
-                  <div className="border-b border-gray-200 dark:border-gray-700 px-4 py-2 bg-white dark:bg-gray-800">
-                    <h3 className="text-sm font-semibold text-gray-700 dark:text-gray-300">
+                <div className="h-full flex flex-col bg-s-raised">
+                  <div className="border-b border-s-line px-4 py-2 bg-s-panel">
+                    <h3 className="text-[14px] font-semibold text-s-muted">
                       Output & Preview
                     </h3>
                   </div>
                   <div className="flex-1 overflow-auto p-4">
                     {output ? (
-                      <pre className="text-sm text-gray-800 dark:text-gray-200 font-mono whitespace-pre-wrap">
+                      <pre className="text-sm text-s-text font-mono whitespace-pre-wrap">
                         {output}
                       </pre>
                     ) : (
-                      <div className="flex items-center justify-center h-full text-gray-400 dark:text-gray-600">
+                      <div className="flex items-center justify-center h-full text-s-muted">
                         <div className="text-center">
                           <Play className="w-12 h-12 mx-auto mb-3 opacity-50" />
                           <p>Run the code to see output</p>
@@ -624,7 +626,7 @@ export default function InteractiveTutorial({ tutorial, onComplete }: Interactiv
       </div>
 
       {/* Footer Navigation */}
-      <div className="border-t border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 px-6 py-4">
+      <div className="border-t border-s-line bg-s-panel px-6 py-4">
         <div className="flex items-center justify-between">
           <button
             onClick={handlePrevStep}
@@ -635,8 +637,8 @@ export default function InteractiveTutorial({ tutorial, onComplete }: Interactiv
             <span>Previous</span>
           </button>
           
-          <div className="flex items-center space-x-2 text-sm text-gray-600 dark:text-gray-400">
-            <CheckCircle className="w-4 h-4 text-green-500" />
+          <div className="flex items-center space-x-2 text-sm text-s-muted">
+            <CheckCircle className="w-4 h-4 text-s-ok" />
             <span>{completedSteps.size} of {tutorial.steps.length} completed</span>
           </div>
           

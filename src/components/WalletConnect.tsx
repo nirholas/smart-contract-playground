@@ -156,20 +156,20 @@ export default function WalletConnect({ onClose, onConnect }: WalletConnectProps
 
   return (
     <div 
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-s-sunken bg-opacity-50"
       role="dialog"
       aria-modal="true"
       aria-labelledby="wallet-modal-title"
     >
-      <div className="bg-white dark:bg-gray-800 rounded-xl shadow-2xl max-w-md w-full mx-4 overflow-hidden animate-slide-up">
+      <div className="bg-s-panel rounded-xl max-w-md w-full mx-4 overflow-hidden">
         {/* Header */}
-        <div className="flex items-center justify-between p-6 border-b border-gray-200 dark:border-gray-700">
-          <h2 id="wallet-modal-title" className="text-xl font-bold">
+        <div className="flex items-center justify-between p-6 border-b border-s-line">
+          <h2 id="wallet-modal-title" className="text-[17px] font-semibold">
             {isConnected ? 'Wallet Connected' : 'Connect Wallet'}
           </h2>
           <button
             onClick={onClose}
-            className="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
+            className="p-2 rounded-lg hover:bg-s-raised transition-colors"
             aria-label="Close wallet dialog"
           >
             <X className="w-5 h-5" aria-hidden="true" />
@@ -182,16 +182,16 @@ export default function WalletConnect({ onClose, onConnect }: WalletConnectProps
             <div 
               role="alert"
               aria-live="polite"
-              className="flex items-start space-x-2 p-4 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg"
+              className="flex items-start space-x-2 p-4 bg-s-err/10 border border-s-err/30 rounded-lg"
             >
-              <AlertCircle className="w-5 h-5 text-red-600 dark:text-red-400 flex-shrink-0 mt-0.5" aria-hidden="true" />
-              <p className="text-sm text-red-800 dark:text-red-200">{error}</p>
+              <AlertCircle className="w-5 h-5 text-s-err flex-shrink-0 mt-0.5" aria-hidden="true" />
+              <p className="text-sm text-s-text">{error}</p>
             </div>
           )}
 
           {!isConnected ? (
             <div className="space-y-3">
-              <p className="text-sm text-gray-600 dark:text-gray-400">
+              <p className="text-sm text-s-muted">
                 Connect your wallet to interact with Web3 examples and store your preferences.
               </p>
 
@@ -208,8 +208,8 @@ export default function WalletConnect({ onClose, onConnect }: WalletConnectProps
                 {isConnecting && <span className="sr-only">Please wait, connecting to MetaMask</span>}
               </button>
 
-              <div id="metamask-help" className="mt-4 p-4 bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg">
-                <p className="text-xs text-blue-800 dark:text-blue-200">
+              <div id="metamask-help" className="mt-4 p-4 bg-s-accent-soft border border-s-accent/30 rounded-lg">
+                <p className="text-xs text-s-text">
                   <strong>Don't have MetaMask?</strong>
                   <br />
                   Download it from{' '}
@@ -217,7 +217,7 @@ export default function WalletConnect({ onClose, onConnect }: WalletConnectProps
                     href="https://metamask.io"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="underline hover:text-blue-600"
+                    className="underline hover:text-s-accent"
                   >
                     metamask.io
                     <span className="sr-only"> (opens in new tab)</span>
@@ -229,19 +229,19 @@ export default function WalletConnect({ onClose, onConnect }: WalletConnectProps
             <div className="space-y-4">
               <div 
                 role="status"
-                className="flex items-start space-x-2 p-4 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg"
+                className="flex items-start space-x-2 p-4 bg-s-ok/10 border border-s-ok/30 rounded-lg"
               >
-                <CheckCircle className="w-5 h-5 text-green-600 dark:text-green-400 flex-shrink-0 mt-0.5" aria-hidden="true" />
+                <CheckCircle className="w-5 h-5 text-s-ok flex-shrink-0 mt-0.5" aria-hidden="true" />
                 <div className="flex-1 min-w-0">
-                  <p className="text-sm font-medium text-green-800 dark:text-green-200">
+                  <p className="text-sm font-medium text-s-text">
                     Connected
                   </p>
                 </div>
               </div>
 
               <div className="space-y-3" role="group" aria-label="Wallet details">
-                <div className="p-4 bg-gray-50 dark:bg-gray-900 rounded-lg">
-                  <p className="text-xs text-gray-500 dark:text-gray-400 mb-1" id="address-label">
+                <div className="p-4 bg-s-raised rounded-lg">
+                  <p className="text-xs text-s-muted mb-1" id="address-label">
                     Address
                   </p>
                   <p className="font-mono text-sm break-all" aria-labelledby="address-label">
@@ -250,8 +250,8 @@ export default function WalletConnect({ onClose, onConnect }: WalletConnectProps
                 </div>
 
                 {balance && (
-                  <div className="p-4 bg-gray-50 dark:bg-gray-900 rounded-lg">
-                    <p className="text-xs text-gray-500 dark:text-gray-400 mb-1" id="balance-label">
+                  <div className="p-4 bg-s-raised rounded-lg">
+                    <p className="text-xs text-s-muted mb-1" id="balance-label">
                       Balance
                     </p>
                     <p className="text-lg font-semibold" aria-labelledby="balance-label">

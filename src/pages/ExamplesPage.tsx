@@ -224,55 +224,55 @@ export default function ExamplesPage() {
 
   const getDifficultyColor = (difficulty: string) => {
     switch (difficulty) {
-      case 'beginner': return 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400';
-      case 'intermediate': return 'bg-yellow-100 text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-400';
-      case 'advanced': return 'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400';
-      default: return 'bg-gray-100 text-gray-700';
+      case 'beginner': return 'bg-s-ok/10 text-s-ok';
+      case 'intermediate': return 'bg-s-warn/10 text-s-warn';
+      case 'advanced': return 'bg-s-err/10 text-s-err';
+      default: return 'bg-s-raised text-s-muted';
     }
   };
 
   const getCategoryColor = (category: string) => {
     switch (category) {
-      case 'web3': return 'from-blue-500 to-purple-500';
-      case 'defi': return 'from-green-500 to-teal-500';
-      case 'nft': return 'from-pink-500 to-purple-500';
-      case 'ai': return 'from-orange-500 to-red-500';
-      default: return 'from-gray-500 to-gray-600';
+      case 'web3': return '';
+      case 'defi': return '';
+      case 'nft': return '';
+      case 'ai': return '';
+      default: return '';
     }
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
+    <div className="min-h-screen bg-s-bg">
       {/* Hero */}
-      <div className="bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 text-white">
+      <div className="bg-s-panel text-s-text">
         <div className="max-w-7xl mx-auto px-4 py-16">
           <div className="flex items-center gap-4 mb-4">
-            <div className="p-3 bg-white/20 rounded-xl">
+            <div className="p-3 bg-s-raised rounded-xl">
               <Code2 className="w-8 h-8" />
             </div>
-            <h1 className="text-4xl font-bold">Code Examples</h1>
+            <h1 className="text-[28px] tracking-tight font-semibold">Code Examples</h1>
           </div>
-          <p className="text-xl text-white/80 max-w-2xl mb-8">
+          <p className="text-xl text-s-muted max-w-2xl mb-8">
             Learn Web3 development with interactive, runnable examples. 
             Each example includes editable code and live preview.
           </p>
 
           {/* Search */}
           <div className="relative max-w-xl">
-            <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400" />
+            <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 w-5 h-5 text-s-faint" />
             <input
               type="text"
               placeholder="Search examples..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-12 pr-4 py-3 bg-white/10 backdrop-blur border border-white/20 rounded-xl text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-white/30"
+              className="w-full pl-12 pr-4 py-3 bg-s-raised border border-s-line rounded-xl text-s-text placeholder-s-faint focus:outline-none focus:ring-2 focus:ring-s-accent/25"
             />
           </div>
         </div>
       </div>
 
       {/* Filters */}
-      <div className="border-b border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 sticky top-16 z-10">
+      <div className="border-b border-s-line bg-s-panel sticky top-16 z-10">
         <div className="max-w-7xl mx-auto px-4 py-4">
           <div className="flex flex-wrap items-center justify-between gap-4">
             {/* Categories */}
@@ -283,8 +283,8 @@ export default function ExamplesPage() {
                   onClick={() => setSelectedCategory(cat.id)}
                   className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors ${
                     selectedCategory === cat.id
-                      ? 'bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400'
-                      : 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-600'
+                      ? 'bg-s-accent-soft text-s-accent'
+                      : 'bg-s-raised text-s-muted hover:bg-s-line'
                   }`}
                 >
                   <cat.icon className="w-4 h-4" />
@@ -297,11 +297,11 @@ export default function ExamplesPage() {
             <div className="flex items-center gap-4">
               {/* Difficulty filter */}
               <div className="flex items-center gap-2">
-                <Filter className="w-4 h-4 text-gray-500" />
+                <Filter className="w-4 h-4 text-s-muted" />
                 <select
                   value={selectedDifficulty}
                   onChange={(e) => setSelectedDifficulty(e.target.value)}
-                  className="bg-gray-100 dark:bg-gray-700 border-none rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500"
+                  className="bg-s-raised border-none rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-s-accent/25"
                 >
                   {difficulties.map(diff => (
                     <option key={diff.id} value={diff.id}>{diff.label}</option>
@@ -310,16 +310,16 @@ export default function ExamplesPage() {
               </div>
 
               {/* View toggle */}
-              <div className="flex items-center bg-gray-100 dark:bg-gray-700 rounded-lg p-1">
+              <div className="flex items-center bg-s-raised rounded-lg p-1">
                 <button
                   onClick={() => setViewMode('grid')}
-                  className={`p-2 rounded ${viewMode === 'grid' ? 'bg-white dark:bg-gray-600 shadow' : ''}`}
+                  className={`p-2 rounded ${viewMode === 'grid' ? 'bg-s-panel' : ''}`}
                 >
                   <Grid3X3 className="w-4 h-4" />
                 </button>
                 <button
                   onClick={() => setViewMode('list')}
-                  className={`p-2 rounded ${viewMode === 'list' ? 'bg-white dark:bg-gray-600 shadow' : ''}`}
+                  className={`p-2 rounded ${viewMode === 'list' ? 'bg-s-panel' : ''}`}
                 >
                   <List className="w-4 h-4" />
                 </button>
@@ -332,17 +332,17 @@ export default function ExamplesPage() {
       {/* Examples Grid */}
       <div className="max-w-7xl mx-auto px-4 py-8">
         {/* Results count */}
-        <p className="text-sm text-gray-500 dark:text-gray-400 mb-6">
+        <p className="text-sm text-s-muted mb-6">
           Showing {filteredExamples.length} of {examples.length} examples
         </p>
 
         {filteredExamples.length === 0 ? (
           <div className="text-center py-16">
-            <Search className="w-12 h-12 mx-auto text-gray-300 dark:text-gray-600 mb-4" />
-            <h3 className="text-lg font-semibold text-gray-600 dark:text-gray-400 mb-2">
+            <Search className="w-12 h-12 mx-auto text-s-muted mb-4" />
+            <h3 className="text-[15px] font-semibold text-s-muted mb-2">
               No examples found
             </h3>
-            <p className="text-gray-500 dark:text-gray-500">
+            <p className="text-s-muted">
               Try adjusting your search or filters
             </p>
           </div>
@@ -352,14 +352,14 @@ export default function ExamplesPage() {
               <Link
                 key={example.id}
                 to={`/example/${example.id}`}
-                className="group bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 overflow-hidden hover:shadow-lg hover:border-blue-300 dark:hover:border-blue-700 transition-all"
+                className="group bg-s-panel rounded-xl border border-s-line overflow-hidden hover:border-s-accent/30 transition-all"
               >
                 {/* Card Header with gradient */}
-                <div className={`h-2 bg-gradient-to-r ${getCategoryColor(example.category)}`} />
+                <div className={`bg-s-accent h-2 ${getCategoryColor(example.category)}`} />
                 
                 <div className="p-6">
                   <div className="flex items-start justify-between mb-4">
-                    <div className={`p-3 rounded-xl bg-gradient-to-r ${getCategoryColor(example.category)} text-white`}>
+                    <div className={`bg-s-accent-soft text-s-accent p-3 rounded-xl ${getCategoryColor(example.category)} text-s-text`}>
                       <example.icon className="w-6 h-6" />
                     </div>
                     <span className={`px-2 py-1 rounded-full text-xs font-medium ${getDifficultyColor(example.difficulty)}`}>
@@ -367,10 +367,10 @@ export default function ExamplesPage() {
                     </span>
                   </div>
 
-                  <h3 className="text-lg font-bold mb-2 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                  <h3 className="text-[15px] font-semibold mb-2 group-hover:text-s-accent transition-colors">
                     {example.title}
                   </h3>
-                  <p className="text-gray-600 dark:text-gray-400 text-sm mb-4">
+                  <p className="text-s-muted text-sm mb-4">
                     {example.description}
                   </p>
 
@@ -378,19 +378,19 @@ export default function ExamplesPage() {
                     {example.tags.map(tag => (
                       <span 
                         key={tag}
-                        className="px-2 py-1 bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-400 rounded text-xs"
+                        className="px-2 py-1 bg-s-raised text-s-muted rounded text-xs"
                       >
                         {tag}
                       </span>
                     ))}
                   </div>
 
-                  <div className="mt-4 pt-4 border-t border-gray-100 dark:border-gray-700 flex items-center justify-between">
-                    <span className="text-sm text-gray-500 dark:text-gray-400 flex items-center gap-1">
+                  <div className="mt-4 pt-4 border-t border-s-line flex items-center justify-between">
+                    <span className="text-sm text-s-muted flex items-center gap-1">
                       <Play className="w-4 h-4" />
                       Interactive Demo
                     </span>
-                    <ExternalLink className="w-4 h-4 text-gray-400 group-hover:text-blue-500 transition-colors" />
+                    <ExternalLink className="w-4 h-4 text-s-faint group-hover:text-s-accent transition-colors" />
                   </div>
                 </div>
               </Link>
@@ -402,22 +402,22 @@ export default function ExamplesPage() {
               <Link
                 key={example.id}
                 to={`/example/${example.id}`}
-                className="group flex items-center gap-6 bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 p-4 hover:shadow-lg hover:border-blue-300 dark:hover:border-blue-700 transition-all"
+                className="group flex items-center gap-6 bg-s-panel rounded-xl border border-s-line p-4 hover:border-s-accent/30 transition-all"
               >
-                <div className={`p-3 rounded-xl bg-gradient-to-r ${getCategoryColor(example.category)} text-white flex-shrink-0`}>
+                <div className={`bg-s-accent-soft text-s-accent p-3 rounded-xl ${getCategoryColor(example.category)} text-s-text flex-shrink-0`}>
                   <example.icon className="w-6 h-6" />
                 </div>
                 
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-3 mb-1">
-                    <h3 className="font-bold group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                    <h3 className="font-semibold group-hover:text-s-accent transition-colors">
                       {example.title}
                     </h3>
                     <span className={`px-2 py-0.5 rounded-full text-xs font-medium ${getDifficultyColor(example.difficulty)}`}>
                       {example.difficulty}
                     </span>
                   </div>
-                  <p className="text-gray-600 dark:text-gray-400 text-sm truncate">
+                  <p className="text-s-muted text-sm truncate">
                     {example.description}
                   </p>
                 </div>
@@ -426,12 +426,12 @@ export default function ExamplesPage() {
                   {example.tags.slice(0, 2).map(tag => (
                     <span 
                       key={tag}
-                      className="px-2 py-1 bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-400 rounded text-xs"
+                      className="px-2 py-1 bg-s-raised text-s-muted rounded text-xs"
                     >
                       {tag}
                     </span>
                   ))}
-                  <ExternalLink className="w-4 h-4 text-gray-400 group-hover:text-blue-500 transition-colors ml-2" />
+                  <ExternalLink className="w-4 h-4 text-s-faint group-hover:text-s-accent transition-colors ml-2" />
                 </div>
               </Link>
             ))}
@@ -440,25 +440,25 @@ export default function ExamplesPage() {
       </div>
 
       {/* CTA Section */}
-      <div className="bg-gradient-to-r from-blue-600 to-purple-600 text-white py-16">
+      <div className="bg-s-panel text-s-text py-16">
         <div className="max-w-4xl mx-auto px-4 text-center">
           <Sparkles className="w-12 h-12 mx-auto mb-4" />
-          <h2 className="text-3xl font-bold mb-4">Ready to Build?</h2>
-          <p className="text-xl text-white/80 mb-8 max-w-2xl mx-auto">
+          <h2 className="text-[20px] tracking-tight font-semibold mb-4">Ready to Build?</h2>
+          <p className="text-xl text-s-muted mb-8 max-w-2xl mx-auto">
             Take your skills to the next level in our interactive sandbox where you can 
             write, compile, and deploy your own smart contracts.
           </p>
           <div className="flex flex-wrap justify-center gap-4">
             <Link
               to="/sandbox"
-              className="inline-flex items-center gap-2 px-6 py-3 bg-white text-gray-900 font-semibold rounded-lg hover:bg-gray-100 transition-colors"
+              className="bg-s-accent text-s-accent-ink inline-flex items-center gap-2 px-6 py-3 font-semibold rounded-lg hover:bg-s-accent/90 transition-colors"
             >
               <Play className="w-5 h-5" />
               Open Sandbox
             </Link>
             <Link
               to="/tutorials"
-              className="inline-flex items-center gap-2 px-6 py-3 bg-white/20 text-white font-semibold rounded-lg hover:bg-white/30 transition-colors"
+              className="inline-flex items-center gap-2 px-6 py-3 bg-s-raised text-s-text font-semibold rounded-lg hover:bg-s-line transition-colors"
             >
               <Code2 className="w-5 h-5" />
               View Tutorials

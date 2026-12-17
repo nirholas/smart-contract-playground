@@ -124,17 +124,17 @@ export default function ContributePage() {
   ];
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
+    <div className="min-h-screen bg-s-bg">
       {/* Hero */}
-      <div className="bg-gradient-to-r from-green-600 via-teal-600 to-blue-600 text-white">
+      <div className="bg-s-panel text-s-text">
         <div className="max-w-6xl mx-auto px-4 py-16">
           <div className="flex items-center gap-4 mb-4">
-            <div className="p-3 bg-white/20 rounded-xl">
+            <div className="p-3 bg-s-raised rounded-xl">
               <Heart className="w-8 h-8" />
             </div>
-            <h1 className="text-4xl font-bold">Contribute to Smart Contract Playground</h1>
+            <h1 className="text-[28px] tracking-tight font-semibold">Contribute to Smart Contract Playground</h1>
           </div>
-          <p className="text-xl text-white/80 max-w-2xl mb-8">
+          <p className="text-xl text-s-muted max-w-2xl mb-8">
             Smart Contract Playground is developed in public on GitHub. 
             Every contribution, big or small, helps make blockchain development more accessible.
           </p>
@@ -144,7 +144,7 @@ export default function ContributePage() {
               href="https://github.com/nirholas/smart-contract-playground"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-3 bg-white text-gray-900 font-semibold rounded-lg hover:bg-gray-100 transition-colors"
+              className="bg-s-accent text-s-accent-ink inline-flex items-center gap-2 px-6 py-3 font-semibold rounded-lg hover:bg-s-accent/90 transition-colors"
             >
               <Github className="w-5 h-5" />
               View on GitHub
@@ -153,7 +153,7 @@ export default function ContributePage() {
               href="https://github.com/nirholas/smart-contract-playground/issues"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-3 bg-white/20 text-white font-semibold rounded-lg hover:bg-white/30 transition-colors"
+              className="inline-flex items-center gap-2 px-6 py-3 bg-s-raised text-s-text font-semibold rounded-lg hover:bg-s-line transition-colors"
             >
               <Bug className="w-5 h-5" />
               View Issues
@@ -162,25 +162,25 @@ export default function ContributePage() {
 
           {/* Stats */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-12">
-            <div className="bg-white/10 rounded-xl p-4 text-center">
-              <Star className="w-6 h-6 mx-auto mb-2 text-yellow-300" />
-              <div className="text-2xl font-bold">Public Source</div>
-              <div className="text-sm text-white/60">All rights reserved</div>
+            <div className="bg-s-raised rounded-xl p-4 text-center">
+              <Star className="w-6 h-6 mx-auto mb-2 text-s-warn" />
+              <div className="text-2xl font-semibold">Public Source</div>
+              <div className="text-sm text-s-muted">All rights reserved</div>
             </div>
-            <div className="bg-white/10 rounded-xl p-4 text-center">
-              <Users className="w-6 h-6 mx-auto mb-2 text-blue-300" />
-              <div className="text-2xl font-bold">Community</div>
-              <div className="text-sm text-white/60">Driven</div>
+            <div className="bg-s-raised rounded-xl p-4 text-center">
+              <Users className="w-6 h-6 mx-auto mb-2 text-s-accent" />
+              <div className="text-2xl font-semibold">Community</div>
+              <div className="text-sm text-s-muted">Driven</div>
             </div>
-            <div className="bg-white/10 rounded-xl p-4 text-center">
-              <GitPullRequest className="w-6 h-6 mx-auto mb-2 text-green-300" />
-              <div className="text-2xl font-bold">PRs Welcome</div>
-              <div className="text-sm text-white/60">All skill levels</div>
+            <div className="bg-s-raised rounded-xl p-4 text-center">
+              <GitPullRequest className="w-6 h-6 mx-auto mb-2 text-s-ok" />
+              <div className="text-2xl font-semibold">PRs Welcome</div>
+              <div className="text-sm text-s-muted">All skill levels</div>
             </div>
-            <div className="bg-white/10 rounded-xl p-4 text-center">
-              <MessageSquare className="w-6 h-6 mx-auto mb-2 text-purple-300" />
-              <div className="text-2xl font-bold">Friendly</div>
-              <div className="text-sm text-white/60">Community</div>
+            <div className="bg-s-raised rounded-xl p-4 text-center">
+              <MessageSquare className="w-6 h-6 mx-auto mb-2 text-s-accent" />
+              <div className="text-2xl font-semibold">Friendly</div>
+              <div className="text-sm text-s-muted">Community</div>
             </div>
           </div>
         </div>
@@ -188,8 +188,8 @@ export default function ContributePage() {
 
       {/* Ways to Contribute */}
       <div className="max-w-6xl mx-auto px-4 py-16">
-        <h2 className="text-3xl font-bold text-center mb-4">Ways to Contribute</h2>
-        <p className="text-center text-gray-600 dark:text-gray-400 mb-12 max-w-2xl mx-auto">
+        <h2 className="text-[20px] tracking-tight font-semibold text-center mb-4">Ways to Contribute</h2>
+        <p className="text-center text-s-muted mb-12 max-w-2xl mx-auto">
           There are many ways to contribute, and you don't need to be an expert to help!
         </p>
 
@@ -197,29 +197,29 @@ export default function ContributePage() {
           {contributionTypes.map((type, index) => (
             <div 
               key={index}
-              className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 p-6 hover:shadow-lg transition-shadow"
+              className="bg-s-panel rounded-xl border border-s-line p-6 transition-shadow"
             >
               <div className={`inline-flex p-3 rounded-xl mb-4 ${
-                type.color === 'blue' ? 'bg-blue-100 dark:bg-blue-900/30' :
-                type.color === 'green' ? 'bg-green-100 dark:bg-green-900/30' :
-                type.color === 'red' ? 'bg-red-100 dark:bg-red-900/30' :
-                'bg-yellow-100 dark:bg-yellow-900/30'
+                type.color === 'blue' ? 'bg-s-accent-soft' :
+                type.color === 'green' ? 'bg-s-ok/10' :
+                type.color === 'red' ? 'bg-s-err/10' :
+                'bg-s-warn/10'
               }`}>
                 <type.icon className={`w-6 h-6 ${
-                  type.color === 'blue' ? 'text-blue-600 dark:text-blue-400' :
-                  type.color === 'green' ? 'text-green-600 dark:text-green-400' :
-                  type.color === 'red' ? 'text-red-600 dark:text-red-400' :
-                  'text-yellow-600 dark:text-yellow-400'
+                  type.color === 'blue' ? 'text-s-accent' :
+                  type.color === 'green' ? 'text-s-ok' :
+                  type.color === 'red' ? 'text-s-err' :
+                  'text-s-warn'
                 }`} />
               </div>
               
-              <h3 className="text-xl font-bold mb-2">{type.title}</h3>
-              <p className="text-gray-600 dark:text-gray-400 mb-4">{type.description}</p>
+              <h3 className="text-[16px] font-semibold mb-2">{type.title}</h3>
+              <p className="text-s-muted mb-4">{type.description}</p>
               
               <div className="space-y-2">
                 {type.examples.map((example, i) => (
-                  <div key={i} className="flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400">
-                    <CheckCircle className="w-4 h-4 text-green-500" />
+                  <div key={i} className="flex items-center gap-2 text-sm text-s-muted">
+                    <CheckCircle className="w-4 h-4 text-s-ok" />
                     <span>{example}</span>
                   </div>
                 ))}
@@ -230,10 +230,10 @@ export default function ContributePage() {
       </div>
 
       {/* Getting Started */}
-      <div className="bg-gray-100 dark:bg-gray-800/50 py-16">
+      <div className="bg-s-raised py-16">
         <div className="max-w-4xl mx-auto px-4">
-          <h2 className="text-3xl font-bold text-center mb-4">Getting Started</h2>
-          <p className="text-center text-gray-600 dark:text-gray-400 mb-12">
+          <h2 className="text-[20px] tracking-tight font-semibold text-center mb-4">Getting Started</h2>
+          <p className="text-center text-s-muted mb-12">
             Follow these steps to set up your development environment
           </p>
 
@@ -241,16 +241,16 @@ export default function ContributePage() {
             {getStartedSteps.map((step) => (
               <div 
                 key={step.step}
-                className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 p-6"
+                className="bg-s-panel rounded-xl border border-s-line p-6"
               >
                 <div className="flex items-start gap-4">
-                  <div className="flex-shrink-0 w-10 h-10 bg-gradient-to-r from-green-500 to-teal-500 rounded-full flex items-center justify-center text-white font-bold">
+                  <div className="bg-s-accent-soft text-s-accent flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center font-semibold">
                     {step.step}
                   </div>
                   <div className="flex-1">
-                    <h3 className="text-lg font-bold mb-1">{step.title}</h3>
-                    <p className="text-gray-600 dark:text-gray-400 mb-3">{step.description}</p>
-                    <pre className="bg-gray-900 text-green-400 p-3 rounded-lg text-sm overflow-x-auto">
+                    <h3 className="text-[15px] font-semibold mb-1">{step.title}</h3>
+                    <p className="text-s-muted mb-3">{step.description}</p>
+                    <pre className="bg-s-sunken text-s-ok p-3 rounded-lg text-sm overflow-x-auto">
                       <code>{step.code}</code>
                     </pre>
                   </div>
@@ -263,17 +263,17 @@ export default function ContributePage() {
 
       {/* Guidelines */}
       <div className="max-w-4xl mx-auto px-4 py-16">
-        <h2 className="text-3xl font-bold text-center mb-4">Contribution Guidelines</h2>
-        <p className="text-center text-gray-600 dark:text-gray-400 mb-12">
+        <h2 className="text-[20px] tracking-tight font-semibold text-center mb-4">Contribution Guidelines</h2>
+        <p className="text-center text-s-muted mb-12">
           Please follow these guidelines to ensure smooth collaboration
         </p>
 
-        <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 p-8">
+        <div className="bg-s-panel rounded-xl border border-s-line p-8">
           <div className="grid md:grid-cols-2 gap-4">
             {guidelines.map((guideline, index) => (
               <div key={index} className="flex items-start gap-3">
-                <CheckCircle className="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5" />
-                <span className="text-gray-700 dark:text-gray-300">{guideline}</span>
+                <CheckCircle className="w-5 h-5 text-s-ok flex-shrink-0 mt-0.5" />
+                <span className="text-s-muted">{guideline}</span>
               </div>
             ))}
           </div>
@@ -281,11 +281,11 @@ export default function ContributePage() {
       </div>
 
       {/* CTA */}
-      <div className="bg-gradient-to-r from-green-600 to-teal-600 text-white py-16">
+      <div className="bg-s-panel text-s-text py-16">
         <div className="max-w-4xl mx-auto px-4 text-center">
           <Zap className="w-12 h-12 mx-auto mb-4" />
-          <h2 className="text-3xl font-bold mb-4">Ready to Contribute?</h2>
-          <p className="text-xl text-white/80 mb-8 max-w-2xl mx-auto">
+          <h2 className="text-[20px] tracking-tight font-semibold mb-4">Ready to Contribute?</h2>
+          <p className="text-xl text-s-muted mb-8 max-w-2xl mx-auto">
             Your contributions help make blockchain development accessible to everyone. 
             Let's build something amazing together!
           </p>
@@ -294,7 +294,7 @@ export default function ContributePage() {
               href="https://github.com/nirholas/smart-contract-playground/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-3 bg-white text-gray-900 font-semibold rounded-lg hover:bg-gray-100 transition-colors"
+              className="bg-s-accent text-s-accent-ink inline-flex items-center gap-2 px-6 py-3 font-semibold rounded-lg hover:bg-s-accent/90 transition-colors"
             >
               <GitBranch className="w-5 h-5" />
               Good First Issues
@@ -302,7 +302,7 @@ export default function ContributePage() {
             </a>
             <Link
               to="/community"
-              className="inline-flex items-center gap-2 px-6 py-3 bg-white/20 text-white font-semibold rounded-lg hover:bg-white/30 transition-colors"
+              className="inline-flex items-center gap-2 px-6 py-3 bg-s-raised text-s-text font-semibold rounded-lg hover:bg-s-line transition-colors"
             >
               <Users className="w-5 h-5" />
               Join the Community

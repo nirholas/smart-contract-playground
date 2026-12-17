@@ -4,6 +4,7 @@
  * 💫 Crafting digital magic since day one ✨
  */
 
+import { defineStudioThemes, studioTheme } from '@/studio/monacoTheme';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import Editor, { type OnMount } from '@monaco-editor/react';
@@ -116,9 +117,9 @@ const CATEGORY_LABELS: Record<ContractTemplate['category'], string> = {
 };
 
 const DIFFICULTY_STYLES: Record<ContractTemplate['difficulty'], string> = {
-  beginner: 'bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-300',
-  intermediate: 'bg-yellow-100 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-300',
-  advanced: 'bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-300',
+  beginner: 'bg-s-ok/10 text-s-ok',
+  intermediate: 'bg-s-warn/10 text-s-warn',
+  advanced: 'bg-s-err/10 text-s-err',
 };
 
 const fileNameFor = (code: string, preferred?: string | null) => `${preferred || mainContractName(code) || 'Contract'}.sol`;
@@ -497,19 +498,19 @@ export default function ContractPlayground() {
   const canFix = resultIsCurrent && result !== null && !result.success && !result.loadFailed;
 
   return (
-    <div className="flex flex-col lg:h-[calc(100vh-4rem)] bg-gray-50 dark:bg-gray-900">
+    <div className="flex flex-col lg:h-[calc(100vh-4rem)] bg-s-raised">
       {/* Header */}
-      <div className="flex flex-wrap items-center gap-3 px-4 py-3 bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700">
-        <Sparkles className="w-6 h-6 text-primary-600" aria-hidden="true" />
+      <div className="flex flex-wrap items-center gap-3 px-4 py-3 bg-s-panel border-b border-s-line">
+        <Sparkles className="w-6 h-6 text-s-accent" aria-hidden="true" />
         <div className="flex-1 min-w-0">
-          <h1 className="text-lg font-bold leading-tight">AI Contract Playground</h1>
-          <p className="text-xs text-gray-600 dark:text-gray-400">
+          <h1 className="text-[28px] tracking-tight font-semibold leading-tight">AI Contract Playground</h1>
+          <p className="text-xs text-s-muted">
             Describe a contract, AI writes it, the real solc compiler checks it, and the IDE deploys it.
           </p>
         </div>
         <Link
           to="/ide?type=solidity"
-          className="text-sm px-3 py-1.5 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 active:bg-gray-200 dark:active:bg-gray-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 transition-colors"
+          className="text-sm px-3 py-1.5 rounded-lg text-s-muted hover:bg-s-raised active:bg-s-line focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-s-accent transition-colors"
         >
           Open the Solidity IDE
         </Link>
@@ -517,11 +518,11 @@ export default function ContractPlayground() {
 
       <div className="flex-1 flex flex-col lg:flex-row lg:overflow-hidden">
         {/* Sidebar */}
-        <aside className="lg:w-96 flex-shrink-0 bg-white dark:bg-gray-800 border-b lg:border-b-0 lg:border-r border-gray-200 dark:border-gray-700 flex flex-col lg:overflow-hidden">
+        <aside className="lg:w-96 flex-shrink-0 bg-s-panel border-b lg:border-b-0 lg:border-r border-s-line flex flex-col lg:overflow-hidden">
           {/* AI generator */}
-          <section className="p-4 border-b border-gray-200 dark:border-gray-700" aria-labelledby="ai-generator-heading">
+          <section className="p-4 border-b border-s-line" aria-labelledby="ai-generator-heading">
             <h2 id="ai-generator-heading" className="text-base font-semibold mb-2 flex items-center">
-              <Wand2 className="w-4 h-4 mr-2 text-primary-600" aria-hidden="true" />
+              <Wand2 className="w-4 h-4 mr-2 text-s-accent" aria-hidden="true" />
               Describe your contract
             </h2>
             <label htmlFor="contract-prompt" className="sr-only">
@@ -544,9 +545,9 @@ export default function ContractPlayground() {
               }}
               disabled={isGenerating}
               placeholder="For example: a crowdfunding contract with a goal, a deadline and refunds if the goal is missed"
-              className="w-full h-28 p-2.5 text-sm rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 resize-none focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent disabled:opacity-60"
+              className="w-full h-28 p-2.5 text-sm rounded-lg border border-s-line bg-s-panel resize-none focus:outline-none focus:ring-2 focus:ring-s-accent/25 focus:border-transparent disabled:opacity-60"
             />
-            <div className="flex items-center justify-between mt-1 text-xs text-gray-500 dark:text-gray-400">
+            <div className="flex items-center justify-between mt-1 text-xs text-s-muted">
               <span>Ctrl+Enter to generate</span>
               <span>
                 {prompt.length}/{MAX_PROMPT_CHARS}
@@ -557,7 +558,7 @@ export default function ContractPlayground() {
               <button
                 type="button"
                 onClick={cancelGeneration}
-                className="w-full mt-2 py-2 text-sm rounded-lg border border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700 active:bg-gray-200 dark:active:bg-gray-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 flex items-center justify-center transition-colors"
+                className="w-full mt-2 py-2 text-sm rounded-lg border border-s-line hover:bg-s-raised active:bg-s-line focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-s-accent flex items-center justify-center transition-colors"
               >
                 <Square className="w-4 h-4 mr-2" aria-hidden="true" />
                 Cancel
@@ -567,7 +568,7 @@ export default function ContractPlayground() {
                 type="button"
                 onClick={() => void handleGenerate()}
                 disabled={isCompiling || prompt.trim().length === 0}
-                className="w-full mt-2 btn-primary py-2 text-sm disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-gray-800"
+                className="w-full mt-2 btn-primary py-2 text-sm disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-s-accent focus-visible:ring-offset-2 focus-visible:ring-offset-s-bg"
               >
                 <Sparkles className="w-4 h-4 mr-2" aria-hidden="true" />
                 Generate contract
@@ -575,7 +576,7 @@ export default function ContractPlayground() {
             )}
 
             {isGenerating && (
-              <div className="mt-3 p-3 rounded-lg bg-primary-50 dark:bg-primary-900/20 border border-primary-200 dark:border-primary-800" role="status" aria-live="polite">
+              <div className="mt-3 p-3 rounded-lg bg-s-accent-soft border border-s-accent/30" role="status" aria-live="polite">
                 <ol className="space-y-1.5">
                   {STAGES.filter((s) => stagesReached.includes(s.id) || s.id === 'writing' || s.id === 'compiling').map((s) => {
                     const active = stage === s.id;
@@ -583,13 +584,13 @@ export default function ContractPlayground() {
                     return (
                       <li key={s.id} className="flex items-center text-sm">
                         {active ? (
-                          <Loader2 className="w-4 h-4 mr-2 animate-spin text-primary-600" aria-hidden="true" />
+                          <Loader2 className="w-4 h-4 mr-2 animate-spin text-s-accent" aria-hidden="true" />
                         ) : done ? (
-                          <CheckCircle className="w-4 h-4 mr-2 text-green-600" aria-hidden="true" />
+                          <CheckCircle className="w-4 h-4 mr-2 text-s-ok" aria-hidden="true" />
                         ) : (
-                          <Circle className="w-4 h-4 mr-2 text-gray-400" aria-hidden="true" />
+                          <Circle className="w-4 h-4 mr-2 text-s-faint" aria-hidden="true" />
                         )}
-                        <span className={active ? 'font-medium' : done ? 'text-gray-600 dark:text-gray-400' : 'text-gray-500'}>
+                        <span className={active ? 'font-medium' : done ? 'text-s-muted' : 'text-s-muted'}>
                           {s.label}
                           {active && s.id.endsWith('compiling') && compileProgress ? `: ${compileProgress}` : ''}
                         </span>
@@ -597,29 +598,29 @@ export default function ContractPlayground() {
                     );
                   })}
                 </ol>
-                <p className="mt-2 text-xs text-gray-600 dark:text-gray-400">
+                <p className="mt-2 text-xs text-s-muted">
                   {elapsed}s elapsed. The model usually needs 10 to 30 seconds.
                 </p>
               </div>
             )}
 
             {generationError && (
-              <div className="mt-3 flex items-start gap-2 p-3 rounded-lg bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800" role="alert">
-                <AlertCircle className="w-4 h-4 mt-0.5 flex-shrink-0 text-red-600 dark:text-red-400" aria-hidden="true" />
-                <p className="text-sm text-red-800 dark:text-red-200">{generationError}</p>
+              <div className="mt-3 flex items-start gap-2 p-3 rounded-lg bg-s-err/10 border border-s-err/30" role="alert">
+                <AlertCircle className="w-4 h-4 mt-0.5 flex-shrink-0 text-s-err" aria-hidden="true" />
+                <p className="text-sm text-s-text">{generationError}</p>
               </div>
             )}
 
             {!isGenerating && (
               <div className="mt-3">
-                <p className="text-xs font-medium text-gray-600 dark:text-gray-400 mb-1">Try one of these:</p>
+                <p className="text-xs font-medium text-s-muted mb-1">Try one of these:</p>
                 <div className="space-y-1">
                   {EXAMPLE_PROMPTS.slice(0, 3).map((example) => (
                     <button
                       key={example}
                       type="button"
                       onClick={() => applyExample(example)}
-                      className="w-full text-left p-1.5 text-xs rounded bg-gray-50 dark:bg-gray-900 hover:bg-gray-100 dark:hover:bg-gray-700 active:bg-gray-200 dark:active:bg-gray-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 transition-colors"
+                      className="w-full text-left p-1.5 text-xs rounded bg-s-raised hover:bg-s-raised active:bg-s-line focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-s-accent transition-colors"
                     >
                       {example}
                     </button>
@@ -634,17 +635,17 @@ export default function ContractPlayground() {
             <h2 id="templates-heading" className="text-base font-semibold mb-2 flex items-center">
               <FileCode className="w-4 h-4 mr-2" aria-hidden="true" />
               Or start from a template
-              <span className="ml-auto text-xs font-normal text-gray-500 dark:text-gray-400">{SOLIDITY_TEMPLATES.length} Solidity templates</span>
+              <span className="ml-auto text-xs font-normal text-s-muted">{SOLIDITY_TEMPLATES.length} Solidity templates</span>
             </h2>
             <div className="relative mb-3">
-              <Search className="w-4 h-4 absolute left-2.5 top-1/2 -translate-y-1/2 text-gray-400" aria-hidden="true" />
+              <Search className="w-4 h-4 absolute left-2.5 top-1/2 -translate-y-1/2 text-s-faint" aria-hidden="true" />
               <input
                 type="search"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search templates"
                 aria-label="Search templates"
-                className="w-full pl-8 pr-2 py-2 text-sm rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                className="w-full pl-8 pr-2 py-2 text-sm rounded-lg border border-s-line bg-s-panel focus:outline-none focus:ring-2 focus:ring-s-accent/25 focus:border-transparent"
               />
             </div>
             <div className="flex flex-wrap gap-1.5 mb-3" role="group" aria-label="Template category">
@@ -655,10 +656,10 @@ export default function ContractPlayground() {
                   onClick={() => setCategory(c.id)}
                   aria-pressed={category === c.id}
                   className={cn(
-                    'px-2.5 py-1 text-xs rounded-full border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500',
+                    'px-2.5 py-1 text-xs rounded-full border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-s-accent',
                     category === c.id
-                      ? 'bg-primary-600 border-primary-600 text-white'
-                      : 'border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700 active:bg-gray-200 dark:active:bg-gray-600'
+                      ? 'bg-s-accent text-s-accent-ink border-s-accent'
+                      : 'border-s-line hover:bg-s-raised active:bg-s-line'
                   )}
                 >
                   {c.label} <span className="opacity-70">{c.count}</span>
@@ -667,7 +668,7 @@ export default function ContractPlayground() {
             </div>
 
             {filteredTemplates.length === 0 ? (
-              <div className="text-center py-8 px-4 text-sm text-gray-600 dark:text-gray-400">
+              <div className="text-center py-8 px-4 text-sm text-s-muted">
                 <p className="font-medium mb-1">No template matches &ldquo;{search}&rdquo;.</p>
                 <p className="mb-3">Describe it above and the AI will write it, or clear the search.</p>
                 <button
@@ -676,7 +677,7 @@ export default function ContractPlayground() {
                     setSearch('');
                     setCategory('all');
                   }}
-                  className="px-3 py-1.5 text-xs rounded-lg border border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+                  className="px-3 py-1.5 text-xs rounded-lg border border-s-line hover:bg-s-raised focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-s-accent"
                 >
                   Clear search
                 </button>
@@ -693,19 +694,19 @@ export default function ContractPlayground() {
                         disabled={isGenerating}
                         aria-current={selected ? 'true' : undefined}
                         className={cn(
-                          'w-full text-left p-3 rounded-lg border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 disabled:opacity-60 disabled:cursor-not-allowed',
+                          'w-full text-left p-3 rounded-lg border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-s-accent disabled:opacity-60 disabled:cursor-not-allowed',
                           selected
-                            ? 'border-primary-500 bg-primary-50 dark:bg-primary-900/20'
-                            : 'border-gray-200 dark:border-gray-700 hover:border-primary-300 dark:hover:border-primary-700 hover:bg-gray-50 dark:hover:bg-gray-900/40 active:bg-gray-100 dark:active:bg-gray-900'
+                            ? 'border-s-accent bg-s-accent-soft'
+                            : 'border-s-line hover:border-s-accent/30 hover:bg-s-raised active:bg-s-line'
                         )}
                       >
                         <div className="font-medium text-sm mb-1">{template.name}</div>
-                        <div className="text-xs text-gray-600 dark:text-gray-400 line-clamp-2">{template.description}</div>
+                        <div className="text-xs text-s-muted line-clamp-2">{template.description}</div>
                         <div className="flex items-center gap-2 mt-2">
                           <span className={cn('text-xs px-2 py-0.5 rounded', DIFFICULTY_STYLES[template.difficulty])}>
                             {template.difficulty}
                           </span>
-                          <span className="text-xs px-2 py-0.5 rounded bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300">
+                          <span className="text-xs px-2 py-0.5 rounded bg-s-accent-soft text-s-accent">
                             {CATEGORY_LABELS[template.category]}
                           </span>
                         </div>
@@ -721,18 +722,18 @@ export default function ContractPlayground() {
         {/* Main */}
         <main className="flex-1 flex flex-col min-w-0 lg:overflow-hidden">
           {/* Toolbar */}
-          <div className="flex flex-wrap items-center gap-2 px-4 py-2 bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700">
-            <span className="flex items-center text-sm font-mono text-gray-700 dark:text-gray-300 mr-auto min-w-0">
+          <div className="flex flex-wrap items-center gap-2 px-4 py-2 bg-s-panel border-b border-s-line">
+            <span className="flex items-center text-sm font-mono text-s-muted mr-auto min-w-0">
               <Code2 className="w-4 h-4 mr-1.5 flex-shrink-0" aria-hidden="true" />
               <span className="truncate">{code ? fileName : 'No contract yet'}</span>
-              {hasUnsavedEdits && <span className="ml-2 text-xs text-gray-500 font-sans">edited</span>}
+              {hasUnsavedEdits && <span className="ml-2 text-xs text-s-muted font-sans">edited</span>}
             </span>
             <button
               type="button"
               onClick={() => compileCurrent()}
               disabled={!code.trim() || isBusy}
               title="Compile (Ctrl+S)"
-              className="btn-secondary text-sm flex items-center disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+              className="btn-secondary text-sm flex items-center disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-s-accent"
             >
               {isCompiling ? <Loader2 className="w-4 h-4 mr-2 animate-spin" aria-hidden="true" /> : <Play className="w-4 h-4 mr-2" aria-hidden="true" />}
               {isCompiling ? 'Compiling...' : 'Compile'}
@@ -742,7 +743,7 @@ export default function ContractPlayground() {
                 type="button"
                 onClick={() => void handleFixWithAi()}
                 disabled={isBusy}
-                className="text-sm flex items-center px-3 py-2 rounded-lg border border-primary-300 dark:border-primary-700 text-primary-700 dark:text-primary-300 hover:bg-primary-50 dark:hover:bg-primary-900/30 active:bg-primary-100 dark:active:bg-primary-900/50 disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 transition-colors"
+                className="text-sm flex items-center px-3 py-2 rounded-lg border border-s-accent/30 text-s-muted hover:bg-s-raised active:bg-s-raised disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-s-accent transition-colors"
               >
                 <Wand2 className="w-4 h-4 mr-2" aria-hidden="true" />
                 Fix with AI
@@ -752,16 +753,16 @@ export default function ContractPlayground() {
               type="button"
               onClick={() => void handleCopy()}
               disabled={!code.trim()}
-              className="text-sm flex items-center px-2.5 py-2 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 active:bg-gray-200 dark:active:bg-gray-600 disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 transition-colors"
+              className="text-sm flex items-center px-2.5 py-2 rounded-lg text-s-muted hover:bg-s-raised active:bg-s-line disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-s-accent transition-colors"
             >
-              {copied ? <CheckCircle className="w-4 h-4 mr-1.5 text-green-600" aria-hidden="true" /> : <Copy className="w-4 h-4 mr-1.5" aria-hidden="true" />}
+              {copied ? <CheckCircle className="w-4 h-4 mr-1.5 text-s-ok" aria-hidden="true" /> : <Copy className="w-4 h-4 mr-1.5" aria-hidden="true" />}
               {copied ? 'Copied' : 'Copy'}
             </button>
             <button
               type="button"
               onClick={handleDownload}
               disabled={!code.trim()}
-              className="text-sm flex items-center px-2.5 py-2 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 active:bg-gray-200 dark:active:bg-gray-600 disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 transition-colors"
+              className="text-sm flex items-center px-2.5 py-2 rounded-lg text-s-muted hover:bg-s-raised active:bg-s-line disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-s-accent transition-colors"
             >
               <Download className="w-4 h-4 mr-1.5" aria-hidden="true" />
               Download
@@ -770,7 +771,7 @@ export default function ContractPlayground() {
               type="button"
               onClick={openInIde}
               disabled={!code.trim() || isGenerating}
-              className="btn-primary text-sm flex items-center disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-gray-800"
+              className="btn-primary text-sm flex items-center disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-s-accent focus-visible:ring-offset-2 focus-visible:ring-offset-s-bg"
             >
               <Rocket className="w-4 h-4 mr-2" aria-hidden="true" />
               Deploy &amp; test in IDE
@@ -779,7 +780,7 @@ export default function ContractPlayground() {
 
           {/* Where the code came from */}
           {origin?.kind === 'ai' && code && (
-            <div className="px-4 py-2 text-xs bg-amber-50 dark:bg-amber-900/20 border-b border-amber-200 dark:border-amber-800 text-amber-900 dark:text-amber-200 flex items-start gap-2">
+            <div className="px-4 py-2 text-xs bg-s-warn/10 border-b border-s-warn/30 text-s-warn flex items-start gap-2">
               <AlertTriangle className="w-4 h-4 flex-shrink-0" aria-hidden="true" />
               <span>
                 Written by {modelLabel(origin.model)} on Cloudflare Workers AI from your description
@@ -789,18 +790,18 @@ export default function ContractPlayground() {
             </div>
           )}
           {origin?.kind === 'template' && code && (
-            <div className="px-4 py-2 text-xs bg-gray-50 dark:bg-gray-800/60 border-b border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300">
+            <div className="px-4 py-2 text-xs bg-s-raised border-b border-s-line text-s-muted">
               <span className="font-medium">{origin.template.name}:</span> {origin.template.description}
             </div>
           )}
           {notice && (
-            <div className="px-4 py-2 text-xs bg-blue-50 dark:bg-blue-900/20 border-b border-blue-200 dark:border-blue-800 text-blue-900 dark:text-blue-200" role="status">
+            <div className="px-4 py-2 text-xs bg-s-accent-soft border-b border-s-accent/30 text-s-accent" role="status">
               {notice}
             </div>
           )}
 
           {/* Editor or empty state */}
-          <div className="h-[60vh] lg:h-auto lg:flex-1 min-h-0 bg-white dark:bg-gray-800">
+          <div className="h-[60vh] lg:h-auto lg:flex-1 min-h-0 bg-s-panel">
             {code || origin ? (
               <Editor
                 height="100%"
@@ -809,8 +810,9 @@ export default function ContractPlayground() {
                 value={code}
                 onChange={(value) => setCode(value ?? '')}
                 onMount={handleEditorMount}
-                theme={mode === 'dark' ? 'vs-dark' : 'light'}
-                loading={<div className="h-full w-full animate-pulse bg-gray-100 dark:bg-gray-900" aria-label="Loading editor" />}
+                theme={studioTheme(mode)}
+                beforeMount={defineStudioThemes}
+                loading={<div className="h-full w-full animate-pulse bg-s-raised" aria-label="Loading editor" />}
                 options={{
                   minimap: { enabled: false },
                   fontSize: 14,
@@ -825,9 +827,9 @@ export default function ContractPlayground() {
             ) : (
               <div className="h-full flex items-center justify-center p-6">
                 <div className="max-w-lg text-center">
-                  <Sparkles className="w-10 h-10 mx-auto mb-3 text-primary-500" aria-hidden="true" />
+                  <Sparkles className="w-10 h-10 mx-auto mb-3 text-s-accent" aria-hidden="true" />
                   <h2 className="text-lg font-semibold mb-2">Start with a description or a template</h2>
-                  <p className="text-sm text-gray-600 dark:text-gray-400 mb-4">
+                  <p className="text-sm text-s-muted mb-4">
                     Write what the contract should do in the box on the left and press Generate. The AI writes Solidity,
                     the compiler checks it, and any compile errors are sent back to the AI to fix. You can also pick one of
                     the templates or write your own.
@@ -838,7 +840,7 @@ export default function ContractPlayground() {
                         key={example}
                         type="button"
                         onClick={() => applyExample(example)}
-                        className="w-full text-left px-3 py-2 text-sm rounded-lg border border-gray-200 dark:border-gray-700 hover:border-primary-300 dark:hover:border-primary-700 hover:bg-gray-50 dark:hover:bg-gray-900/40 active:bg-gray-100 dark:active:bg-gray-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 transition-colors"
+                        className="w-full text-left px-3 py-2 text-sm rounded-lg border border-s-line hover:border-s-accent/30 hover:bg-s-raised active:bg-s-line focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-s-accent transition-colors"
                       >
                         {example}
                       </button>
@@ -847,7 +849,7 @@ export default function ContractPlayground() {
                   <button
                     type="button"
                     onClick={startFromScratch}
-                    className="text-sm px-3 py-1.5 rounded-lg text-primary-700 dark:text-primary-300 hover:bg-primary-50 dark:hover:bg-primary-900/30 active:bg-primary-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 transition-colors"
+                    className="text-sm px-3 py-1.5 rounded-lg text-s-muted hover:bg-s-raised active:bg-s-raised focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-s-accent transition-colors"
                   >
                     Write from scratch
                   </button>
@@ -859,7 +861,7 @@ export default function ContractPlayground() {
           {/* Compile results */}
           {(code || result) && (
             <section
-              className="lg:h-60 flex-shrink-0 overflow-auto border-t border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-4"
+              className="lg:h-60 flex-shrink-0 overflow-auto border-t border-s-line bg-s-panel p-4"
               aria-labelledby="compile-results-heading"
               aria-live="polite"
             >
@@ -869,35 +871,35 @@ export default function ContractPlayground() {
                 </h2>
                 {isCompiling ? (
                   <>
-                    <Loader2 className="w-4 h-4 animate-spin text-primary-600" aria-hidden="true" />
+                    <Loader2 className="w-4 h-4 animate-spin text-s-accent" aria-hidden="true" />
                     <span className="text-sm font-medium">{compileProgress ?? 'Compiling...'}</span>
                   </>
                 ) : !result ? (
-                  <span className="text-sm text-gray-600 dark:text-gray-400">
+                  <span className="text-sm text-s-muted">
                     Not compiled yet. Press Compile or Ctrl+S to check the contract with the real Solidity compiler.
                   </span>
                 ) : result.success ? (
                   <>
-                    <CheckCircle className="w-4 h-4 text-green-600" aria-hidden="true" />
+                    <CheckCircle className="w-4 h-4 text-s-ok" aria-hidden="true" />
                     <span className="text-sm font-medium">
                       Compiled with solc {result.compilerVersion} in {result.compileTime}ms
                     </span>
                   </>
                 ) : (
                   <>
-                    <XCircle className="w-4 h-4 text-red-600" aria-hidden="true" />
+                    <XCircle className="w-4 h-4 text-s-err" aria-hidden="true" />
                     <span className="text-sm font-medium">
                       {result.loadFailed
                         ? 'The compiler did not load'
                         : `Compilation failed with ${result.errors.length} error${result.errors.length === 1 ? '' : 's'}`}
                     </span>
                     {canFix && (
-                      <span className="text-xs text-gray-600 dark:text-gray-400">Fix the code, or press Fix with AI.</span>
+                      <span className="text-xs text-s-muted">Fix the code, or press Fix with AI.</span>
                     )}
                   </>
                 )}
                 {result && !isCompiling && !resultIsCurrent && (
-                  <span className="text-xs px-2 py-0.5 rounded bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300">
+                  <span className="text-xs px-2 py-0.5 rounded bg-s-raised text-s-muted">
                     The code changed since this compile
                   </span>
                 )}
@@ -905,8 +907,8 @@ export default function ContractPlayground() {
 
               {isCompiling && (
                 <div className="space-y-2" aria-hidden="true">
-                  <div className="h-4 w-2/3 rounded bg-gray-100 dark:bg-gray-700 animate-pulse" />
-                  <div className="h-4 w-1/2 rounded bg-gray-100 dark:bg-gray-700 animate-pulse" />
+                  <div className="h-4 w-2/3 rounded bg-s-raised animate-pulse" />
+                  <div className="h-4 w-1/2 rounded bg-s-raised animate-pulse" />
                 </div>
               )}
 
@@ -919,18 +921,18 @@ export default function ContractPlayground() {
                         const body = (
                           <>
                             {message.severity === 'error' ? (
-                              <XCircle className="w-4 h-4 mt-0.5 flex-shrink-0 text-red-600" aria-hidden="true" />
+                              <XCircle className="w-4 h-4 mt-0.5 flex-shrink-0 text-s-err" aria-hidden="true" />
                             ) : (
-                              <AlertTriangle className="w-4 h-4 mt-0.5 flex-shrink-0 text-amber-500" aria-hidden="true" />
+                              <AlertTriangle className="w-4 h-4 mt-0.5 flex-shrink-0 text-s-warn" aria-hidden="true" />
                             )}
                             <span className="min-w-0">
                               {message.line !== undefined && (
-                                <span className="font-mono text-xs text-gray-500 mr-2">
+                                <span className="font-mono text-xs text-s-muted mr-2">
                                   {message.file}:{message.line}:{message.column}
                                 </span>
                               )}
                               {message.line === undefined && message.file && message.file !== result.fileName && (
-                                <span className="font-mono text-xs text-gray-500 mr-2">{message.file}</span>
+                                <span className="font-mono text-xs text-s-muted mr-2">{message.file}</span>
                               )}
                               <span className="break-words">{message.message}</span>
                             </span>
@@ -938,8 +940,8 @@ export default function ContractPlayground() {
                         );
                         const tone =
                           message.severity === 'error'
-                            ? 'bg-red-50 dark:bg-red-900/20 text-red-900 dark:text-red-100'
-                            : 'bg-amber-50 dark:bg-amber-900/20 text-amber-900 dark:text-amber-100';
+                            ? 'bg-s-err/10 text-s-err'
+                            : 'bg-s-warn/10 text-s-warn';
                         return (
                           <li key={`${message.severity}-${i}`}>
                             {clickable ? (
@@ -947,7 +949,7 @@ export default function ContractPlayground() {
                                 type="button"
                                 onClick={() => revealMessage(message)}
                                 className={cn(
-                                  'w-full text-left flex items-start gap-2 p-2 text-sm rounded-lg hover:ring-1 hover:ring-current active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500',
+                                  'w-full text-left flex items-start gap-2 p-2 text-sm rounded-lg hover:ring-1 hover:ring-current active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-s-accent',
                                   tone
                                 )}
                               >
@@ -968,16 +970,16 @@ export default function ContractPlayground() {
                         const runtimeBytes = byteLength(contract.deployedBytecode);
                         const functions = contract.abi.filter((item) => item.type === 'function' && item.name);
                         return (
-                          <div key={contract.name} className="p-3 rounded-lg border border-gray-200 dark:border-gray-700">
+                          <div key={contract.name} className="p-3 rounded-lg border border-s-line">
                             <div className="font-medium text-sm truncate" title={contract.name}>
                               {contract.name}
                             </div>
-                            <div className="font-mono text-xs text-gray-600 dark:text-gray-400 mt-1 break-words">
+                            <div className="font-mono text-xs text-s-muted mt-1 break-words">
                               {constructorSignature(contract)}
                             </div>
-                            <div className="text-xs text-gray-600 dark:text-gray-400 mt-1">
+                            <div className="text-xs text-s-muted mt-1">
                               {functions.length} function{functions.length === 1 ? '' : 's'} ·{' '}
-                              <span className={runtimeBytes > MAX_RUNTIME_BYTES ? 'text-red-600 font-medium' : ''}>
+                              <span className={runtimeBytes > MAX_RUNTIME_BYTES ? 'text-s-err font-medium' : ''}>
                                 {(runtimeBytes / 1024).toFixed(1)} KB runtime
                               </span>
                               {runtimeBytes > MAX_RUNTIME_BYTES && ' (over the 24 KB EIP-170 limit, so it cannot be deployed)'}
@@ -986,7 +988,7 @@ export default function ContractPlayground() {
                         );
                       })}
                       {nonDeployable.length > 0 && (
-                        <div className="p-3 rounded-lg border border-dashed border-gray-300 dark:border-gray-600 text-xs text-gray-600 dark:text-gray-400">
+                        <div className="p-3 rounded-lg border border-dashed border-s-line text-xs text-s-muted">
                           Not deployable on their own (interfaces, abstract contracts or libraries used by the code above):{' '}
                           {nonDeployable.map((contract) => contract.name).join(', ')}
                         </div>
@@ -994,7 +996,7 @@ export default function ContractPlayground() {
                     </div>
                   )}
                   {result.success && deployable.length > 0 && (
-                    <p className="text-xs text-gray-600 dark:text-gray-400">
+                    <p className="text-xs text-s-muted">
                       Next: press <span className="font-medium">Deploy &amp; test in IDE</span> to deploy it to the in-browser
                       EVM with five funded test accounts, or to any network through your wallet.
                     </p>

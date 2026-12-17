@@ -96,7 +96,7 @@ contract ${filename.replace('.sol', '')} {
 
   if (!workspace) {
     return (
-      <div className="p-4 text-center text-gray-500">
+      <div className="p-4 text-center text-s-muted">
         <p>No workspace loaded</p>
       </div>
     );
@@ -105,14 +105,14 @@ contract ${filename.replace('.sol', '')} {
   return (
     <div className="h-full flex flex-col">
       {/* Header */}
-      <div className="p-3 border-b border-gray-200 dark:border-gray-700">
+      <div className="p-3 border-b border-s-line">
         <div className="flex items-center justify-between mb-2">
-          <h3 className="font-semibold text-sm text-gray-700 dark:text-gray-300">
+          <h3 className="font-semibold text-[14px] text-s-muted">
             Files
           </h3>
           <button
             onClick={() => setIsCreating(!isCreating)}
-            className="p-1 hover:bg-gray-200 dark:hover:bg-gray-700 rounded"
+            className="p-1 hover:bg-s-raised rounded"
             title="New file"
           >
             <Plus className="w-4 h-4" />
@@ -133,12 +133,12 @@ contract ${filename.replace('.sol', '')} {
                 }
               }}
               placeholder="filename.sol"
-              className="flex-1 px-2 py-1 text-sm border border-gray-300 dark:border-gray-600 rounded bg-white dark:bg-gray-700"
+              className="flex-1 px-2 py-1 text-sm border border-s-line rounded bg-s-panel"
               autoFocus
             />
             <button
               onClick={handleCreateFile}
-              className="px-2 py-1 bg-blue-600 hover:bg-blue-700 text-white rounded text-sm"
+              className="bg-s-accent text-s-accent-ink px-2 py-1 hover:bg-s-accent/90 rounded text-sm"
             >
               Add
             </button>
@@ -149,12 +149,12 @@ contract ${filename.replace('.sol', '')} {
       {/* File List */}
       <div className="flex-1 overflow-y-auto">
         {workspace.files.length === 0 ? (
-          <div className="p-4 text-center text-sm text-gray-500">
+          <div className="p-4 text-center text-sm text-s-muted">
             <FileCode className="w-8 h-8 mx-auto mb-2 opacity-50" />
             <p>No files yet</p>
             <button
               onClick={() => setIsCreating(true)}
-              className="mt-2 text-blue-600 hover:underline"
+              className="mt-2 text-s-accent hover:underline"
             >
               Create your first file
             </button>
@@ -165,17 +165,17 @@ contract ${filename.replace('.sol', '')} {
               <div
                 key={file.id}
                 onClick={() => setActiveFile(workspace.id, file.id)}
-                className={`group flex items-center justify-between px-3 py-2 cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-700 ${
+                className={`group flex items-center justify-between px-3 py-2 cursor-pointer hover:bg-s-raised ${
                   file.id === activeFile?.id
-                    ? 'bg-blue-50 dark:bg-blue-900/20 text-blue-700 dark:text-blue-300'
-                    : 'text-gray-700 dark:text-gray-300'
+                    ? 'bg-s-accent-soft text-s-accent'
+                    : 'text-s-muted'
                 }`}
               >
                 <div className="flex items-center gap-2 flex-1 min-w-0">
                   <FileCode className="w-4 h-4 flex-shrink-0" />
                   <span className="text-sm truncate">{file.name}</span>
                   {file.isModified && (
-                    <span className="text-blue-500 text-xs">●</span>
+                    <span className="text-s-accent text-xs">●</span>
                   )}
                 </div>
                 
@@ -184,10 +184,10 @@ contract ${filename.replace('.sol', '')} {
                     e.stopPropagation();
                     handleDeleteFile(file.id, file.name);
                   }}
-                  className="opacity-0 group-hover:opacity-100 p-1 hover:bg-red-100 dark:hover:bg-red-900/30 rounded"
+                  className="opacity-0 group-hover:opacity-100 p-1 hover:bg-s-err/20 rounded"
                   title="Delete"
                 >
-                  <Trash2 className="w-3 h-3 text-red-600 dark:text-red-400" />
+                  <Trash2 className="w-3 h-3 text-s-err" />
                 </button>
               </div>
             ))}
@@ -196,7 +196,7 @@ contract ${filename.replace('.sol', '')} {
       </div>
 
       {/* Workspace Info */}
-      <div className="p-3 border-t border-gray-200 dark:border-gray-700 text-xs text-gray-500">
+      <div className="p-3 border-t border-s-line text-xs text-s-muted">
         <div className="flex items-center gap-2">
           <Folder className="w-3 h-3" />
           <span className="truncate">{workspace.name}</span>

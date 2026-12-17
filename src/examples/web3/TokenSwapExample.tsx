@@ -103,16 +103,16 @@ export default function TokenSwapExample() {
   return (
     <div className="max-w-2xl mx-auto">
       <div className="mb-8">
-        <h1 className="text-3xl font-bold mb-2">Token Swap</h1>
-        <p className="text-gray-600 dark:text-gray-400">
+        <h1 className="text-[28px] tracking-tight font-semibold mb-2">Token Swap</h1>
+        <p className="text-s-muted">
           Swap tokens using decentralized exchanges (Demo Mode)
         </p>
       </div>
 
       {error && (
-        <div className="mb-6 flex items-start space-x-2 p-4 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg">
-          <AlertCircle className="w-5 h-5 text-red-600 dark:text-red-400 flex-shrink-0 mt-0.5" />
-          <p className="text-sm text-red-800 dark:text-red-200">{error}</p>
+        <div className="mb-6 flex items-start space-x-2 p-4 bg-s-err/10 border border-s-err/30 rounded-lg">
+          <AlertCircle className="w-5 h-5 text-s-err flex-shrink-0 mt-0.5" />
+          <p className="text-sm text-s-text">{error}</p>
         </div>
       )}
 
@@ -121,26 +121,26 @@ export default function TokenSwapExample() {
         <div className="flex items-center justify-between mb-6">
           <h2 className="text-lg font-semibold">Swap</h2>
           <div className="flex items-center space-x-2">
-            <span className="text-sm text-gray-600 dark:text-gray-400">Slippage:</span>
+            <span className="text-sm text-s-muted">Slippage:</span>
             <input
               type="number"
               value={slippage}
               onChange={(e) => setSlippage(e.target.value)}
-              className="w-16 px-2 py-1 text-sm rounded border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800"
+              className="w-16 px-2 py-1 text-sm rounded border border-s-line bg-s-panel"
               step="0.1"
               min="0.1"
               max="5"
             />
-            <span className="text-sm text-gray-600 dark:text-gray-400">%</span>
+            <span className="text-sm text-s-muted">%</span>
           </div>
         </div>
 
         {/* From Token */}
         <div className="space-y-4">
-          <div className="p-4 bg-gray-50 dark:bg-gray-900 rounded-lg">
+          <div className="p-4 bg-s-raised rounded-lg">
             <div className="flex items-center justify-between mb-2">
-              <span className="text-sm text-gray-600 dark:text-gray-400">From</span>
-              <span className="text-sm text-gray-600 dark:text-gray-400">
+              <span className="text-sm text-s-muted">From</span>
+              <span className="text-sm text-s-muted">
                 Balance: --
               </span>
             </div>
@@ -161,7 +161,7 @@ export default function TokenSwapExample() {
                     setToAmount(calculateOutput(fromAmount, e.target.value, toToken));
                   }
                 }}
-                className="px-4 py-2 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded-lg font-semibold"
+                className="px-4 py-2 bg-s-panel border border-s-line rounded-lg font-semibold"
               >
                 {tokens.map(token => (
                   <option key={token} value={token}>{token}</option>
@@ -174,17 +174,17 @@ export default function TokenSwapExample() {
           <div className="flex justify-center">
             <button
               onClick={handleSwapTokens}
-              className="p-2 bg-gray-100 dark:bg-gray-800 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
+              className="p-2 bg-s-raised rounded-lg hover:bg-s-line transition-colors"
             >
               <ArrowDownUp className="w-5 h-5" />
             </button>
           </div>
 
           {/* To Token */}
-          <div className="p-4 bg-gray-50 dark:bg-gray-900 rounded-lg">
+          <div className="p-4 bg-s-raised rounded-lg">
             <div className="flex items-center justify-between mb-2">
-              <span className="text-sm text-gray-600 dark:text-gray-400">To</span>
-              <span className="text-sm text-gray-600 dark:text-gray-400">
+              <span className="text-sm text-s-muted">To</span>
+              <span className="text-sm text-s-muted">
                 Balance: --
               </span>
             </div>
@@ -204,7 +204,7 @@ export default function TokenSwapExample() {
                     setToAmount(calculateOutput(fromAmount, fromToken, e.target.value));
                   }
                 }}
-                className="px-4 py-2 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded-lg font-semibold"
+                className="px-4 py-2 bg-s-panel border border-s-line rounded-lg font-semibold"
               >
                 {tokens.map(token => (
                   <option key={token} value={token}>{token}</option>
@@ -216,21 +216,21 @@ export default function TokenSwapExample() {
 
         {/* Swap Details */}
         {fromAmount && toAmount && (
-          <div className="mt-4 p-4 bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg space-y-2">
+          <div className="mt-4 p-4 bg-s-accent-soft border border-s-accent/30 rounded-lg space-y-2">
             <div className="flex justify-between text-sm">
-              <span className="text-gray-600 dark:text-gray-400">Rate</span>
+              <span className="text-s-muted">Rate</span>
               <span className="font-medium">1 {fromToken} = {calculateOutput('1', fromToken, toToken)} {toToken}</span>
             </div>
             <div className="flex justify-between text-sm">
-              <span className="text-gray-600 dark:text-gray-400">Price Impact</span>
-              <span className="font-medium text-green-600 dark:text-green-400">{priceImpact}</span>
+              <span className="text-s-muted">Price Impact</span>
+              <span className="font-medium text-s-ok">{priceImpact}</span>
             </div>
             <div className="flex justify-between text-sm">
-              <span className="text-gray-600 dark:text-gray-400">Minimum Received</span>
+              <span className="text-s-muted">Minimum Received</span>
               <span className="font-medium">{minimumReceived} {toToken}</span>
             </div>
             <div className="flex justify-between text-sm">
-              <span className="text-gray-600 dark:text-gray-400">Network Fee</span>
+              <span className="text-s-muted">Network Fee</span>
               <span className="font-medium">~$2.50</span>
             </div>
           </div>
@@ -256,28 +256,28 @@ export default function TokenSwapExample() {
       </div>
 
       {/* Info Section */}
-      <div className="mt-8 card bg-blue-50 dark:bg-blue-900/20 border-blue-200 dark:border-blue-800">
+      <div className="mt-8 card bg-s-accent-soft border-s-accent/30">
         <h3 className="text-lg font-semibold mb-3">How It Works</h3>
-        <ol className="space-y-2 text-sm text-gray-700 dark:text-gray-300">
+        <ol className="space-y-2 text-sm text-s-muted">
           <li className="flex items-start space-x-2">
-            <span className="font-semibold text-primary-600">1.</span>
+            <span className="font-semibold text-s-accent">1.</span>
             <span>Select the tokens you want to swap and enter the amount</span>
           </li>
           <li className="flex items-start space-x-2">
-            <span className="font-semibold text-primary-600">2.</span>
+            <span className="font-semibold text-s-accent">2.</span>
             <span>Review the exchange rate, price impact, and fees</span>
           </li>
           <li className="flex items-start space-x-2">
-            <span className="font-semibold text-primary-600">3.</span>
+            <span className="font-semibold text-s-accent">3.</span>
             <span>Adjust slippage tolerance if needed (default 0.5%)</span>
           </li>
           <li className="flex items-start space-x-2">
-            <span className="font-semibold text-primary-600">4.</span>
+            <span className="font-semibold text-s-accent">4.</span>
             <span>Click "Swap" to execute the transaction</span>
           </li>
         </ol>
-        <div className="mt-4 p-3 bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded">
-          <p className="text-xs text-yellow-800 dark:text-yellow-200">
+        <div className="mt-4 p-3 bg-s-warn/10 border border-s-warn/30 rounded">
+          <p className="text-xs text-s-text">
             <strong>Demo Mode:</strong> This is a demonstration interface. In production, this would integrate with Uniswap, 
             Sushiswap, or other DEX aggregators to execute real swaps.
           </p>

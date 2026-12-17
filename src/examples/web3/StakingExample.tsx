@@ -108,8 +108,8 @@ export default function StakingExample() {
   return (
     <div className="max-w-6xl mx-auto">
       <div className="mb-8">
-        <h1 className="text-3xl font-bold mb-2">Token Staking</h1>
-        <p className="text-gray-600 dark:text-gray-400">
+        <h1 className="text-[28px] tracking-tight font-semibold mb-2">Token Staking</h1>
+        <p className="text-s-muted">
           Stake tokens to earn passive rewards
         </p>
       </div>
@@ -118,32 +118,32 @@ export default function StakingExample() {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
         <div className="card">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-sm text-gray-600 dark:text-gray-400">Your Staked</span>
-            <Lock className="w-5 h-5 text-blue-600" />
+            <span className="text-sm text-s-muted">Your Staked</span>
+            <Lock className="w-5 h-5 text-s-accent" />
           </div>
-          <p className="text-2xl font-bold">{totalStaked.toFixed(2)}</p>
+          <p className="text-2xl font-semibold">{totalStaked.toFixed(2)}</p>
         </div>
         
         <div className="card">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-sm text-gray-600 dark:text-gray-400">Pending Rewards</span>
-            <TrendingUp className="w-5 h-5 text-green-600" />
+            <span className="text-sm text-s-muted">Pending Rewards</span>
+            <TrendingUp className="w-5 h-5 text-s-ok" />
           </div>
-          <p className="text-2xl font-bold text-green-600">{totalRewards.toFixed(6)}</p>
+          <p className="text-2xl font-semibold text-s-ok">{totalRewards.toFixed(6)}</p>
         </div>
         
         <div className="card">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-sm text-gray-600 dark:text-gray-400">Active Pools</span>
-            <Coins className="w-5 h-5 text-purple-600" />
+            <span className="text-sm text-s-muted">Active Pools</span>
+            <Coins className="w-5 h-5 text-s-accent" />
           </div>
-          <p className="text-2xl font-bold">{Object.keys(stakedPositions).length}</p>
+          <p className="text-2xl font-semibold">{Object.keys(stakedPositions).length}</p>
         </div>
       </div>
 
       {/* Staking Interface */}
       <div className="card mb-8">
-        <h2 className="text-xl font-bold mb-4">Stake Tokens</h2>
+        <h2 className="text-[17px] font-semibold mb-4">Stake Tokens</h2>
         
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
@@ -151,7 +151,7 @@ export default function StakingExample() {
             <select
               value={selectedPool}
               onChange={(e) => setSelectedPool(e.target.value)}
-              className="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800"
+              className="w-full px-4 py-2 rounded-lg border border-s-line bg-s-panel"
             >
               <option value="">Choose a pool</option>
               {pools.map(pool => (
@@ -169,7 +169,7 @@ export default function StakingExample() {
               value={stakeAmount}
               onChange={(e) => setStakeAmount(e.target.value)}
               placeholder="0.0"
-              className="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800"
+              className="w-full px-4 py-2 rounded-lg border border-s-line bg-s-panel"
             />
           </div>
         </div>
@@ -185,27 +185,27 @@ export default function StakingExample() {
 
       {/* Available Pools */}
       <div className="mb-8">
-        <h2 className="text-xl font-bold mb-4">Staking Pools</h2>
+        <h2 className="text-[17px] font-semibold mb-4">Staking Pools</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {pools.map(pool => (
             <div key={pool.id} className="card">
               <div className="flex items-center justify-between mb-3">
-                <h3 className="font-bold">{pool.name}</h3>
-                <span className="text-sm px-3 py-1 bg-green-100 dark:bg-green-900/30 text-green-800 dark:text-green-300 rounded-full">
+                <h3 className="font-semibold">{pool.name}</h3>
+                <span className="text-sm px-3 py-1 bg-s-ok/10 text-s-ok rounded-full">
                   {pool.apy}% APY
                 </span>
               </div>
               <div className="space-y-2 text-sm">
                 <div className="flex justify-between">
-                  <span className="text-gray-600 dark:text-gray-400">Min Stake:</span>
+                  <span className="text-s-muted">Min Stake:</span>
                   <span className="font-semibold">{pool.minStake} tokens</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-gray-600 dark:text-gray-400">Lock Period:</span>
+                  <span className="text-s-muted">Lock Period:</span>
                   <span className="font-semibold">{pool.lockPeriod === 0 ? 'Flexible' : `${pool.lockPeriod} days`}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-gray-600 dark:text-gray-400">Total Staked:</span>
+                  <span className="text-s-muted">Total Staked:</span>
                   <span className="font-semibold">${(pool.totalStaked / 1000).toFixed(0)}K</span>
                 </div>
               </div>
@@ -217,7 +217,7 @@ export default function StakingExample() {
       {/* Your Positions */}
       {Object.keys(stakedPositions).length > 0 && (
         <div className="card">
-          <h2 className="text-xl font-bold mb-4">Your Staking Positions</h2>
+          <h2 className="text-[17px] font-semibold mb-4">Your Staking Positions</h2>
           <div className="space-y-4">
             {Object.entries(stakedPositions).map(([poolId, position]) => {
               const pool = pools.find(p => p.id === poolId);
@@ -227,27 +227,27 @@ export default function StakingExample() {
               const isLocked = pool.lockPeriod > 0 && elapsed < pool.lockPeriod;
 
               return (
-                <div key={poolId} className="border border-gray-200 dark:border-gray-700 rounded-lg p-4">
+                <div key={poolId} className="border border-s-line rounded-lg p-4">
                   <div className="flex items-center justify-between mb-3">
-                    <h3 className="font-bold">{pool.name}</h3>
-                    <span className="text-xs px-2 py-1 bg-blue-100 dark:bg-blue-900/30 text-blue-800 dark:text-blue-300 rounded">
+                    <h3 className="font-semibold">{pool.name}</h3>
+                    <span className="text-xs px-2 py-1 bg-s-accent-soft text-s-accent rounded">
                       {pool.apy}% APY
                     </span>
                   </div>
                   
                   <div className="grid grid-cols-2 gap-4 mb-3">
                     <div>
-                      <p className="text-xs text-gray-600 dark:text-gray-400">Staked Amount</p>
+                      <p className="text-xs text-s-muted">Staked Amount</p>
                       <p className="font-semibold">{position.amount.toFixed(2)}</p>
                     </div>
                     <div>
-                      <p className="text-xs text-gray-600 dark:text-gray-400">Pending Rewards</p>
-                      <p className="font-semibold text-green-600">{position.rewards.toFixed(6)}</p>
+                      <p className="text-xs text-s-muted">Pending Rewards</p>
+                      <p className="font-semibold text-s-ok">{position.rewards.toFixed(6)}</p>
                     </div>
                   </div>
 
                   {isLocked && (
-                    <div className="flex items-center text-xs text-yellow-600 dark:text-yellow-400 mb-3">
+                    <div className="flex items-center text-xs text-s-warn mb-3">
                       <Clock className="w-3 h-3 mr-1" />
                       Locked for {(pool.lockPeriod - elapsed).toFixed(1)} more days
                     </div>
@@ -256,14 +256,14 @@ export default function StakingExample() {
                   <div className="flex gap-2">
                     <button
                       onClick={() => handleClaimRewards(poolId)}
-                      className="flex-1 px-3 py-2 bg-green-600 hover:bg-green-700 text-white text-sm rounded-lg transition-colors"
+                      className="bg-s-accent text-s-accent-ink flex-1 px-3 py-2 hover:bg-s-accent/90 text-sm rounded-lg transition-colors"
                     >
                       Claim Rewards
                     </button>
                     <button
                       onClick={() => handleUnstake(poolId)}
                       disabled={isLocked}
-                      className="flex-1 px-3 py-2 bg-red-600 hover:bg-red-700 disabled:bg-gray-400 text-white text-sm rounded-lg transition-colors disabled:cursor-not-allowed"
+                      className="bg-s-err/10 text-s-err flex-1 px-3 py-2 hover:bg-s-err/20 disabled:bg-s-raised disabled:text-s-faint text-sm rounded-lg transition-colors disabled:cursor-not-allowed"
                     >
                       Unstake
                     </button>
@@ -276,8 +276,8 @@ export default function StakingExample() {
       )}
 
       {/* Demo Notice */}
-      <div className="card bg-blue-50 dark:bg-blue-900/20 border-blue-200 dark:border-blue-800 mt-6">
-        <p className="text-sm text-blue-900 dark:text-blue-200">
+      <div className="card bg-s-accent-soft border-s-accent/30 mt-6">
+        <p className="text-sm text-s-text">
           <strong>Demo Mode:</strong> This demonstrates token staking mechanisms common in DeFi protocols. 
           Rewards are calculated in real-time based on APY and staking duration. Lock periods ensure network security and stability.
         </p>

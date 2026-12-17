@@ -43,10 +43,10 @@ function formatPercent(num: number): string {
 }
 
 function PriceChange({ value }: { value: number | null | undefined }) {
-  if (value === null || value === undefined) return <span className="text-gray-500">N/A</span>;
+  if (value === null || value === undefined) return <span className="text-s-muted">N/A</span>;
   const isPositive = value >= 0;
   return (
-    <span className={isPositive ? 'text-green-500' : 'text-red-500'}>
+    <span className={isPositive ? 'text-s-ok' : 'text-s-err'}>
       {formatPercent(value)}
     </span>
   );
@@ -106,8 +106,8 @@ function TabButton({
       onClick={onClick}
       className={`px-6 py-3 font-medium transition-colors ${
         active
-          ? 'text-indigo-400 border-b-2 border-indigo-400'
-          : 'text-gray-400 hover:text-white'
+          ? 'text-s-accent border-b-2 border-s-accent'
+          : 'text-s-muted hover:text-s-text'
       }`}
     >
       {children}
@@ -125,45 +125,45 @@ function GlobalStatsBar() {
   
   if (loading || !data) {
     return (
-      <div className="bg-gray-800/50 border-b border-gray-700 p-3">
+      <div className="bg-s-panel border-b border-s-line p-3">
         <div className="max-w-7xl mx-auto flex gap-6 text-sm animate-pulse">
-          <div className="h-4 w-32 bg-gray-700 rounded"></div>
-          <div className="h-4 w-32 bg-gray-700 rounded"></div>
-          <div className="h-4 w-24 bg-gray-700 rounded"></div>
+          <div className="h-4 w-32 bg-s-raised rounded"></div>
+          <div className="h-4 w-32 bg-s-raised rounded"></div>
+          <div className="h-4 w-24 bg-s-raised rounded"></div>
         </div>
       </div>
     );
   }
   
   return (
-    <div className="bg-gray-800/50 border-b border-gray-700 p-3">
+    <div className="bg-s-panel border-b border-s-line p-3">
       <div className="max-w-7xl mx-auto flex flex-wrap gap-4 md:gap-6 text-sm">
         <div className="flex items-center gap-2">
-          <span className="text-gray-400">Market Cap:</span>
-          <span className="text-white font-medium">{formatNumber(data.total_market_cap?.usd)}</span>
+          <span className="text-s-muted">Market Cap:</span>
+          <span className="text-s-text font-medium">{formatNumber(data.total_market_cap?.usd)}</span>
           <PriceChange value={data.market_cap_change_percentage_24h_usd} />
         </div>
         <div className="flex items-center gap-2">
-          <span className="text-gray-400">24h Vol:</span>
-          <span className="text-white font-medium">{formatNumber(data.total_volume?.usd)}</span>
+          <span className="text-s-muted">24h Vol:</span>
+          <span className="text-s-text font-medium">{formatNumber(data.total_volume?.usd)}</span>
         </div>
         {livePrices.data && (
           <>
             <div className="flex items-center gap-2">
-              <span className="text-orange-400">₿</span>
-              <span className="text-white font-medium">{formatPrice(livePrices.data.bitcoin?.usd)}</span>
+              <span className="text-s-warn">₿</span>
+              <span className="text-s-text font-medium">{formatPrice(livePrices.data.bitcoin?.usd)}</span>
               <PriceChange value={livePrices.data.bitcoin?.usd_24h_change} />
             </div>
             <div className="flex items-center gap-2">
-              <span className="text-purple-400">Ξ</span>
-              <span className="text-white font-medium">{formatPrice(livePrices.data.ethereum?.usd)}</span>
+              <span className="text-s-accent">Ξ</span>
+              <span className="text-s-text font-medium">{formatPrice(livePrices.data.ethereum?.usd)}</span>
               <PriceChange value={livePrices.data.ethereum?.usd_24h_change} />
             </div>
           </>
         )}
         <div className="flex items-center gap-2">
-          <span className="text-gray-400">Coins:</span>
-          <span className="text-white font-medium">{data.active_cryptocurrencies?.toLocaleString()}</span>
+          <span className="text-s-muted">Coins:</span>
+          <span className="text-s-text font-medium">{data.active_cryptocurrencies?.toLocaleString()}</span>
         </div>
       </div>
     </div>
@@ -182,7 +182,7 @@ function MarketsTab() {
     return (
       <div className="animate-pulse space-y-4">
         {[...Array(10)].map((_, i) => (
-          <div key={i} className="h-16 bg-gray-800 rounded-lg"></div>
+          <div key={i} className="h-16 bg-s-panel rounded-lg"></div>
         ))}
       </div>
     );
@@ -191,8 +191,8 @@ function MarketsTab() {
   if (error) {
     return (
       <div className="text-center py-12">
-        <p className="text-red-400">Failed to load market data</p>
-        <p className="text-gray-500 text-sm mt-2">{error.message}</p>
+        <p className="text-s-err">Failed to load market data</p>
+        <p className="text-s-muted text-sm mt-2">{error.message}</p>
       </div>
     );
   }
@@ -202,19 +202,19 @@ function MarketsTab() {
       {/* Trending Section */}
       {trending && trending.length > 0 && (
         <div className="mb-8">
-          <h3 className="text-lg font-semibold text-white mb-4 flex items-center gap-2">
+          <h3 className="text-[15px] font-semibold text-s-text mb-4 flex items-center gap-2">
             🔥 Trending
           </h3>
           <div className="flex gap-3 overflow-x-auto pb-2">
             {trending.slice(0, 7).map((coin) => (
               <div
                 key={coin.id}
-                className="flex-shrink-0 bg-gray-800 rounded-lg p-3 flex items-center gap-3"
+                className="flex-shrink-0 bg-s-panel rounded-lg p-3 flex items-center gap-3"
               >
                 <img src={coin.thumb} alt={coin.name} className="w-6 h-6 rounded-full" />
                 <div>
-                  <span className="text-white font-medium">{coin.symbol.toUpperCase()}</span>
-                  <span className="text-gray-500 text-sm ml-2">#{coin.market_cap_rank}</span>
+                  <span className="text-s-text font-medium">{coin.symbol.toUpperCase()}</span>
+                  <span className="text-s-muted text-sm ml-2">#{coin.market_cap_rank}</span>
                 </div>
               </div>
             ))}
@@ -223,40 +223,40 @@ function MarketsTab() {
       )}
       
       {/* Main Table */}
-      <div className="bg-gray-800/50 rounded-xl overflow-hidden">
+      <div className="bg-s-panel rounded-xl overflow-hidden">
         <table className="w-full">
           <thead>
-            <tr className="border-b border-gray-700">
-              <th className="text-left text-gray-400 text-sm font-medium p-4">#</th>
-              <th className="text-left text-gray-400 text-sm font-medium p-4">Coin</th>
-              <th className="text-right text-gray-400 text-sm font-medium p-4">Price</th>
-              <th className="text-right text-gray-400 text-sm font-medium p-4 hidden sm:table-cell">24h</th>
-              <th className="text-right text-gray-400 text-sm font-medium p-4 hidden md:table-cell">Market Cap</th>
-              <th className="text-right text-gray-400 text-sm font-medium p-4 hidden lg:table-cell">Volume (24h)</th>
-              <th className="text-right text-gray-400 text-sm font-medium p-4 hidden xl:table-cell">7d Chart</th>
+            <tr className="border-b border-s-line">
+              <th className="text-left text-s-muted text-sm font-medium p-4">#</th>
+              <th className="text-left text-s-muted text-sm font-medium p-4">Coin</th>
+              <th className="text-right text-s-muted text-sm font-medium p-4">Price</th>
+              <th className="text-right text-s-muted text-sm font-medium p-4 hidden sm:table-cell">24h</th>
+              <th className="text-right text-s-muted text-sm font-medium p-4 hidden md:table-cell">Market Cap</th>
+              <th className="text-right text-s-muted text-sm font-medium p-4 hidden lg:table-cell">Volume (24h)</th>
+              <th className="text-right text-s-muted text-sm font-medium p-4 hidden xl:table-cell">7d Chart</th>
             </tr>
           </thead>
           <tbody>
             {coins?.map((coin) => (
-              <tr key={coin.id} className="border-b border-gray-700/50 hover:bg-gray-700/30 transition-colors">
-                <td className="p-4 text-gray-500">{coin.market_cap_rank}</td>
+              <tr key={coin.id} className="border-b border-s-line hover:bg-s-raised transition-colors">
+                <td className="p-4 text-s-muted">{coin.market_cap_rank}</td>
                 <td className="p-4">
                   <div className="flex items-center gap-3">
                     {coin.image && (
                       <img src={coin.image} alt={coin.name} className="w-8 h-8 rounded-full" />
                     )}
                     <div>
-                      <div className="text-white font-medium">{coin.name}</div>
-                      <div className="text-gray-500 text-sm">{coin.symbol.toUpperCase()}</div>
+                      <div className="text-s-text font-medium">{coin.name}</div>
+                      <div className="text-s-muted text-sm">{coin.symbol.toUpperCase()}</div>
                     </div>
                   </div>
                 </td>
-                <td className="p-4 text-right text-white font-medium">{formatPrice(coin.current_price)}</td>
+                <td className="p-4 text-right text-s-text font-medium">{formatPrice(coin.current_price)}</td>
                 <td className="p-4 text-right hidden sm:table-cell">
                   <PriceChange value={coin.price_change_percentage_24h} />
                 </td>
-                <td className="p-4 text-right text-white hidden md:table-cell">{formatNumber(coin.market_cap)}</td>
-                <td className="p-4 text-right text-gray-400 hidden lg:table-cell">{formatNumber(coin.total_volume)}</td>
+                <td className="p-4 text-right text-s-text hidden md:table-cell">{formatNumber(coin.market_cap)}</td>
+                <td className="p-4 text-right text-s-muted hidden lg:table-cell">{formatNumber(coin.total_volume)}</td>
                 <td className="p-4 text-right hidden xl:table-cell">
                   <Sparkline data={coin.sparkline_in_7d?.price} />
                 </td>
@@ -280,7 +280,7 @@ function DefiTab() {
     return (
       <div className="animate-pulse space-y-4">
         {[...Array(10)].map((_, i) => (
-          <div key={i} className="h-16 bg-gray-800 rounded-lg"></div>
+          <div key={i} className="h-16 bg-s-panel rounded-lg"></div>
         ))}
       </div>
     );
@@ -289,41 +289,41 @@ function DefiTab() {
   if (error) {
     return (
       <div className="text-center py-12">
-        <p className="text-red-400">Failed to load DeFi data</p>
+        <p className="text-s-err">Failed to load DeFi data</p>
       </div>
     );
   }
   
   return (
-    <div className="bg-gray-800/50 rounded-xl overflow-hidden">
+    <div className="bg-s-panel rounded-xl overflow-hidden">
       <table className="w-full">
         <thead>
-          <tr className="border-b border-gray-700">
-            <th className="text-left text-gray-400 text-sm font-medium p-4">#</th>
-            <th className="text-left text-gray-400 text-sm font-medium p-4">Protocol</th>
-            <th className="text-left text-gray-400 text-sm font-medium p-4 hidden sm:table-cell">Category</th>
-            <th className="text-right text-gray-400 text-sm font-medium p-4">TVL</th>
-            <th className="text-right text-gray-400 text-sm font-medium p-4 hidden md:table-cell">1d Change</th>
-            <th className="text-right text-gray-400 text-sm font-medium p-4 hidden lg:table-cell">7d Change</th>
+          <tr className="border-b border-s-line">
+            <th className="text-left text-s-muted text-sm font-medium p-4">#</th>
+            <th className="text-left text-s-muted text-sm font-medium p-4">Protocol</th>
+            <th className="text-left text-s-muted text-sm font-medium p-4 hidden sm:table-cell">Category</th>
+            <th className="text-right text-s-muted text-sm font-medium p-4">TVL</th>
+            <th className="text-right text-s-muted text-sm font-medium p-4 hidden md:table-cell">1d Change</th>
+            <th className="text-right text-s-muted text-sm font-medium p-4 hidden lg:table-cell">7d Change</th>
           </tr>
         </thead>
         <tbody>
           {protocols?.map((protocol, index) => (
-            <tr key={protocol.id} className="border-b border-gray-700/50 hover:bg-gray-700/30 transition-colors">
-              <td className="p-4 text-gray-500">{index + 1}</td>
+            <tr key={protocol.id} className="border-b border-s-line hover:bg-s-raised transition-colors">
+              <td className="p-4 text-s-muted">{index + 1}</td>
               <td className="p-4">
                 <div className="flex items-center gap-3">
                   {protocol.logo && (
                     <img src={protocol.logo} alt={protocol.name} className="w-8 h-8 rounded-full" />
                   )}
                   <div>
-                    <div className="text-white font-medium">{protocol.name}</div>
-                    <div className="text-gray-500 text-sm">{protocol.chains?.slice(0, 3).join(', ')}</div>
+                    <div className="text-s-text font-medium">{protocol.name}</div>
+                    <div className="text-s-muted text-sm">{protocol.chains?.slice(0, 3).join(', ')}</div>
                   </div>
                 </div>
               </td>
-              <td className="p-4 text-gray-400 hidden sm:table-cell">{protocol.category || 'N/A'}</td>
-              <td className="p-4 text-right text-white font-medium">{formatNumber(protocol.tvl)}</td>
+              <td className="p-4 text-s-muted hidden sm:table-cell">{protocol.category || 'N/A'}</td>
+              <td className="p-4 text-right text-s-text font-medium">{formatNumber(protocol.tvl)}</td>
               <td className="p-4 text-right hidden md:table-cell">
                 <PriceChange value={protocol.change_1d} />
               </td>
@@ -350,7 +350,7 @@ function YieldsTab() {
     return (
       <div className="animate-pulse space-y-4">
         {[...Array(10)].map((_, i) => (
-          <div key={i} className="h-16 bg-gray-800 rounded-lg"></div>
+          <div key={i} className="h-16 bg-s-panel rounded-lg"></div>
         ))}
       </div>
     );
@@ -359,7 +359,7 @@ function YieldsTab() {
   if (error) {
     return (
       <div className="text-center py-12">
-        <p className="text-red-400">Failed to load yield data</p>
+        <p className="text-s-err">Failed to load yield data</p>
       </div>
     );
   }
@@ -374,7 +374,7 @@ function YieldsTab() {
         <button
           onClick={() => setFilter('all')}
           className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
-            filter === 'all' ? 'bg-indigo-600 text-white' : 'bg-gray-800 text-gray-400 hover:text-white'
+            filter === 'all' ? 'bg-s-accent text-s-accent-ink' : 'bg-s-panel text-s-muted hover:text-s-text'
           }`}
         >
           All Pools
@@ -382,50 +382,50 @@ function YieldsTab() {
         <button
           onClick={() => setFilter('stablecoin')}
           className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
-            filter === 'stablecoin' ? 'bg-indigo-600 text-white' : 'bg-gray-800 text-gray-400 hover:text-white'
+            filter === 'stablecoin' ? 'bg-s-accent text-s-accent-ink' : 'bg-s-panel text-s-muted hover:text-s-text'
           }`}
         >
           Stablecoins Only
         </button>
       </div>
       
-      <div className="bg-gray-800/50 rounded-xl overflow-hidden">
+      <div className="bg-s-panel rounded-xl overflow-hidden">
         <table className="w-full">
           <thead>
-            <tr className="border-b border-gray-700">
-              <th className="text-left text-gray-400 text-sm font-medium p-4">Pool</th>
-              <th className="text-left text-gray-400 text-sm font-medium p-4 hidden sm:table-cell">Project</th>
-              <th className="text-left text-gray-400 text-sm font-medium p-4 hidden md:table-cell">Chain</th>
-              <th className="text-right text-gray-400 text-sm font-medium p-4">APY</th>
-              <th className="text-right text-gray-400 text-sm font-medium p-4 hidden lg:table-cell">TVL</th>
+            <tr className="border-b border-s-line">
+              <th className="text-left text-s-muted text-sm font-medium p-4">Pool</th>
+              <th className="text-left text-s-muted text-sm font-medium p-4 hidden sm:table-cell">Project</th>
+              <th className="text-left text-s-muted text-sm font-medium p-4 hidden md:table-cell">Chain</th>
+              <th className="text-right text-s-muted text-sm font-medium p-4">APY</th>
+              <th className="text-right text-s-muted text-sm font-medium p-4 hidden lg:table-cell">TVL</th>
             </tr>
           </thead>
           <tbody>
             {filteredYields?.map((pool) => (
-              <tr key={pool.pool} className="border-b border-gray-700/50 hover:bg-gray-700/30 transition-colors">
+              <tr key={pool.pool} className="border-b border-s-line hover:bg-s-raised transition-colors">
                 <td className="p-4">
-                  <div className="text-white font-medium">{pool.symbol}</div>
+                  <div className="text-s-text font-medium">{pool.symbol}</div>
                   {pool.stablecoin && (
-                    <span className="inline-block bg-green-500/20 text-green-400 text-xs px-2 py-0.5 rounded mt-1">
+                    <span className="inline-block bg-s-ok/10 text-s-ok text-xs px-2 py-0.5 rounded mt-1">
                       Stable
                     </span>
                   )}
                 </td>
-                <td className="p-4 text-gray-400 hidden sm:table-cell">{pool.project}</td>
+                <td className="p-4 text-s-muted hidden sm:table-cell">{pool.project}</td>
                 <td className="p-4 hidden md:table-cell">
-                  <span className="bg-gray-700 text-gray-300 text-xs px-2 py-1 rounded">
+                  <span className="bg-s-raised text-s-muted text-xs px-2 py-1 rounded">
                     {pool.chain}
                   </span>
                 </td>
                 <td className="p-4 text-right">
-                  <span className="text-green-400 font-semibold">{pool.apy?.toFixed(2)}%</span>
+                  <span className="text-s-ok font-semibold">{pool.apy?.toFixed(2)}%</span>
                   {pool.apyBase && pool.apyReward && (
-                    <div className="text-gray-500 text-xs">
+                    <div className="text-s-muted text-xs">
                       Base: {pool.apyBase.toFixed(2)}% + Reward: {pool.apyReward.toFixed(2)}%
                     </div>
                   )}
                 </td>
-                <td className="p-4 text-right text-gray-400 hidden lg:table-cell">
+                <td className="p-4 text-right text-s-muted hidden lg:table-cell">
                   {formatNumber(pool.tvlUsd)}
                 </td>
               </tr>
@@ -448,7 +448,7 @@ function ChainsTab() {
     return (
       <div className="animate-pulse space-y-4">
         {[...Array(10)].map((_, i) => (
-          <div key={i} className="h-16 bg-gray-800 rounded-lg"></div>
+          <div key={i} className="h-16 bg-s-panel rounded-lg"></div>
         ))}
       </div>
     );
@@ -457,7 +457,7 @@ function ChainsTab() {
   if (error) {
     return (
       <div className="text-center py-12">
-        <p className="text-red-400">Failed to load chain data</p>
+        <p className="text-s-err">Failed to load chain data</p>
       </div>
     );
   }
@@ -468,14 +468,14 @@ function ChainsTab() {
   return (
     <div className="space-y-6">
       {/* TVL Distribution Chart */}
-      <div className="bg-gray-800/50 rounded-xl p-6">
-        <h3 className="text-white font-semibold mb-4">TVL Distribution</h3>
+      <div className="bg-s-panel rounded-xl p-6">
+        <h3 className="text-s-text font-semibold mb-4">TVL Distribution</h3>
         <div className="flex rounded-full h-4 overflow-hidden">
           {chains?.slice(0, 10).map((chain, i) => {
             const percent = (chain.tvl / totalTVL) * 100;
             const colors = [
-              'bg-blue-500', 'bg-purple-500', 'bg-pink-500', 'bg-red-500', 'bg-orange-500',
-              'bg-yellow-500', 'bg-green-500', 'bg-teal-500', 'bg-cyan-500', 'bg-indigo-500'
+              'bg-s-accent', 'bg-s-accent', 'bg-s-accent', 'bg-s-err', 'bg-s-warn',
+              'bg-s-warn', 'bg-s-ok', 'bg-s-accent', 'bg-s-accent', 'bg-s-accent'
             ];
             return (
               <div
@@ -490,13 +490,13 @@ function ChainsTab() {
         <div className="flex flex-wrap gap-3 mt-4">
           {chains?.slice(0, 10).map((chain, i) => {
             const colors = [
-              'bg-blue-500', 'bg-purple-500', 'bg-pink-500', 'bg-red-500', 'bg-orange-500',
-              'bg-yellow-500', 'bg-green-500', 'bg-teal-500', 'bg-cyan-500', 'bg-indigo-500'
+              'bg-s-accent', 'bg-s-accent', 'bg-s-accent', 'bg-s-err', 'bg-s-warn',
+              'bg-s-warn', 'bg-s-ok', 'bg-s-accent', 'bg-s-accent', 'bg-s-accent'
             ];
             return (
               <div key={chain.name} className="flex items-center gap-2 text-sm">
                 <div className={`w-3 h-3 rounded ${colors[i]}`}></div>
-                <span className="text-gray-400">{chain.name}</span>
+                <span className="text-s-muted">{chain.name}</span>
               </div>
             );
           })}
@@ -504,27 +504,27 @@ function ChainsTab() {
       </div>
       
       {/* Chain List */}
-      <div className="bg-gray-800/50 rounded-xl overflow-hidden">
+      <div className="bg-s-panel rounded-xl overflow-hidden">
         <table className="w-full">
           <thead>
-            <tr className="border-b border-gray-700">
-              <th className="text-left text-gray-400 text-sm font-medium p-4">#</th>
-              <th className="text-left text-gray-400 text-sm font-medium p-4">Chain</th>
-              <th className="text-right text-gray-400 text-sm font-medium p-4">TVL</th>
-              <th className="text-right text-gray-400 text-sm font-medium p-4 hidden sm:table-cell">% of Total</th>
-              <th className="text-left text-gray-400 text-sm font-medium p-4 hidden md:table-cell">Token</th>
+            <tr className="border-b border-s-line">
+              <th className="text-left text-s-muted text-sm font-medium p-4">#</th>
+              <th className="text-left text-s-muted text-sm font-medium p-4">Chain</th>
+              <th className="text-right text-s-muted text-sm font-medium p-4">TVL</th>
+              <th className="text-right text-s-muted text-sm font-medium p-4 hidden sm:table-cell">% of Total</th>
+              <th className="text-left text-s-muted text-sm font-medium p-4 hidden md:table-cell">Token</th>
             </tr>
           </thead>
           <tbody>
             {chains?.map((chain, index) => (
-              <tr key={chain.name} className="border-b border-gray-700/50 hover:bg-gray-700/30 transition-colors">
-                <td className="p-4 text-gray-500">{index + 1}</td>
-                <td className="p-4 text-white font-medium">{chain.name}</td>
-                <td className="p-4 text-right text-white font-medium">{formatNumber(chain.tvl)}</td>
-                <td className="p-4 text-right text-gray-400 hidden sm:table-cell">
+              <tr key={chain.name} className="border-b border-s-line hover:bg-s-raised transition-colors">
+                <td className="p-4 text-s-muted">{index + 1}</td>
+                <td className="p-4 text-s-text font-medium">{chain.name}</td>
+                <td className="p-4 text-right text-s-text font-medium">{formatNumber(chain.tvl)}</td>
+                <td className="p-4 text-right text-s-muted hidden sm:table-cell">
                   {((chain.tvl / totalTVL) * 100).toFixed(2)}%
                 </td>
-                <td className="p-4 text-gray-400 hidden md:table-cell">{chain.tokenSymbol || '-'}</td>
+                <td className="p-4 text-s-muted hidden md:table-cell">{chain.tokenSymbol || '-'}</td>
               </tr>
             ))}
           </tbody>
@@ -548,7 +548,7 @@ export default function MarketsPage() {
   const [activeTab, setActiveTab] = useState<Tab>('markets');
   
   return (
-    <div className="min-h-screen bg-gray-900">
+    <div className="min-h-screen bg-s-bg">
       {/* Global Stats Bar */}
       <GlobalStatsBar />
       
@@ -557,21 +557,21 @@ export default function MarketsPage() {
         {/* Header */}
         <div className="flex items-center justify-between mb-8">
           <div>
-            <h1 className="text-3xl font-bold text-white">Markets</h1>
-            <p className="text-gray-400 mt-1">
+            <h1 className="text-[28px] tracking-tight font-semibold text-s-text">Markets</h1>
+            <p className="text-s-muted mt-1">
               Live cryptocurrency and DeFi market data from public market data APIs
             </p>
           </div>
           <Link
             to="/"
-            className="text-indigo-400 hover:text-indigo-300 transition-colors"
+            className="text-s-accent hover:text-s-accent transition-colors"
           >
             ← Back to Home
           </Link>
         </div>
         
         {/* Tabs */}
-        <div className="border-b border-gray-700 mb-6">
+        <div className="border-b border-s-line mb-6">
           <div className="flex overflow-x-auto">
             <TabButton active={activeTab === 'markets'} onClick={() => setActiveTab('markets')}>
               🪙 Cryptocurrencies
@@ -595,15 +595,15 @@ export default function MarketsPage() {
         {activeTab === 'chains' && <ChainsTab />}
         
         {/* Data Attribution */}
-        <div className="mt-12 text-center text-gray-500 text-sm">
+        <div className="mt-12 text-center text-s-muted text-sm">
           <p>
             Market data from{' '}
-            <a href="https://www.coingecko.com" target="_blank" rel="noopener noreferrer" className="text-indigo-400 hover:underline">
+            <a href="https://www.coingecko.com" target="_blank" rel="noopener noreferrer" className="text-s-accent hover:underline">
               CoinGecko
             </a>
             {' '}•{' '}
             DeFi data from{' '}
-            <a href="https://defillama.com" target="_blank" rel="noopener noreferrer" className="text-indigo-400 hover:underline">
+            <a href="https://defillama.com" target="_blank" rel="noopener noreferrer" className="text-s-accent hover:underline">
               DeFiLlama
             </a>
           </p>

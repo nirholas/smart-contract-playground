@@ -152,20 +152,20 @@ We encourage you to review these terms periodically.`
   ];
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
+    <div className="min-h-screen bg-s-bg">
       {/* Header */}
-      <div className="bg-gradient-to-r from-purple-600 to-indigo-600 text-white">
+      <div className="bg-s-panel text-s-text">
         <div className="max-w-4xl mx-auto px-4 py-16">
           <div className="flex items-center gap-4 mb-4">
-            <div className="p-3 bg-white/20 rounded-xl">
+            <div className="p-3 bg-s-raised rounded-xl">
               <FileText className="w-8 h-8" />
             </div>
-            <h1 className="text-4xl font-bold">Terms of Service</h1>
+            <h1 className="text-[28px] tracking-tight font-semibold">Terms of Service</h1>
           </div>
-          <p className="text-xl text-white/80 max-w-2xl">
+          <p className="text-xl text-s-muted max-w-2xl">
             Please read these terms carefully before using Smart Contract Playground.
           </p>
-          <div className="flex items-center gap-2 mt-4 text-white/60">
+          <div className="flex items-center gap-2 mt-4 text-s-muted">
             <Calendar className="w-4 h-4" />
             <span>Last updated: {lastUpdated}</span>
           </div>
@@ -175,14 +175,14 @@ We encourage you to review these terms periodically.`
       {/* Content */}
       <div className="max-w-4xl mx-auto px-4 py-12">
         {/* Important Notice */}
-        <div className="mb-12 p-6 bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 rounded-xl">
+        <div className="mb-12 p-6 bg-s-warn/10 border border-s-warn/30 rounded-xl">
           <div className="flex items-start gap-4">
-            <AlertTriangle className="w-6 h-6 text-amber-600 dark:text-amber-400 flex-shrink-0 mt-1" />
+            <AlertTriangle className="w-6 h-6 text-s-warn flex-shrink-0 mt-1" />
             <div>
-              <h2 className="text-lg font-bold text-amber-800 dark:text-amber-200 mb-2">
+              <h2 className="text-[15px] font-semibold text-s-text mb-2">
                 Important: Educational Purpose Only
               </h2>
-              <p className="text-amber-700 dark:text-amber-300">
+              <p className="text-s-warn">
                 This platform is designed for learning and experimentation. Smart contracts 
                 deployed through this platform should be thoroughly tested and audited before 
                 any production use. Always use testnets for learning and never deploy untested 
@@ -197,17 +197,17 @@ We encourage you to review these terms periodically.`
           {sections.map((section, index) => (
             <div 
               key={index}
-              className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 overflow-hidden"
+              className="bg-s-panel rounded-xl border border-s-line overflow-hidden"
             >
               <div className="p-6">
                 <div className="flex items-center gap-3 mb-4">
-                  <div className="p-2 bg-purple-100 dark:bg-purple-900/30 rounded-lg">
-                    <section.icon className="w-5 h-5 text-purple-600 dark:text-purple-400" />
+                  <div className="p-2 bg-s-accent-soft rounded-lg">
+                    <section.icon className="w-5 h-5 text-s-accent" />
                   </div>
-                  <h2 className="text-xl font-bold">{section.title}</h2>
+                  <h2 className="text-[17px] font-semibold">{section.title}</h2>
                 </div>
                 
-                <div className="text-gray-600 dark:text-gray-400 whitespace-pre-line leading-relaxed">
+                <div className="text-s-muted whitespace-pre-line leading-relaxed">
                   {section.content}
                 </div>
               </div>
@@ -216,23 +216,23 @@ We encourage you to review these terms periodically.`
         </div>
 
         {/* Agreement */}
-        <div className="mt-12 p-6 bg-gradient-to-r from-purple-50 to-indigo-50 dark:from-purple-900/20 dark:to-indigo-900/20 border border-purple-200 dark:border-purple-800 rounded-xl text-center">
-          <h3 className="font-bold text-lg mb-2">By Using This Platform</h3>
-          <p className="text-gray-600 dark:text-gray-400">
+        <div className="bg-s-panel mt-12 p-6 border border-s-accent/30 rounded-xl text-center">
+          <h3 className="font-semibold text-[15px] mb-2">By Using This Platform</h3>
+          <p className="text-s-muted">
             You acknowledge that you have read, understood, and agree to be bound by these Terms of Service.
           </p>
         </div>
 
         {/* Contact */}
         <div className="mt-8 text-center">
-          <p className="text-gray-500 dark:text-gray-400 mb-4">
+          <p className="text-s-muted mb-4">
             Questions about these terms? Open an issue on GitHub.
           </p>
           <a 
             href="https://github.com/nirholas/smart-contract-playground/issues"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-6 py-3 bg-purple-600 hover:bg-purple-700 text-white rounded-lg transition-colors"
+            className="bg-s-accent text-s-accent-ink inline-flex items-center gap-2 px-6 py-3 hover:bg-s-accent/90 rounded-lg transition-colors"
           >
             <Globe className="w-4 h-4" />
             Contact on GitHub

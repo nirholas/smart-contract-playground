@@ -75,27 +75,27 @@ export default function CrossChainDreamWeaverPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
+    <div className="min-h-screen bg-s-bg">
       {/* Header */}
-      <div className="bg-gradient-to-r from-emerald-600 to-teal-600 text-white">
+      <div className="bg-s-panel text-s-text">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           <Link 
             to="/innovation" 
-            className="inline-flex items-center gap-2 text-emerald-200 hover:text-white mb-4 transition-colors"
+            className="inline-flex items-center gap-2 text-s-muted hover:text-s-text mb-4 transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
             Back to Innovation Hub
           </Link>
           <div className="flex items-center gap-4">
-            <div className="p-3 bg-white/10 rounded-xl">
+            <div className="p-3 bg-s-raised rounded-xl">
               <Globe className="w-8 h-8" />
             </div>
             <div>
-              <h1 className="text-3xl font-bold flex items-center gap-2">
+              <h1 className="text-[28px] tracking-tight font-semibold flex items-center gap-2">
                 Cross-Chain Dream Weaver
-                <Sparkles className="w-6 h-6 text-yellow-300" />
+                <Sparkles className="w-6 h-6 text-s-warn" />
               </h1>
-              <p className="text-emerald-200 mt-1">
+              <p className="text-s-muted mt-1">
                 Simulated multi-chain rollout across 8 networks. Cost figures are illustrative and no transactions are sent.
               </p>
             </div>
@@ -107,21 +107,21 @@ export default function CrossChainDreamWeaverPage() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {/* Code Editor */}
-          <div className="bg-white dark:bg-gray-800 rounded-xl shadow-lg overflow-hidden">
-            <div className="border-b border-gray-200 dark:border-gray-700 px-4 py-3">
-              <h2 className="font-semibold text-gray-900 dark:text-white">Cross-Chain Contract</h2>
-              <p className="text-sm text-gray-500 dark:text-gray-400">Deploy this contract across multiple chains</p>
+          <div className="bg-s-panel rounded-xl overflow-hidden">
+            <div className="border-b border-s-line px-4 py-3">
+              <h2 className="font-semibold text-s-text">Cross-Chain Contract</h2>
+              <p className="text-sm text-s-muted">Deploy this contract across multiple chains</p>
             </div>
             <textarea
               value={code}
               onChange={(e) => setCode(e.target.value)}
-              className="w-full h-96 p-4 font-mono text-sm bg-gray-900 text-gray-100 resize-none focus:outline-none"
+              className="w-full h-96 p-4 font-mono text-sm bg-s-sunken text-s-text resize-none focus:outline-none"
               spellCheck={false}
             />
           </div>
 
           {/* Cross-Chain Panel */}
-          <div className="bg-white dark:bg-gray-800 rounded-xl shadow-lg overflow-hidden">
+          <div className="bg-s-panel rounded-xl overflow-hidden">
             <CrossChainDreamWeaver 
               onLog={handleLog}
             />
@@ -130,17 +130,17 @@ export default function CrossChainDreamWeaverPage() {
 
         {/* Logs */}
         {logs.length > 0 && (
-          <div className="mt-6 bg-white dark:bg-gray-800 rounded-xl shadow-lg p-4">
-            <h3 className="font-semibold text-gray-900 dark:text-white mb-3">Deployment Log</h3>
+          <div className="mt-6 bg-s-panel rounded-xl p-4">
+            <h3 className="font-semibold text-s-text mb-3">Deployment Log</h3>
             <div className="space-y-2 max-h-48 overflow-y-auto">
               {logs.slice(-10).reverse().map((log, i) => (
                 <div 
                   key={i}
                   className={`text-sm px-3 py-2 rounded ${
-                    log.type === 'error' ? 'bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-300' :
-                    log.type === 'warning' ? 'bg-yellow-100 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-300' :
-                    log.type === 'success' ? 'bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-300' :
-                    'bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300'
+                    log.type === 'error' ? 'bg-s-err/10 text-s-err' :
+                    log.type === 'warning' ? 'bg-s-warn/10 text-s-warn' :
+                    log.type === 'success' ? 'bg-s-ok/10 text-s-ok' :
+                    'bg-s-raised text-s-muted'
                   }`}
                 >
                   {log.message}
@@ -152,62 +152,62 @@ export default function CrossChainDreamWeaverPage() {
 
         {/* Supported Chains */}
         <div className="mt-8">
-          <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Supported Chains</h3>
+          <h3 className="text-[15px] font-semibold text-s-text mb-4">Supported Chains</h3>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            <div className="bg-white dark:bg-gray-800 rounded-lg p-4 shadow flex items-center gap-3">
+            <div className="bg-s-panel rounded-lg p-4 flex items-center gap-3">
               <span className="text-2xl">⟠</span>
               <div>
-                <div className="font-semibold text-gray-900 dark:text-white">Ethereum</div>
-                <div className="text-xs text-gray-500">Chain ID: 1</div>
+                <div className="font-semibold text-s-text">Ethereum</div>
+                <div className="text-xs text-s-muted">Chain ID: 1</div>
               </div>
             </div>
-            <div className="bg-white dark:bg-gray-800 rounded-lg p-4 shadow flex items-center gap-3">
+            <div className="bg-s-panel rounded-lg p-4 flex items-center gap-3">
               <span className="text-2xl">⬢</span>
               <div>
-                <div className="font-semibold text-gray-900 dark:text-white">Polygon</div>
-                <div className="text-xs text-gray-500">Chain ID: 137</div>
+                <div className="font-semibold text-s-text">Polygon</div>
+                <div className="text-xs text-s-muted">Chain ID: 137</div>
               </div>
             </div>
-            <div className="bg-white dark:bg-gray-800 rounded-lg p-4 shadow flex items-center gap-3">
+            <div className="bg-s-panel rounded-lg p-4 flex items-center gap-3">
               <span className="text-2xl">◆</span>
               <div>
-                <div className="font-semibold text-gray-900 dark:text-white">BSC</div>
-                <div className="text-xs text-gray-500">Chain ID: 56</div>
+                <div className="font-semibold text-s-text">BSC</div>
+                <div className="text-xs text-s-muted">Chain ID: 56</div>
               </div>
             </div>
-            <div className="bg-white dark:bg-gray-800 rounded-lg p-4 shadow flex items-center gap-3">
+            <div className="bg-s-panel rounded-lg p-4 flex items-center gap-3">
               <span className="text-2xl">◉</span>
               <div>
-                <div className="font-semibold text-gray-900 dark:text-white">Arbitrum</div>
-                <div className="text-xs text-gray-500">Chain ID: 42161</div>
+                <div className="font-semibold text-s-text">Arbitrum</div>
+                <div className="text-xs text-s-muted">Chain ID: 42161</div>
               </div>
             </div>
-            <div className="bg-white dark:bg-gray-800 rounded-lg p-4 shadow flex items-center gap-3">
+            <div className="bg-s-panel rounded-lg p-4 flex items-center gap-3">
               <span className="text-2xl">⬡</span>
               <div>
-                <div className="font-semibold text-gray-900 dark:text-white">Optimism</div>
-                <div className="text-xs text-gray-500">Chain ID: 10</div>
+                <div className="font-semibold text-s-text">Optimism</div>
+                <div className="text-xs text-s-muted">Chain ID: 10</div>
               </div>
             </div>
-            <div className="bg-white dark:bg-gray-800 rounded-lg p-4 shadow flex items-center gap-3">
+            <div className="bg-s-panel rounded-lg p-4 flex items-center gap-3">
               <span className="text-2xl">❄️</span>
               <div>
-                <div className="font-semibold text-gray-900 dark:text-white">Avalanche</div>
-                <div className="text-xs text-gray-500">Chain ID: 43114</div>
+                <div className="font-semibold text-s-text">Avalanche</div>
+                <div className="text-xs text-s-muted">Chain ID: 43114</div>
               </div>
             </div>
-            <div className="bg-white dark:bg-gray-800 rounded-lg p-4 shadow flex items-center gap-3">
+            <div className="bg-s-panel rounded-lg p-4 flex items-center gap-3">
               <span className="text-2xl">🔷</span>
               <div>
-                <div className="font-semibold text-gray-900 dark:text-white">Base</div>
-                <div className="text-xs text-gray-500">Chain ID: 8453</div>
+                <div className="font-semibold text-s-text">Base</div>
+                <div className="text-xs text-s-muted">Chain ID: 8453</div>
               </div>
             </div>
-            <div className="bg-white dark:bg-gray-800 rounded-lg p-4 shadow flex items-center gap-3">
+            <div className="bg-s-panel rounded-lg p-4 flex items-center gap-3">
               <span className="text-2xl">⚡</span>
               <div>
-                <div className="font-semibold text-gray-900 dark:text-white">zkSync</div>
-                <div className="text-xs text-gray-500">Chain ID: 324</div>
+                <div className="font-semibold text-s-text">zkSync</div>
+                <div className="text-xs text-s-muted">Chain ID: 324</div>
               </div>
             </div>
           </div>

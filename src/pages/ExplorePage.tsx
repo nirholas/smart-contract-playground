@@ -134,32 +134,32 @@ export default function ExplorePage() {
   };
 
   return (
-    <div className="min-h-screen bg-white dark:bg-black">
+    <div className="min-h-screen bg-s-panel">
       {/* Hero */}
-      <div className="bg-gray-900 dark:bg-gray-900 text-white py-16">
+      <div className="bg-s-sunken text-s-text py-16">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto text-center">
-            <h1 className="text-4xl md:text-5xl font-black mb-4 text-white">
+            <h1 className="text-[28px] tracking-tight font-semibold mb-4 text-s-text">
               Explore the Community
             </h1>
-            <p className="text-xl text-gray-300 mb-8">
+            <p className="text-xl text-s-muted mb-8">
               Discover shared projects, templates, and tutorials from developers around the world
             </p>
             
             {/* Search Bar */}
             <form onSubmit={handleSearch} className="max-w-2xl mx-auto">
               <div className="relative">
-                <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+                <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-s-faint" />
                 <input
                   type="text"
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   placeholder="Search projects, templates, tutorials..."
-                  className="w-full pl-12 pr-4 py-4 rounded-xl bg-gray-800 border border-gray-700 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-gray-600"
+                  className="w-full pl-12 pr-4 py-4 rounded-xl bg-s-panel border border-s-line text-s-text placeholder-s-faint focus:outline-none focus:ring-2 focus:ring-s-accent/25"
                 />
                 <button
                   type="submit"
-                  className="absolute right-2 top-1/2 -translate-y-1/2 px-4 py-2 bg-white text-gray-900 rounded-lg font-medium hover:bg-gray-200 transition-colors"
+                  className="bg-s-accent text-s-accent-ink absolute right-2 top-1/2 -translate-y-1/2 px-4 py-2 rounded-lg font-medium hover:bg-s-accent/90 transition-colors"
                 >
                   Search
                 </button>
@@ -170,7 +170,7 @@ export default function ExplorePage() {
       </div>
 
       {/* Filters */}
-      <div className="sticky top-16 z-20 bg-gray-100 dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800 shadow-sm">
+      <div className="sticky top-16 z-20 bg-s-raised border-b border-s-line">
         <div className="container mx-auto px-4">
           <div className="flex items-center justify-between py-3">
             {/* Categories */}
@@ -182,8 +182,8 @@ export default function ExplorePage() {
                   className={cn(
                     "flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors",
                     category === cat.id
-                      ? "bg-gray-900 dark:bg-white text-white dark:text-gray-900"
-                      : "bg-gray-200 dark:bg-gray-800 text-gray-600 dark:text-gray-300 hover:bg-gray-300 dark:hover:bg-gray-700"
+                      ? "bg-s-accent text-s-accent-ink"
+                      : "bg-s-raised text-s-muted hover:bg-s-line"
                   )}
                 >
                   <cat.icon className="w-4 h-4" />
@@ -198,7 +198,7 @@ export default function ExplorePage() {
               <div className="relative">
                 <button
                   onClick={() => setShowFilters(!showFilters)}
-                  className="flex items-center gap-2 px-3 py-2 bg-gray-200 dark:bg-gray-800 rounded-lg text-sm font-medium text-gray-700 dark:text-gray-300"
+                  className="flex items-center gap-2 px-3 py-2 bg-s-raised rounded-lg text-sm font-medium text-s-muted"
                 >
                   <Filter className="w-4 h-4" />
                   {sortOptions.find(s => s.id === sortBy)?.label}
@@ -206,7 +206,7 @@ export default function ExplorePage() {
                 </button>
                 
                 {showFilters && (
-                  <div className="absolute right-0 mt-2 w-48 bg-white dark:bg-gray-900 rounded-lg shadow-xl border border-gray-200 dark:border-gray-800 py-1 z-30">
+                  <div className="absolute right-0 mt-2 w-48 bg-s-panel rounded-lg shadow-lg border border-s-line py-1 z-30">
                     {sortOptions.map((option) => (
                       <button
                         key={option.id}
@@ -215,8 +215,8 @@ export default function ExplorePage() {
                           setShowFilters(false);
                         }}
                         className={cn(
-                          "flex items-center gap-2 w-full px-4 py-2 text-sm hover:bg-gray-100 dark:hover:bg-gray-800",
-                          sortBy === option.id && "text-gray-900 dark:text-white font-semibold"
+                          "flex items-center gap-2 w-full px-4 py-2 text-sm hover:bg-s-raised",
+                          sortBy === option.id && "text-s-text font-semibold"
                         )}
                       >
                         <option.icon className="w-4 h-4" />
@@ -228,12 +228,12 @@ export default function ExplorePage() {
               </div>
 
               {/* View mode toggle */}
-              <div className="flex items-center bg-gray-200 dark:bg-gray-800 rounded-lg p-1">
+              <div className="flex items-center bg-s-raised rounded-lg p-1">
                 <button
                   onClick={() => setViewMode('grid')}
                   className={cn(
-                    "p-2 rounded text-gray-600 dark:text-gray-400",
-                    viewMode === 'grid' && "bg-white dark:bg-gray-700 shadow text-gray-900 dark:text-white"
+                    "p-2 rounded text-s-muted",
+                    viewMode === 'grid' && "bg-s-panel text-s-text"
                   )}
                 >
                   <Grid className="w-4 h-4" />
@@ -241,8 +241,8 @@ export default function ExplorePage() {
                 <button
                   onClick={() => setViewMode('list')}
                   className={cn(
-                    "p-2 rounded text-gray-600 dark:text-gray-400",
-                    viewMode === 'list' && "bg-white dark:bg-gray-700 shadow text-gray-900 dark:text-white"
+                    "p-2 rounded text-s-muted",
+                    viewMode === 'list' && "bg-s-panel text-s-text"
                   )}
                 >
                   <List className="w-4 h-4" />
@@ -257,18 +257,18 @@ export default function ExplorePage() {
       <div className="container mx-auto px-4 py-8">
         {loading ? (
           <div className="flex items-center justify-center py-20">
-            <Loader2 className="w-8 h-8 animate-spin text-gray-600 dark:text-gray-400" />
+            <Loader2 className="w-8 h-8 animate-spin text-s-muted" />
           </div>
         ) : projects.length === 0 ? (
           <div className="text-center py-20">
-            <Layers className="w-16 h-16 mx-auto text-gray-400 mb-4" />
-            <h3 className="text-xl font-semibold mb-2 text-gray-900 dark:text-white">No projects found</h3>
-            <p className="text-gray-500 dark:text-gray-400 mb-6">
+            <Layers className="w-16 h-16 mx-auto text-s-faint mb-4" />
+            <h3 className="text-[16px] font-semibold mb-2 text-s-text">No projects found</h3>
+            <p className="text-s-muted mb-6">
               Be the first to share something!
             </p>
             <Link
               to="/ide"
-              className="inline-flex items-center gap-2 px-6 py-3 bg-gray-900 dark:bg-white text-white dark:text-gray-900 rounded-lg font-medium hover:bg-gray-800 dark:hover:bg-gray-200 transition-colors"
+              className="bg-s-accent text-s-accent-ink inline-flex items-center gap-2 px-6 py-3 rounded-lg font-medium hover:bg-s-accent/90 transition-colors"
             >
               <Code2 className="w-5 h-5" />
               Create a Project
@@ -277,7 +277,7 @@ export default function ExplorePage() {
         ) : (
           <>
             {/* Results count */}
-            <div className="mb-6 text-sm text-gray-500 dark:text-gray-400">
+            <div className="mb-6 text-sm text-s-muted">
               Showing {projects.length} of {total} projects
             </div>
 
@@ -288,27 +288,27 @@ export default function ExplorePage() {
                   <Link
                     key={project.id}
                     to={`/shared/${project.share_token}`}
-                    className="group bg-gray-50 dark:bg-gray-900 rounded-xl shadow-sm border border-gray-200 dark:border-gray-800 overflow-hidden hover:shadow-lg hover:border-gray-400 dark:hover:border-gray-600 transition-all"
+                    className="group bg-s-raised rounded-xl border border-s-line overflow-hidden hover:border-s-line-strong transition-all"
                   >
                     {/* Preview placeholder */}
-                    <div className="aspect-video bg-gray-200 dark:from-gray-800 dark:to-gray-900 flex items-center justify-center relative overflow-hidden">
-                      <div className="absolute inset-0 bg-gray-300 dark:bg-gray-700 group-hover:opacity-100 opacity-0 transition-opacity" />
+                    <div className="aspect-video bg-s-raised flex items-center justify-center relative overflow-hidden">
+                      <div className="absolute inset-0 bg-s-line-strong group-hover:opacity-100 opacity-0 transition-opacity" />
                       {getCategoryIcon(project.category)}
                     </div>
 
                     {/* Content */}
                     <div className="p-4">
                       <div className="flex items-start justify-between mb-2">
-                        <h3 className="font-semibold text-gray-900 dark:text-white group-hover:text-gray-600 dark:group-hover:text-gray-300 transition-colors line-clamp-1">
+                        <h3 className="font-semibold text-s-text group-hover:text-s-text transition-colors line-clamp-1">
                           {project.title}
                         </h3>
-                        <span className="flex items-center gap-1 text-xs text-gray-500 bg-gray-200 dark:bg-gray-800 px-2 py-0.5 rounded">
+                        <span className="flex items-center gap-1 text-xs text-s-muted bg-s-raised px-2 py-0.5 rounded">
                           {getCategoryIcon(project.category)}
                         </span>
                       </div>
 
                       {project.description && (
-                        <p className="text-sm text-gray-500 dark:text-gray-400 line-clamp-2 mb-3">
+                        <p className="text-sm text-s-muted line-clamp-2 mb-3">
                           {project.description}
                         </p>
                       )}
@@ -319,7 +319,7 @@ export default function ExplorePage() {
                           {project.tags.slice(0, 3).map((tag, i) => (
                             <span
                               key={i}
-                              className="text-xs px-2 py-0.5 bg-gray-200 dark:bg-gray-800 text-gray-600 dark:text-gray-400 rounded"
+                              className="text-xs px-2 py-0.5 bg-s-raised text-s-muted rounded"
                             >
                               {tag}
                             </span>
@@ -328,7 +328,7 @@ export default function ExplorePage() {
                       )}
 
                       {/* Footer */}
-                      <div className="flex items-center justify-between pt-3 border-t border-gray-200 dark:border-gray-800">
+                      <div className="flex items-center justify-between pt-3 border-t border-s-line">
                         <div className="flex items-center gap-2">
                           {project.author?.avatar_url ? (
                             <img
@@ -337,16 +337,16 @@ export default function ExplorePage() {
                               className="w-6 h-6 rounded-full"
                             />
                           ) : (
-                            <div className="w-6 h-6 rounded-full bg-gray-300 dark:bg-gray-700 flex items-center justify-center">
-                              <User className="w-3 h-3 text-gray-500" />
+                            <div className="w-6 h-6 rounded-full bg-s-line-strong flex items-center justify-center">
+                              <User className="w-3 h-3 text-s-muted" />
                             </div>
                           )}
-                          <span className="text-xs text-gray-500 dark:text-gray-400">
+                          <span className="text-xs text-s-muted">
                             {project.author?.username || 'Anonymous'}
                           </span>
                         </div>
 
-                        <div className="flex items-center gap-3 text-xs text-gray-400">
+                        <div className="flex items-center gap-3 text-xs text-s-muted">
                           <span className="flex items-center gap-1">
                             <Heart className="w-3 h-3" />
                             {project.likes_count}
@@ -370,29 +370,29 @@ export default function ExplorePage() {
                   <Link
                     key={project.id}
                     to={`/shared/${project.share_token}`}
-                    className="flex items-center gap-4 bg-gray-50 dark:bg-gray-900 rounded-xl shadow-sm border border-gray-200 dark:border-gray-800 p-4 hover:shadow-lg hover:border-gray-400 dark:hover:border-gray-600 transition-all"
+                    className="flex items-center gap-4 bg-s-raised rounded-xl border border-s-line p-4 hover:border-s-line-strong transition-all"
                   >
                     {/* Icon */}
-                    <div className="w-16 h-16 bg-gray-200 dark:bg-gray-800 rounded-lg flex items-center justify-center flex-shrink-0">
+                    <div className="w-16 h-16 bg-s-raised rounded-lg flex items-center justify-center flex-shrink-0">
                       {getCategoryIcon(project.category)}
                     </div>
 
                     {/* Content */}
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-2 mb-1">
-                        <h3 className="font-semibold text-gray-900 dark:text-white truncate">
+                        <h3 className="font-semibold text-s-text truncate">
                           {project.title}
                         </h3>
-                        <span className="text-xs px-2 py-0.5 bg-gray-200 dark:bg-gray-800 text-gray-600 dark:text-gray-400 rounded capitalize">
+                        <span className="text-xs px-2 py-0.5 bg-s-raised text-s-muted rounded capitalize">
                           {project.category}
                         </span>
                       </div>
                       {project.description && (
-                        <p className="text-sm text-gray-500 dark:text-gray-400 truncate">
+                        <p className="text-sm text-s-muted truncate">
                           {project.description}
                         </p>
                       )}
-                      <div className="flex items-center gap-4 mt-2 text-xs text-gray-400">
+                      <div className="flex items-center gap-4 mt-2 text-xs text-s-muted">
                         <span className="flex items-center gap-1">
                           <User className="w-3 h-3" />
                           {project.author?.username || 'Anonymous'}
@@ -402,7 +402,7 @@ export default function ExplorePage() {
                     </div>
 
                     {/* Stats */}
-                    <div className="flex items-center gap-4 text-sm text-gray-400">
+                    <div className="flex items-center gap-4 text-sm text-s-muted">
                       <span className="flex items-center gap-1">
                         <Heart className="w-4 h-4" />
                         {project.likes_count}
@@ -427,17 +427,17 @@ export default function ExplorePage() {
                 <button
                   onClick={() => setPage(p => Math.max(1, p - 1))}
                   disabled={page === 1}
-                  className="px-4 py-2 rounded-lg bg-gray-200 dark:bg-gray-800 text-gray-700 dark:text-gray-300 disabled:opacity-50"
+                  className="px-4 py-2 rounded-lg bg-s-raised text-s-muted disabled:opacity-50"
                 >
                   Previous
                 </button>
-                <span className="px-4 py-2 text-sm text-gray-600 dark:text-gray-400">
+                <span className="px-4 py-2 text-sm text-s-muted">
                   Page {page} of {Math.ceil(total / limit)}
                 </span>
                 <button
                   onClick={() => setPage(p => p + 1)}
                   disabled={page * limit >= total}
-                  className="px-4 py-2 rounded-lg bg-gray-200 dark:bg-gray-800 text-gray-700 dark:text-gray-300 disabled:opacity-50"
+                  className="px-4 py-2 rounded-lg bg-s-raised text-s-muted disabled:opacity-50"
                 >
                   Next
                 </button>

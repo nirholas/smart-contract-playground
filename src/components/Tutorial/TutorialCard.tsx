@@ -103,16 +103,16 @@ export default function TutorialCard({
     return (
       <Link
         to={`/tutorial/${tutorial.id}`}
-        className="flex items-center gap-3 p-3 rounded-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:border-primary-300 dark:hover:border-primary-600 transition-all group"
+        className="flex items-center gap-3 p-3 rounded-lg bg-s-panel border border-s-line hover:border-s-accent/30 transition-all group"
       >
-        <div className="flex-shrink-0 w-10 h-10 rounded-lg bg-gray-100 dark:bg-gray-700 flex items-center justify-center text-lg">
+        <div className="flex-shrink-0 w-10 h-10 rounded-lg bg-s-raised flex items-center justify-center text-lg">
           {categoryInfo.icon}
         </div>
         <div className="flex-1 min-w-0">
-          <h4 className="font-medium text-gray-900 dark:text-white truncate group-hover:text-primary-600 dark:group-hover:text-primary-400">
+          <h4 className="font-medium text-s-text truncate group-hover:text-s-accent">
             {tutorial.title}
           </h4>
-          <div className="flex items-center gap-2 text-xs text-gray-500 dark:text-gray-400">
+          <div className="flex items-center gap-2 text-xs text-s-muted">
             <span className={`px-1.5 py-0.5 rounded ${difficultyClass}`}>
               {tutorial.difficulty}
             </span>
@@ -121,7 +121,7 @@ export default function TutorialCard({
           </div>
         </div>
         {status === 'completed' && (
-          <CheckCircle className="w-5 h-5 text-green-500 flex-shrink-0" />
+          <CheckCircle className="w-5 h-5 text-s-ok flex-shrink-0" />
         )}
         {status === 'in-progress' && completionPercent > 0 && (
           <div className="w-8 h-8 flex-shrink-0">
@@ -133,7 +133,7 @@ export default function TutorialCard({
                 stroke="currentColor"
                 strokeWidth="3"
                 fill="none"
-                className="text-gray-200 dark:text-gray-700"
+                className="text-s-text"
               />
               <circle
                 cx="16"
@@ -144,7 +144,7 @@ export default function TutorialCard({
                 fill="none"
                 strokeDasharray={75.4}
                 strokeDashoffset={75.4 * (1 - completionPercent / 100)}
-                className="text-primary-500"
+                className="text-s-accent"
               />
             </svg>
           </div>
@@ -158,7 +158,7 @@ export default function TutorialCard({
     return (
       <Link
         to={`/tutorial/${tutorial.id}`}
-        className="relative block overflow-hidden rounded-xl bg-gradient-to-br from-primary-500 to-primary-700 text-white p-6 hover:shadow-xl transition-all group"
+        className="bg-s-panel border-s-line border relative block overflow-hidden rounded-xl text-s-text p-6 transition-all group"
       >
         {/* Background pattern */}
         <div className="absolute inset-0 opacity-10">
@@ -172,7 +172,7 @@ export default function TutorialCard({
         {showBookmark && (
           <button
             onClick={handleBookmarkClick}
-            className="absolute top-4 right-4 p-2 rounded-full bg-white/20 hover:bg-white/30 transition-colors z-10"
+            className="absolute top-4 right-4 p-2 rounded-full bg-s-raised hover:bg-s-line transition-colors z-10"
             aria-label={bookmarked ? 'Remove bookmark' : 'Add bookmark'}
           >
             {bookmarked ? (
@@ -186,26 +186,26 @@ export default function TutorialCard({
         <div className="relative z-10">
           <div className="flex items-center gap-2 mb-3">
             <span className="text-2xl">{categoryInfo.icon}</span>
-            <span className="px-2 py-1 text-xs font-medium bg-white/20 rounded-full">
+            <span className="px-2 py-1 text-xs font-medium bg-s-raised rounded-full">
               {tutorial.difficulty}
             </span>
             {tutorial.featured && (
-              <span className="px-2 py-1 text-xs font-medium bg-yellow-400/30 text-yellow-100 rounded-full">
+              <span className="px-2 py-1 text-xs font-medium bg-s-warn/10 text-s-warn rounded-full">
                 Featured
               </span>
             )}
           </div>
 
-          <h3 className="text-2xl font-bold mb-2 group-hover:underline">
+          <h3 className="text-[16px] font-semibold mb-2 group-hover:underline">
             {tutorial.title}
           </h3>
 
-          <p className="text-white/80 mb-4 line-clamp-2">
+          <p className="text-s-muted mb-4 line-clamp-2">
             {tutorial.description}
           </p>
 
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-4 text-sm text-white/70">
+            <div className="flex items-center gap-4 text-sm text-s-muted">
               <div className="flex items-center gap-1">
                 <Clock className="w-4 h-4" />
                 <span>{formatDuration(tutorial.duration || tutorial.estimatedTime || '')}</span>
@@ -217,22 +217,22 @@ export default function TutorialCard({
             </div>
 
             {status === 'completed' ? (
-              <div className="flex items-center gap-1 text-green-300">
+              <div className="flex items-center gap-1 text-s-ok">
                 <CheckCircle className="w-5 h-5" />
                 <span className="text-sm font-medium">Completed</span>
               </div>
             ) : status === 'in-progress' ? (
               <div className="flex items-center gap-2">
-                <div className="w-24 h-2 bg-white/30 rounded-full">
+                <div className="w-24 h-2 bg-s-raised rounded-full">
                   <div
-                    className="h-full bg-white rounded-full transition-all"
+                    className="h-full bg-s-panel rounded-full transition-all"
                     style={{ width: `${completionPercent}%` }}
                   />
                 </div>
                 <span className="text-sm">{completionPercent}%</span>
               </div>
             ) : (
-              <div className="flex items-center gap-1 text-white/90">
+              <div className="flex items-center gap-1 text-s-muted">
                 <PlayCircle className="w-5 h-5" />
                 <span className="text-sm font-medium">Start</span>
               </div>
@@ -247,13 +247,13 @@ export default function TutorialCard({
   return (
     <Link
       to={`/tutorial/${tutorial.id}`}
-      className="group block bg-white dark:bg-gray-800 rounded-lg shadow-sm hover:shadow-md border border-gray-200 dark:border-gray-700 hover:border-primary-300 dark:hover:border-primary-600 transition-all overflow-hidden"
+      className="group block bg-s-panel rounded-lg border border-s-line hover:border-s-accent/30 transition-all overflow-hidden"
     >
       {/* Card Header */}
       <div className="p-5">
         <div className="flex items-start justify-between mb-3">
           <div className="flex items-center gap-3">
-            <div className="w-12 h-12 rounded-lg bg-primary-50 dark:bg-primary-900/30 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+            <div className="w-12 h-12 rounded-lg bg-s-accent-soft flex items-center justify-center text-2xl transition-transform">
               {categoryInfo.icon}
             </div>
             <div>
@@ -261,7 +261,7 @@ export default function TutorialCard({
                 {tutorial.difficulty}
               </span>
               {tutorial.chain && (
-                <span className="ml-1.5 inline-block px-2 py-0.5 text-xs font-medium rounded-full bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300">
+                <span className="ml-1.5 inline-block px-2 py-0.5 text-xs font-medium rounded-full bg-s-raised text-s-muted">
                   {tutorial.chain}
                 </span>
               )}
@@ -271,28 +271,28 @@ export default function TutorialCard({
           {showBookmark && (
             <button
               onClick={handleBookmarkClick}
-              className="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
+              className="p-2 rounded-full hover:bg-s-raised transition-colors"
               aria-label={bookmarked ? 'Remove bookmark' : 'Add bookmark'}
             >
               {bookmarked ? (
-                <BookmarkCheck className="w-5 h-5 text-primary-500" />
+                <BookmarkCheck className="w-5 h-5 text-s-accent" />
               ) : (
-                <Bookmark className="w-5 h-5 text-gray-400 group-hover:text-gray-600 dark:group-hover:text-gray-300" />
+                <Bookmark className="w-5 h-5 text-s-faint group-hover:text-s-text" />
               )}
             </button>
           )}
         </div>
 
-        <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2 group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">
+        <h3 className="text-[15px] font-semibold text-s-text mb-2 group-hover:text-s-accent transition-colors">
           {tutorial.title}
         </h3>
 
-        <p className="text-sm text-gray-600 dark:text-gray-400 line-clamp-2 mb-4">
+        <p className="text-sm text-s-muted line-clamp-2 mb-4">
           {tutorial.description}
         </p>
 
         {/* Meta info */}
-        <div className="flex items-center gap-4 text-sm text-gray-500 dark:text-gray-400 mb-4">
+        <div className="flex items-center gap-4 text-sm text-s-muted mb-4">
           <div className="flex items-center gap-1">
             <Clock className="w-4 h-4" />
             <span>{formatDuration(tutorial.duration || tutorial.estimatedTime || '')}</span>
@@ -315,13 +315,13 @@ export default function TutorialCard({
             {tutorial.tags.slice(0, 4).map((tag, index) => (
               <span
                 key={index}
-                className="px-2 py-0.5 text-xs bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 rounded"
+                className="px-2 py-0.5 text-xs bg-s-raised text-s-muted rounded"
               >
                 {tag}
               </span>
             ))}
             {tutorial.tags.length > 4 && (
-              <span className="text-xs text-gray-500 dark:text-gray-400">
+              <span className="text-xs text-s-muted">
                 +{tutorial.tags.length - 4}
               </span>
             )}
@@ -334,7 +334,7 @@ export default function TutorialCard({
             {tutorial.languages.slice(0, 3).map((lang, index) => (
               <span
                 key={index}
-                className="px-2 py-1 text-xs font-medium bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded"
+                className="px-2 py-1 text-xs font-medium bg-s-raised text-s-muted rounded"
               >
                 {lang === 'solidity' ? '⚡ Solidity' :
                  lang === 'typescript' ? 'TS' :
@@ -344,7 +344,7 @@ export default function TutorialCard({
               </span>
             ))}
             {tutorial.languages.length > 3 && (
-              <span className="text-xs text-gray-500 dark:text-gray-400">
+              <span className="text-xs text-s-muted">
                 +{tutorial.languages.length - 3}
               </span>
             )}
@@ -353,8 +353,8 @@ export default function TutorialCard({
 
         {/* Prerequisites */}
         {showPrerequisites && tutorial.prerequisites && tutorial.prerequisites.length > 0 && (
-          <div className="pt-3 border-t border-gray-200 dark:border-gray-700">
-            <div className="flex items-center gap-1 text-xs text-gray-500 dark:text-gray-400">
+          <div className="pt-3 border-t border-s-line">
+            <div className="flex items-center gap-1 text-xs text-s-muted">
               <Lock className="w-3 h-3" />
               <span>Requires: {tutorial.prerequisites.join(', ')}</span>
             </div>
@@ -364,32 +364,32 @@ export default function TutorialCard({
 
       {/* Card Footer with Progress */}
       {showProgress && (
-        <div className="px-5 py-3 bg-gray-50 dark:bg-gray-700/50 border-t border-gray-200 dark:border-gray-600">
+        <div className="px-5 py-3 bg-s-raised border-t border-s-line">
           <div className="flex items-center justify-between">
             {status === 'completed' ? (
-              <div className="flex items-center gap-2 text-green-600 dark:text-green-400">
+              <div className="flex items-center gap-2 text-s-ok">
                 <CheckCircle className="w-4 h-4" />
                 <span className="text-sm font-medium">Completed</span>
               </div>
             ) : status === 'in-progress' ? (
               <div className="flex items-center gap-3 flex-1">
-                <div className="flex-1 h-2 bg-gray-200 dark:bg-gray-600 rounded-full">
+                <div className="flex-1 h-2 bg-s-raised rounded-full">
                   <div
-                    className="h-full bg-primary-500 rounded-full transition-all"
+                    className="h-full bg-s-accent rounded-full transition-all"
                     style={{ width: `${completionPercent}%` }}
                   />
                 </div>
-                <span className="text-sm text-gray-600 dark:text-gray-400 whitespace-nowrap">
+                <span className="text-sm text-s-muted whitespace-nowrap">
                   {completionPercent}%
                 </span>
               </div>
             ) : (
-              <span className="text-sm text-gray-500 dark:text-gray-400">
+              <span className="text-sm text-s-muted">
                 Not started
               </span>
             )}
 
-            <ChevronRight className="w-4 h-4 text-gray-400 group-hover:text-primary-500 group-hover:translate-x-1 transition-all ml-2" />
+            <ChevronRight className="w-4 h-4 text-s-faint group-hover:text-s-accent group-hover:translate-x-1 transition-all ml-2" />
           </div>
         </div>
       )}
@@ -403,36 +403,36 @@ export default function TutorialCard({
 export function TutorialCardSkeleton({ variant = 'default' }: { variant?: 'default' | 'compact' }) {
   if (variant === 'compact') {
     return (
-      <div className="flex items-center gap-3 p-3 rounded-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 animate-pulse">
-        <div className="w-10 h-10 rounded-lg bg-gray-200 dark:bg-gray-700" />
+      <div className="flex items-center gap-3 p-3 rounded-lg bg-s-panel border border-s-line animate-pulse">
+        <div className="w-10 h-10 rounded-lg bg-s-raised" />
         <div className="flex-1">
-          <div className="h-4 bg-gray-200 dark:bg-gray-700 rounded w-3/4 mb-2" />
-          <div className="h-3 bg-gray-200 dark:bg-gray-700 rounded w-1/2" />
+          <div className="h-4 bg-s-raised rounded w-3/4 mb-2" />
+          <div className="h-3 bg-s-raised rounded w-1/2" />
         </div>
       </div>
     );
   }
 
   return (
-    <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 overflow-hidden animate-pulse">
+    <div className="bg-s-panel rounded-lg border border-s-line overflow-hidden animate-pulse">
       <div className="p-5">
         <div className="flex items-start justify-between mb-3">
           <div className="flex items-center gap-3">
-            <div className="w-12 h-12 rounded-lg bg-gray-200 dark:bg-gray-700" />
-            <div className="h-5 bg-gray-200 dark:bg-gray-700 rounded w-20" />
+            <div className="w-12 h-12 rounded-lg bg-s-raised" />
+            <div className="h-5 bg-s-raised rounded w-20" />
           </div>
-          <div className="w-8 h-8 rounded-full bg-gray-200 dark:bg-gray-700" />
+          <div className="w-8 h-8 rounded-full bg-s-raised" />
         </div>
-        <div className="h-5 bg-gray-200 dark:bg-gray-700 rounded w-3/4 mb-2" />
-        <div className="h-4 bg-gray-200 dark:bg-gray-700 rounded w-full mb-2" />
-        <div className="h-4 bg-gray-200 dark:bg-gray-700 rounded w-2/3 mb-4" />
+        <div className="h-5 bg-s-raised rounded w-3/4 mb-2" />
+        <div className="h-4 bg-s-raised rounded w-full mb-2" />
+        <div className="h-4 bg-s-raised rounded w-2/3 mb-4" />
         <div className="flex gap-2 mb-4">
-          <div className="h-6 bg-gray-200 dark:bg-gray-700 rounded w-16" />
-          <div className="h-6 bg-gray-200 dark:bg-gray-700 rounded w-20" />
+          <div className="h-6 bg-s-raised rounded w-16" />
+          <div className="h-6 bg-s-raised rounded w-20" />
         </div>
       </div>
-      <div className="px-5 py-3 bg-gray-50 dark:bg-gray-700/50 border-t border-gray-200 dark:border-gray-600">
-        <div className="h-4 bg-gray-200 dark:bg-gray-700 rounded w-1/3" />
+      <div className="px-5 py-3 bg-s-raised border-t border-s-line">
+        <div className="h-4 bg-s-raised rounded w-1/3" />
       </div>
     </div>
   );

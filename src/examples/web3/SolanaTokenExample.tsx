@@ -30,8 +30,8 @@ export default function SolanaTokenExample() {
   return (
     <div className="max-w-4xl mx-auto">
       <div className="mb-8">
-        <h1 className="text-3xl font-bold mb-2">Solana SPL Tokens</h1>
-        <p className="text-gray-600 dark:text-gray-400">
+        <h1 className="text-[28px] tracking-tight font-semibold mb-2">Solana SPL Tokens</h1>
+        <p className="text-s-muted">
           Work with SOL and SPL tokens on Solana blockchain
         </p>
       </div>
@@ -39,10 +39,10 @@ export default function SolanaTokenExample() {
       {/* SOL Balance */}
       <div className="card mb-8">
         <div className="flex items-center justify-between mb-4">
-          <span className="text-sm text-gray-600 dark:text-gray-400">SOL Balance</span>
-          <Wallet className="w-5 h-5 text-purple-600" />
+          <span className="text-sm text-s-muted">SOL Balance</span>
+          <Wallet className="w-5 h-5 text-s-accent" />
         </div>
-        <p className="text-3xl font-bold mb-6">{balance} SOL</p>
+        <p className="text-3xl font-semibold mb-6">{balance} SOL</p>
 
         <div className="space-y-4">
           <div>
@@ -52,7 +52,7 @@ export default function SolanaTokenExample() {
               value={recipient}
               onChange={(e) => setRecipient(e.target.value)}
               placeholder="Enter Solana address"
-              className="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800"
+              className="w-full px-4 py-2 rounded-lg border border-s-line bg-s-panel"
             />
           </div>
 
@@ -63,7 +63,7 @@ export default function SolanaTokenExample() {
               value={amount}
               onChange={(e) => setAmount(e.target.value)}
               placeholder="0.0"
-              className="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800"
+              className="w-full px-4 py-2 rounded-lg border border-s-line bg-s-panel"
             />
           </div>
 
@@ -76,21 +76,21 @@ export default function SolanaTokenExample() {
 
       {/* SPL Tokens */}
       <div className="card">
-        <h2 className="text-xl font-bold mb-4 flex items-center">
+        <h2 className="text-[17px] font-semibold mb-4 flex items-center">
           <Coins className="w-5 h-5 mr-2" />
           SPL Token Balances
         </h2>
         
         <div className="space-y-3">
           {splTokens.map((token, idx) => (
-            <div key={idx} className="flex items-center justify-between p-4 bg-gray-50 dark:bg-gray-700/50 rounded-lg">
+            <div key={idx} className="flex items-center justify-between p-4 bg-s-raised rounded-lg">
               <div>
-                <p className="font-bold">{token.symbol}</p>
-                <p className="text-xs text-gray-500 font-mono">{token.mint}</p>
+                <p className="font-semibold">{token.symbol}</p>
+                <p className="text-xs text-s-muted font-mono">{token.mint}</p>
               </div>
               <div className="text-right">
-                <p className="font-bold">{token.balance.toLocaleString()}</p>
-                <p className="text-xs text-gray-500">{token.decimals} decimals</p>
+                <p className="font-semibold">{token.balance.toLocaleString()}</p>
+                <p className="text-xs text-s-muted">{token.decimals} decimals</p>
               </div>
             </div>
           ))}
@@ -99,8 +99,8 @@ export default function SolanaTokenExample() {
 
       {/* Sample Code */}
       <div className="card mt-8">
-        <h2 className="text-xl font-bold mb-4">Sample Solana Code</h2>
-        <pre className="bg-gray-900 text-gray-100 p-4 rounded-lg overflow-x-auto text-xs">
+        <h2 className="text-[17px] font-semibold mb-4">Sample Solana Code</h2>
+        <pre className="bg-s-sunken text-s-text p-4 rounded-lg overflow-x-auto text-xs">
 {`import { Connection, PublicKey, Transaction, SystemProgram } from '@solana/web3.js';
 
 // Connect to Solana
@@ -124,8 +124,8 @@ async function transferSOL(from, to, amount) {
       </div>
 
       {/* Demo Notice */}
-      <div className="card bg-blue-50 dark:bg-blue-900/20 border-blue-200 dark:border-blue-800 mt-6">
-        <p className="text-sm text-blue-900 dark:text-blue-200">
+      <div className="card bg-s-accent-soft border-s-accent/30 mt-6">
+        <p className="text-sm text-s-text">
           <strong>Demo Mode:</strong> This demonstrates Solana's SPL token standard, similar to ERC-20 but optimized for Solana's high-speed blockchain. 
           SPL tokens are commonly used for stablecoins, DeFi tokens, and more on Solana.
         </p>

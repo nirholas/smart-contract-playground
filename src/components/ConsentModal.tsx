@@ -49,22 +49,22 @@ export default function ConsentModal({ trigger, onAccept, onCancel }: ConsentMod
   const TriggerIcon = message.icon;
 
   return (
-    <div className="fixed inset-0 z-[100] bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-      <div className="bg-white dark:bg-gray-900 rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl border border-gray-200 dark:border-gray-700 animate-in fade-in zoom-in-95 duration-200">
+    <div className="fixed inset-0 z-[100] bg-black/60 flex items-center justify-center p-4">
+      <div className="bg-s-panel rounded-xl max-w-lg w-full overflow-hidden border border-s-line animate-in fade-in zoom-in-95 duration-200">
         {/* Header - Friendly gradient */}
-        <div className="bg-gradient-to-r from-primary-500 to-secondary-500 p-5 text-white relative">
+        <div className="bg-s-panel p-5 text-s-text relative">
           <button
             onClick={onCancel}
-            className="absolute top-4 right-4 p-1 hover:bg-white/20 rounded-lg transition-colors"
+            className="absolute top-4 right-4 p-1 hover:bg-s-line rounded-lg transition-colors"
             aria-label="Close"
           >
             <X className="w-5 h-5" />
           </button>
           <div className="flex items-center gap-3 mb-1">
             <TriggerIcon className="w-7 h-7" />
-            <h2 className="text-xl font-bold">{message.title}</h2>
+            <h2 className="text-[17px] font-semibold">{message.title}</h2>
           </div>
-          <p className="text-white/90 text-sm">
+          <p className="text-s-muted text-sm">
             {message.description}
           </p>
         </div>
@@ -72,12 +72,12 @@ export default function ConsentModal({ trigger, onAccept, onCancel }: ConsentMod
         {/* Content - Simplified */}
         <div className="p-5 space-y-4">
           {/* Quick Summary Box */}
-          <div className="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg p-4">
-            <h3 className="font-semibold text-blue-800 dark:text-blue-200 mb-2 flex items-center gap-2">
+          <div className="bg-s-accent-soft border border-s-accent/30 rounded-lg p-4">
+            <h3 className="font-semibold text-s-text mb-2 flex items-center gap-2">
               <GraduationCap className="w-4 h-4" />
               Quick Summary
             </h3>
-            <ul className="text-sm text-blue-700 dark:text-blue-300 space-y-1.5">
+            <ul className="text-sm text-s-muted space-y-1.5">
               <li>✅ This is a <strong>free educational project</strong></li>
               <li>✅ Code examples are for <strong>learning only</strong></li>
               <li>✅ We <strong>never</strong> ask for your private keys</li>
@@ -86,11 +86,11 @@ export default function ConsentModal({ trigger, onAccept, onCancel }: ConsentMod
           </div>
 
           {/* Important Note */}
-          <div className="bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 rounded-lg p-4">
+          <div className="bg-s-warn/10 border border-s-warn/30 rounded-lg p-4">
             <div className="flex items-start gap-3">
-              <AlertTriangle className="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" />
+              <AlertTriangle className="w-5 h-5 text-s-warn flex-shrink-0 mt-0.5" />
               <div className="text-sm">
-                <p className="text-amber-700 dark:text-amber-300">
+                <p className="text-s-warn">
                   <strong>Please note:</strong> Code on this platform is not audited. 
                   Always review and test thoroughly before using in production.
                 </p>
@@ -103,7 +103,7 @@ export default function ConsentModal({ trigger, onAccept, onCancel }: ConsentMod
             <Link 
               to="/terms" 
               target="_blank"
-              className="inline-flex items-center gap-1 text-primary-600 hover:underline"
+              className="inline-flex items-center gap-1 text-s-accent hover:underline"
             >
               <FileText className="w-4 h-4" />
               Terms of Service
@@ -112,7 +112,7 @@ export default function ConsentModal({ trigger, onAccept, onCancel }: ConsentMod
             <Link 
               to="/privacy"
               target="_blank" 
-              className="inline-flex items-center gap-1 text-primary-600 hover:underline"
+              className="inline-flex items-center gap-1 text-s-accent hover:underline"
             >
               <Shield className="w-4 h-4" />
               Privacy Policy
@@ -122,15 +122,15 @@ export default function ConsentModal({ trigger, onAccept, onCancel }: ConsentMod
         </div>
 
         {/* Checkbox & Button */}
-        <div className="border-t border-gray-200 dark:border-gray-700 p-5 bg-gray-50 dark:bg-gray-800/50">
+        <div className="border-t border-s-line p-5 bg-s-raised">
           <label className="flex items-start gap-3 cursor-pointer group mb-4">
             <input
               type="checkbox"
               checked={accepted}
               onChange={(e) => setAccepted(e.target.checked)}
-              className="mt-0.5 w-5 h-5 rounded border-gray-300 text-primary-600 focus:ring-primary-500"
+              className="mt-0.5 w-5 h-5 rounded border-s-line text-s-accent focus:ring-s-accent/25"
             />
-            <span className="text-sm text-gray-700 dark:text-gray-300 group-hover:text-gray-900 dark:group-hover:text-white">
+            <span className="text-sm text-s-muted group-hover:text-s-text">
               I agree to the <strong>Terms of Service</strong> and understand this is an educational platform
             </span>
           </label>
@@ -138,7 +138,7 @@ export default function ConsentModal({ trigger, onAccept, onCancel }: ConsentMod
           <div className="flex gap-3">
             <button
               onClick={onCancel}
-              className="flex-1 py-3 px-4 rounded-xl font-medium text-gray-700 dark:text-gray-300 bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors"
+              className="flex-1 py-3 px-4 rounded-xl font-medium text-s-muted bg-s-raised hover:bg-s-line transition-colors"
             >
               Cancel
             </button>
@@ -147,8 +147,8 @@ export default function ConsentModal({ trigger, onAccept, onCancel }: ConsentMod
               disabled={!accepted}
               className={`flex-1 py-3 px-4 rounded-xl font-semibold transition-all flex items-center justify-center gap-2 ${
                 accepted
-                  ? 'bg-gradient-to-r from-primary-600 to-secondary-600 text-white hover:from-primary-700 hover:to-secondary-700 shadow-lg hover:shadow-xl'
-                  : 'bg-gray-200 dark:bg-gray-700 text-gray-400 cursor-not-allowed'
+                  ? 'bg-s-panel text-s-text'
+                  : 'bg-s-raised text-s-muted cursor-not-allowed'
               }`}
             >
               {accepted ? (

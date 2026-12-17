@@ -589,15 +589,15 @@ export default NFTMinter;`
   };
 
   return (
-    <div className="h-screen flex flex-col bg-gray-50 dark:bg-gray-900">
+    <div className="h-screen flex flex-col bg-s-raised">
       {/* Header */}
-      <header className="flex-none bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 px-6 py-4">
+      <header className="flex-none bg-s-panel border-b border-s-line px-6 py-4">
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-xl font-bold text-gray-900 dark:text-white">
+            <h1 className="text-[28px] tracking-tight font-semibold text-s-text">
               NFT Minter Tutorial
             </h1>
-            <p className="text-sm text-gray-600 dark:text-gray-400">
+            <p className="text-sm text-s-muted">
               Learn how to create and mint ERC-721 NFTs
             </p>
           </div>
@@ -607,8 +607,8 @@ export default NFTMinter;`
                 onClick={() => setViewMode('tutorial')}
                 className={`flex items-center gap-2 px-4 py-2 rounded-lg font-medium transition-colors ${
                   viewMode === 'tutorial'
-                    ? 'bg-primary-100 dark:bg-primary-900 text-primary-700 dark:text-primary-300'
-                    : 'text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700'
+                    ? 'bg-s-accent-soft text-s-accent'
+                    : 'text-s-muted hover:bg-s-raised'
                 }`}
               >
                 <Code2 className="w-4 h-4" />
@@ -618,15 +618,15 @@ export default NFTMinter;`
                 onClick={() => setViewMode('challenge')}
                 className={`flex items-center gap-2 px-4 py-2 rounded-lg font-medium transition-colors ${
                   viewMode === 'challenge'
-                    ? 'bg-primary-100 dark:bg-primary-900 text-primary-700 dark:text-primary-300'
-                    : 'text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700'
+                    ? 'bg-s-accent-soft text-s-accent'
+                    : 'text-s-muted hover:bg-s-raised'
                 }`}
               >
                 <Zap className="w-4 h-4" />
                 Challenge
               </button>
             </div>
-            <span className="px-3 py-1 bg-blue-100 dark:bg-blue-900 text-blue-700 dark:text-blue-300 text-sm font-medium rounded-full">
+            <span className="px-3 py-1 bg-s-accent-soft text-s-accent text-sm font-medium rounded-full">
               Intermediate
             </span>
           </div>
@@ -645,7 +645,7 @@ export default NFTMinter;`
         </div>
 
         {/* Right Sidebar */}
-        <div className="w-96 bg-white dark:bg-gray-800 overflow-hidden">
+        <div className="w-96 bg-s-panel overflow-hidden">
           {viewMode === 'tutorial' ? (
             <InteractiveTutorial
               steps={tutorialSteps}

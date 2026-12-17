@@ -928,8 +928,8 @@ async function connectWallet(type: WalletType) {
     <div className="max-w-7xl mx-auto space-y-8">
       {/* Hero Section */}
       <div className="text-center py-8">
-        <h1 className="text-4xl font-bold mb-4">Master Wallet Connection</h1>
-        <p className="text-xl text-gray-600 dark:text-gray-400 max-w-3xl mx-auto">
+        <h1 className="text-[28px] tracking-tight font-semibold mb-4">Master Wallet Connection</h1>
+        <p className="text-xl text-s-muted max-w-3xl mx-auto">
           Learn how to connect Web3 wallets in any framework. This is the first step to building decentralized applications.
           Choose your preferred language and start building!
         </p>
@@ -938,36 +938,36 @@ async function connectWallet(type: WalletType) {
       {/* Live Demo */}
       <div className="card">
         <div className="mb-6">
-          <h2 className="text-2xl font-bold mb-2">Live Demo</h2>
-          <p className="text-gray-600 dark:text-gray-400">
+          <h2 className="text-[20px] tracking-tight font-semibold mb-2">Live Demo</h2>
+          <p className="text-s-muted">
             Try it yourself - connect your wallet and see it in action
           </p>
         </div>
 
         {error && (
-          <div className="mb-6 flex items-start space-x-2 p-4 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg">
-            <AlertCircle className="w-5 h-5 text-red-600 dark:text-red-400 flex-shrink-0 mt-0.5" />
-            <p className="text-sm text-red-800 dark:text-red-200">{error}</p>
+          <div className="mb-6 flex items-start space-x-2 p-4 bg-s-err/10 border border-s-err/30 rounded-lg">
+            <AlertCircle className="w-5 h-5 text-s-err flex-shrink-0 mt-0.5" />
+            <p className="text-sm text-s-text">{error}</p>
           </div>
         )}
 
         <div className="grid gap-6 md:grid-cols-2">
           {/* Connection Card */}
-          <div className="p-6 bg-gray-50 dark:bg-gray-900 rounded-lg">
+          <div className="p-6 bg-s-raised rounded-lg">
             <div className="flex items-center space-x-3 mb-4">
-              <Wallet className="w-6 h-6 text-primary-600" />
+              <Wallet className="w-6 h-6 text-s-accent" />
               <h3 className="text-xl font-semibold">Connection Status</h3>
             </div>
 
             {!isConnected ? (
               <div className="space-y-4">
-                <p className="text-sm text-gray-600 dark:text-gray-400">
+                <p className="text-sm text-s-muted">
                   Click below to connect your MetaMask wallet
                 </p>
                 <button
                   onClick={connectWallet}
                   disabled={isConnecting}
-                  className="w-full px-4 py-3 bg-primary-600 hover:bg-primary-700 disabled:bg-gray-400 text-white rounded-lg font-medium flex items-center justify-center space-x-2"
+                  className="bg-s-accent text-s-accent-ink w-full px-4 py-3 hover:bg-s-accent/90 disabled:bg-s-raised disabled:text-s-faint rounded-lg font-medium flex items-center justify-center space-x-2"
                 >
                   {isConnecting ? (
                     <>
@@ -984,23 +984,23 @@ async function connectWallet(type: WalletType) {
               </div>
             ) : (
               <div className="space-y-4">
-                <div className="flex items-center space-x-2 p-3 bg-green-50 dark:bg-green-900/20 rounded-lg">
-                  <CheckCircle className="w-5 h-5 text-green-600 dark:text-green-400" />
-                  <span className="text-sm font-medium text-green-700 dark:text-green-300">
+                <div className="flex items-center space-x-2 p-3 bg-s-ok/10 rounded-lg">
+                  <CheckCircle className="w-5 h-5 text-s-ok" />
+                  <span className="text-sm font-medium text-s-ok">
                     Wallet Connected
                   </span>
                 </div>
 
                 <div className="space-y-2">
                   <div className="flex items-center justify-between text-sm">
-                    <span className="text-gray-600 dark:text-gray-400">Address</span>
+                    <span className="text-s-muted">Address</span>
                     <button
                       onClick={handleCopyAddress}
-                      className="flex items-center space-x-1 text-primary-600 hover:text-primary-700"
+                      className="flex items-center space-x-1 text-s-accent hover:text-s-accent"
                     >
                       <span className="font-mono">{truncateAddress(address || '')}</span>
                       {copied ? (
-                        <CheckCircle className="w-4 h-4 text-green-500" />
+                        <CheckCircle className="w-4 h-4 text-s-ok" />
                       ) : (
                         <Copy className="w-4 h-4" />
                       )}
@@ -1008,7 +1008,7 @@ async function connectWallet(type: WalletType) {
                   </div>
 
                   <div className="flex items-center justify-between text-sm">
-                    <span className="text-gray-600 dark:text-gray-400">Balance</span>
+                    <span className="text-s-muted">Balance</span>
                     <div className="flex items-center space-x-2">
                       <span className="font-semibold">
                         {balance ? `${parseFloat(balance).toFixed(4)} ETH` : '...'
@@ -1017,7 +1017,7 @@ async function connectWallet(type: WalletType) {
                       <button
                         onClick={() => fetchBalance()}
                         disabled={isFetchingBalance}
-                        className="p-1 hover:bg-gray-200 dark:hover:bg-gray-700 rounded"
+                        className="p-1 hover:bg-s-raised rounded"
                       >
                         <RefreshCw className={`w-4 h-4 ${isFetchingBalance ? 'animate-spin' : ''}`} />
                       </button>
@@ -1025,14 +1025,14 @@ async function connectWallet(type: WalletType) {
                   </div>
 
                   <div className="flex items-center justify-between text-sm">
-                    <span className="text-gray-600 dark:text-gray-400">Network</span>
+                    <span className="text-s-muted">Network</span>
                     <span className="font-semibold">{currentNetwork?.name || 'Unknown'}</span>
                   </div>
                 </div>
 
                 <button
                   onClick={disconnect}
-                  className="w-full px-4 py-2 bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 text-gray-900 dark:text-white rounded-lg font-medium"
+                  className="w-full px-4 py-2 bg-s-raised hover:bg-s-line text-s-text rounded-lg font-medium"
                 >
                   Disconnect
                 </button>
@@ -1041,7 +1041,7 @@ async function connectWallet(type: WalletType) {
           </div>
 
           {/* Networks Card */}
-          <div className="p-6 bg-gray-50 dark:bg-gray-900 rounded-lg">
+          <div className="p-6 bg-s-raised rounded-lg">
             <h3 className="text-xl font-semibold mb-4">Available Networks</h3>
             
             <div className="space-y-3">
@@ -1052,19 +1052,19 @@ async function connectWallet(type: WalletType) {
                   disabled={!isConnected}
                   className={`w-full p-4 rounded-lg border-2 transition-colors text-left ${
                     chainId === network.chainId
-                      ? 'border-primary-500 bg-primary-50 dark:bg-primary-900/20'
-                      : 'border-gray-200 dark:border-gray-700 hover:border-gray-300 dark:hover:border-gray-600'
+                      ? 'border-s-accent bg-s-accent-soft'
+                      : 'border-s-line hover:border-s-line-strong'
                   } disabled:opacity-50 disabled:cursor-not-allowed`}
                 >
                   <div className="flex items-center justify-between">
                     <div>
                       <div className="font-semibold">{network.name}</div>
-                      <div className="text-sm text-gray-600 dark:text-gray-400">
+                      <div className="text-sm text-s-muted">
                         {network.nativeCurrency.symbol} • Chain ID: {network.chainId}
                       </div>
                     </div>
                     {chainId === network.chainId && (
-                      <CheckCircle className="w-5 h-5 text-primary-600" />
+                      <CheckCircle className="w-5 h-5 text-s-accent" />
                     )}
                   </div>
                 </button>
@@ -1072,7 +1072,7 @@ async function connectWallet(type: WalletType) {
             </div>
 
             {!isConnected && (
-              <p className="mt-4 text-sm text-center text-gray-500">
+              <p className="mt-4 text-sm text-center text-s-muted">
                 Connect your wallet to switch networks
               </p>
             )}
@@ -1095,7 +1095,7 @@ async function connectWallet(type: WalletType) {
         <div className="card">
           <div className="text-3xl mb-3">🔐</div>
           <h3 className="font-semibold mb-2">Security First</h3>
-          <p className="text-sm text-gray-600 dark:text-gray-400">
+          <p className="text-sm text-s-muted">
             Never request or store private keys. Wallets handle signing internally, keeping users safe.
           </p>
         </div>
@@ -1103,7 +1103,7 @@ async function connectWallet(type: WalletType) {
         <div className="card">
           <div className="text-3xl mb-3">⚡</div>
           <h3 className="font-semibold mb-2">User Experience</h3>
-          <p className="text-sm text-gray-600 dark:text-gray-400">
+          <p className="text-sm text-s-muted">
             Always show loading states and handle errors gracefully. Users should know what's happening.
           </p>
         </div>
@@ -1111,16 +1111,16 @@ async function connectWallet(type: WalletType) {
         <div className="card">
           <div className="text-3xl mb-3">🌐</div>
           <h3 className="font-semibold mb-2">Multi-Network</h3>
-          <p className="text-sm text-gray-600 dark:text-gray-400">
+          <p className="text-sm text-s-muted">
             Design for multiple networks from day one. Users expect to switch between mainnet and testnets.
           </p>
         </div>
       </div>
 
       {/* Next Steps */}
-      <div className="card bg-gradient-to-r from-blue-50 to-purple-50 dark:from-blue-900/20 dark:to-purple-900/20">
-        <h3 className="text-2xl font-bold mb-4">Ready for More?</h3>
-        <p className="text-gray-700 dark:text-gray-300 mb-6">
+      <div className="bg-s-panel card">
+        <h3 className="text-[16px] font-semibold mb-4">Ready for More?</h3>
+        <p className="text-s-muted mb-6">
           Now that you know how to connect wallets, you're ready to interact with smart contracts, send transactions, and build real dApps!
         </p>
         <div className="flex flex-wrap gap-3">

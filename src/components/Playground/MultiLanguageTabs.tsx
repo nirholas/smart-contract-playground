@@ -4,6 +4,7 @@
  * 💫 Speak every language, build every dream
  */
 
+import { defineStudioThemes, studioTheme } from '@/studio/monacoTheme';
 import { useState } from 'react';
 import Editor from '@monaco-editor/react';
 import { Copy, CheckCircle } from 'lucide-react';
@@ -64,9 +65,9 @@ export default function MultiLanguageTabs({
   };
 
   return (
-    <div className="flex flex-col h-full bg-white dark:bg-gray-900 rounded-lg border border-gray-200 dark:border-gray-700 overflow-hidden">
+    <div className="flex flex-col h-full bg-s-panel rounded-lg border border-s-line overflow-hidden">
       {/* Tab Headers */}
-      <div className="flex items-center justify-between bg-gray-50 dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 px-2">
+      <div className="flex items-center justify-between bg-s-raised border-b border-s-line px-2">
         <div className="flex items-center overflow-x-auto">
           {tabs.map((tab) => (
             <button
@@ -76,15 +77,15 @@ export default function MultiLanguageTabs({
                 flex items-center gap-2 px-4 py-3 text-sm font-medium whitespace-nowrap
                 transition-colors relative
                 ${activeTab === tab.id
-                  ? 'text-primary-600 dark:text-primary-400'
-                  : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200'
+                  ? 'text-s-accent'
+                  : 'text-s-muted hover:text-s-text'
                 }
               `}
             >
               {tab.icon || <span className="text-lg">{getLanguageIcon(tab.language)}</span>}
               <span>{tab.label}</span>
               {activeTab === tab.id && (
-                <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-primary-600 dark:bg-primary-400" />
+                <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-s-accent" />
               )}
             </button>
           ))}
@@ -94,13 +95,13 @@ export default function MultiLanguageTabs({
         {activeTabData && (
           <button
             onClick={() => handleCopy(activeTabData.id, activeTabData.code)}
-            className="flex items-center gap-2 px-3 py-2 text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200 transition-colors"
+            className="flex items-center gap-2 px-3 py-2 text-sm text-s-muted hover:text-s-text transition-colors"
             title="Copy code"
           >
             {copied === activeTabData.id ? (
               <>
-                <CheckCircle className="w-4 h-4 text-green-600" />
-                <span className="text-green-600">Copied!</span>
+                <CheckCircle className="w-4 h-4 text-s-ok" />
+                <span className="text-s-ok">Copied!</span>
               </>
             ) : (
               <>
@@ -124,7 +125,8 @@ export default function MultiLanguageTabs({
                 onCodeChange(activeTabData.id, value);
               }
             }}
-            theme={mode === 'dark' ? 'vs-dark' : 'light'}
+            theme={studioTheme(mode)}
+            beforeMount={defineStudioThemes}
             options={{
               minimap: { enabled: false },
               fontSize: 14,

@@ -160,16 +160,16 @@ export default function LivePreview({
   };
 
   return (
-    <div className="flex flex-col h-full bg-white dark:bg-gray-900 rounded-lg border border-gray-200 dark:border-gray-700 overflow-hidden">
+    <div className="flex flex-col h-full bg-s-panel rounded-lg border border-s-line overflow-hidden">
       {/* Header */}
-      <div className="flex items-center justify-between px-4 py-3 bg-gray-50 dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700">
+      <div className="flex items-center justify-between px-4 py-3 bg-s-raised border-b border-s-line">
         <div className="flex items-center gap-4">
-          <h3 className="text-sm font-medium text-gray-900 dark:text-white">
+          <h3 className="text-[14px] font-medium text-s-text">
             {title}
           </h3>
 
           {/* Viewport Buttons */}
-          <div className="flex items-center gap-1 px-2 py-1 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-lg">
+          <div className="flex items-center gap-1 px-2 py-1 bg-s-panel border border-s-line rounded-lg">
             {(Object.keys(viewportSizes) as ViewportSize[]).map((size) => (
               <button
                 key={size}
@@ -177,8 +177,8 @@ export default function LivePreview({
                 className={`
                   p-1.5 rounded transition-colors
                   ${viewport === size
-                    ? 'bg-primary-100 dark:bg-primary-900 text-primary-600 dark:text-primary-400'
-                    : 'text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800'
+                    ? 'bg-s-accent-soft text-s-accent'
+                    : 'text-s-muted hover:bg-s-raised'
                   }
                 `}
                 title={viewportSizes[size].label}
@@ -194,7 +194,7 @@ export default function LivePreview({
           <button
             onClick={handleRefresh}
             disabled={isRefreshing}
-            className="p-2 text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors disabled:opacity-50"
+            className="p-2 text-s-muted hover:bg-s-raised rounded-lg transition-colors disabled:opacity-50"
             title="Refresh preview"
           >
             <RefreshCw className={`w-4 h-4 ${isRefreshing ? 'animate-spin' : ''}`} />
@@ -203,7 +203,7 @@ export default function LivePreview({
           {allowFullscreen && (
             <button
               onClick={handleOpenInNewTab}
-              className="p-2 text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors"
+              className="p-2 text-s-muted hover:bg-s-raised rounded-lg transition-colors"
               title="Open in new tab"
             >
               <ExternalLink className="w-4 h-4" />
@@ -213,9 +213,9 @@ export default function LivePreview({
       </div>
 
       {/* Preview Area */}
-      <div className="flex-1 bg-gray-100 dark:bg-gray-950 flex items-center justify-center overflow-auto">
+      <div className="flex-1 bg-s-raised flex items-center justify-center overflow-auto">
         {error ? (
-          <div className="flex items-center gap-3 px-4 py-3 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg text-red-800 dark:text-red-200">
+          <div className="flex items-center gap-3 px-4 py-3 bg-s-err/10 border border-s-err/30 rounded-lg text-s-err">
             <AlertCircle className="w-5 h-5 flex-shrink-0" />
             <div>
               <p className="font-medium">Preview Error</p>
@@ -224,7 +224,7 @@ export default function LivePreview({
           </div>
         ) : (
           <div
-            className="bg-white shadow-lg transition-all duration-300 h-full"
+            className="bg-s-panel transition-all duration-300 h-full"
             style={{
               width: viewportSizes[viewport].width,
               maxWidth: '100%'

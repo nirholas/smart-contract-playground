@@ -158,25 +158,25 @@ export default function ShareModal({ isOpen, onClose, projectData, onShare }: Sh
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       {/* Backdrop */}
       <div 
-        className="absolute inset-0 bg-black/50 backdrop-blur-sm"
+        className="absolute inset-0 bg-black/50"
         onClick={onClose}
       />
 
       {/* Modal */}
-      <div className="relative w-full max-w-lg bg-white dark:bg-gray-800 rounded-2xl shadow-2xl overflow-hidden">
+      <div className="relative w-full max-w-lg bg-s-panel rounded-xl overflow-hidden">
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-gray-200 dark:border-gray-700">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-s-line">
           <div className="flex items-center gap-3">
-            <div className="p-2 bg-purple-100 dark:bg-purple-900/30 rounded-lg">
-              <Share2 className="w-5 h-5 text-purple-600 dark:text-purple-400" />
+            <div className="p-2 bg-s-accent-soft rounded-lg">
+              <Share2 className="w-5 h-5 text-s-accent" />
             </div>
-            <h2 className="text-xl font-bold">
+            <h2 className="text-[17px] font-semibold">
               {step === 'form' ? 'Share Project' : 'Shared Successfully!'}
             </h2>
           </div>
           <button
             onClick={onClose}
-            className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors"
+            className="p-2 hover:bg-s-raised rounded-lg transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
@@ -188,7 +188,7 @@ export default function ShareModal({ isOpen, onClose, projectData, onShare }: Sh
             <div className="space-y-5">
               {/* Error */}
               {error && (
-                <div className="flex items-center gap-2 p-3 bg-red-100 dark:bg-red-900/30 text-red-600 dark:text-red-400 rounded-lg">
+                <div className="flex items-center gap-2 p-3 bg-s-err/10 text-s-err rounded-lg">
                   <AlertCircle className="w-5 h-5 flex-shrink-0" />
                   <span>{error}</span>
                 </div>
@@ -197,7 +197,7 @@ export default function ShareModal({ isOpen, onClose, projectData, onShare }: Sh
               {/* Title */}
               <div>
                 <label className="block text-sm font-medium mb-2">
-                  Title <span className="text-red-500">*</span>
+                  Title <span className="text-s-err">*</span>
                 </label>
                 <input
                   type="text"
@@ -205,7 +205,7 @@ export default function ShareModal({ isOpen, onClose, projectData, onShare }: Sh
                   onChange={(e) => setTitle(e.target.value)}
                   placeholder="My Awesome Project"
                   maxLength={100}
-                  className="w-full px-4 py-3 bg-gray-100 dark:bg-gray-900 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500"
+                  className="w-full px-4 py-3 bg-s-raised rounded-lg focus:outline-none focus:ring-2 focus:ring-s-accent/25"
                 />
               </div>
 
@@ -220,7 +220,7 @@ export default function ShareModal({ isOpen, onClose, projectData, onShare }: Sh
                   placeholder="Describe what your project does..."
                   rows={3}
                   maxLength={500}
-                  className="w-full px-4 py-3 bg-gray-100 dark:bg-gray-900 rounded-lg resize-none focus:outline-none focus:ring-2 focus:ring-purple-500"
+                  className="w-full px-4 py-3 bg-s-raised rounded-lg resize-none focus:outline-none focus:ring-2 focus:ring-s-accent/25"
                 />
               </div>
 
@@ -237,13 +237,13 @@ export default function ShareModal({ isOpen, onClose, projectData, onShare }: Sh
                       className={cn(
                         "flex items-center gap-2 p-3 rounded-lg border-2 transition-colors text-left",
                         category === cat.id
-                          ? "border-purple-500 bg-purple-50 dark:bg-purple-900/20"
-                          : "border-gray-200 dark:border-gray-700 hover:border-gray-300 dark:hover:border-gray-600"
+                          ? "border-s-accent bg-s-accent-soft"
+                          : "border-s-line hover:border-s-line-strong"
                       )}
                     >
                       <cat.icon className={cn(
                         "w-5 h-5",
-                        category === cat.id ? "text-purple-600" : "text-gray-400"
+                        category === cat.id ? "text-s-accent" : "text-s-muted"
                       )} />
                       <div>
                         <div className="font-medium text-sm">{cat.label}</div>
@@ -256,18 +256,18 @@ export default function ShareModal({ isOpen, onClose, projectData, onShare }: Sh
               {/* Tags */}
               <div>
                 <label className="block text-sm font-medium mb-2">
-                  Tags <span className="text-gray-400">(up to 5)</span>
+                  Tags <span className="text-s-muted">(up to 5)</span>
                 </label>
                 <div className="flex flex-wrap gap-2 mb-2">
                   {tags.map((tag) => (
                     <span
                       key={tag}
-                      className="flex items-center gap-1 px-3 py-1 bg-purple-100 dark:bg-purple-900/30 text-purple-600 dark:text-purple-400 rounded-full text-sm"
+                      className="flex items-center gap-1 px-3 py-1 bg-s-accent-soft text-s-accent rounded-full text-sm"
                     >
                       #{tag}
                       <button
                         onClick={() => handleRemoveTag(tag)}
-                        className="p-0.5 hover:bg-purple-200 dark:hover:bg-purple-900/50 rounded-full"
+                        className="p-0.5 hover:bg-s-raised rounded-full"
                       >
                         <X className="w-3 h-3" />
                       </button>
@@ -281,7 +281,7 @@ export default function ShareModal({ isOpen, onClose, projectData, onShare }: Sh
                   onKeyDown={handleAddTag}
                   placeholder="Add tags (press Enter)"
                   disabled={tags.length >= 5}
-                  className="w-full px-4 py-2 bg-gray-100 dark:bg-gray-900 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 disabled:opacity-50"
+                  className="w-full px-4 py-2 bg-s-raised rounded-lg focus:outline-none focus:ring-2 focus:ring-s-accent/25 disabled:opacity-50"
                 />
               </div>
 
@@ -296,17 +296,17 @@ export default function ShareModal({ isOpen, onClose, projectData, onShare }: Sh
                     className={cn(
                       "flex items-center gap-3 w-full p-3 rounded-lg border-2 transition-colors text-left",
                       visibility === 'public'
-                        ? "border-purple-500 bg-purple-50 dark:bg-purple-900/20"
-                        : "border-gray-200 dark:border-gray-700"
+                        ? "border-s-accent bg-s-accent-soft"
+                        : "border-s-line"
                     )}
                   >
                     <Globe className={cn(
                       "w-5 h-5",
-                      visibility === 'public' ? "text-purple-600" : "text-gray-400"
+                      visibility === 'public' ? "text-s-accent" : "text-s-muted"
                     )} />
                     <div>
                       <div className="font-medium text-sm">Public</div>
-                      <div className="text-xs text-gray-500">Anyone can discover and view</div>
+                      <div className="text-xs text-s-muted">Anyone can discover and view</div>
                     </div>
                   </button>
                   <button
@@ -314,17 +314,17 @@ export default function ShareModal({ isOpen, onClose, projectData, onShare }: Sh
                     className={cn(
                       "flex items-center gap-3 w-full p-3 rounded-lg border-2 transition-colors text-left",
                       visibility === 'unlisted'
-                        ? "border-purple-500 bg-purple-50 dark:bg-purple-900/20"
-                        : "border-gray-200 dark:border-gray-700"
+                        ? "border-s-accent bg-s-accent-soft"
+                        : "border-s-line"
                     )}
                   >
                     <LinkIcon className={cn(
                       "w-5 h-5",
-                      visibility === 'unlisted' ? "text-purple-600" : "text-gray-400"
+                      visibility === 'unlisted' ? "text-s-accent" : "text-s-muted"
                     )} />
                     <div>
                       <div className="font-medium text-sm">Unlisted</div>
-                      <div className="text-xs text-gray-500">Only people with link can view</div>
+                      <div className="text-xs text-s-muted">Only people with link can view</div>
                     </div>
                   </button>
                 </div>
@@ -335,10 +335,10 @@ export default function ShareModal({ isOpen, onClose, projectData, onShare }: Sh
                 <label className="block text-sm font-medium mb-2">
                   Files ({projectData.files.length})
                 </label>
-                <div className="bg-gray-100 dark:bg-gray-900 rounded-lg p-3 space-y-1 max-h-32 overflow-y-auto">
+                <div className="bg-s-raised rounded-lg p-3 space-y-1 max-h-32 overflow-y-auto">
                   {projectData.files.map((file, i) => (
                     <div key={i} className="flex items-center gap-2 text-sm">
-                      <Code2 className="w-4 h-4 text-gray-400" />
+                      <Code2 className="w-4 h-4 text-s-faint" />
                       {file.filename}
                     </div>
                   ))}
@@ -348,12 +348,12 @@ export default function ShareModal({ isOpen, onClose, projectData, onShare }: Sh
           ) : (
             <div className="text-center">
               {/* Success illustration */}
-              <div className="w-20 h-20 mx-auto mb-6 bg-green-100 dark:bg-green-900/30 rounded-full flex items-center justify-center">
-                <Check className="w-10 h-10 text-green-500" />
+              <div className="w-20 h-20 mx-auto mb-6 bg-s-ok/10 rounded-full flex items-center justify-center">
+                <Check className="w-10 h-10 text-s-ok" />
               </div>
 
               <h3 className="text-lg font-semibold mb-2">Your project is live!</h3>
-              <p className="text-gray-500 mb-6">Share it with the world</p>
+              <p className="text-s-muted mb-6">Share it with the world</p>
 
               {/* Share URL */}
               <div className="mb-4">
@@ -365,11 +365,11 @@ export default function ShareModal({ isOpen, onClose, projectData, onShare }: Sh
                     type="text"
                     value={shareUrl}
                     readOnly
-                    className="flex-1 px-4 py-2 bg-gray-100 dark:bg-gray-900 rounded-lg text-sm"
+                    className="flex-1 px-4 py-2 bg-s-raised rounded-lg text-sm"
                   />
                   <button
                     onClick={() => handleCopy('url')}
-                    className="px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition-colors"
+                    className="bg-s-accent text-s-accent-ink px-4 py-2 rounded-lg hover:bg-s-accent/90 transition-colors"
                   >
                     {copied === 'url' ? <Check className="w-5 h-5" /> : <Copy className="w-5 h-5" />}
                   </button>
@@ -386,11 +386,11 @@ export default function ShareModal({ isOpen, onClose, projectData, onShare }: Sh
                     type="text"
                     value={embedCode}
                     readOnly
-                    className="flex-1 px-4 py-2 bg-gray-100 dark:bg-gray-900 rounded-lg text-sm font-mono text-xs"
+                    className="flex-1 px-4 py-2 bg-s-raised rounded-lg text-sm font-mono text-xs"
                   />
                   <button
                     onClick={() => handleCopy('embed')}
-                    className="px-4 py-2 bg-gray-200 dark:bg-gray-700 rounded-lg hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors"
+                    className="px-4 py-2 bg-s-raised rounded-lg hover:bg-s-line transition-colors"
                   >
                     {copied === 'embed' ? <Check className="w-5 h-5" /> : <Copy className="w-5 h-5" />}
                   </button>
@@ -403,7 +403,7 @@ export default function ShareModal({ isOpen, onClose, projectData, onShare }: Sh
                   href={`https://twitter.com/intent/tweet?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(`Check out my project "${title}" on Smart Contract Playground!`)}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-2 px-4 py-2 bg-[#1DA1F2] text-white rounded-lg hover:opacity-90 transition-opacity"
+                  className="flex items-center gap-2 px-4 py-2 bg-[#1DA1F2] text-s-text rounded-lg hover:opacity-90 transition-opacity"
                 >
                   <Twitter className="w-4 h-4" />
                   Tweet
@@ -412,7 +412,7 @@ export default function ShareModal({ isOpen, onClose, projectData, onShare }: Sh
                   href={shareUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-2 px-4 py-2 bg-gray-200 dark:bg-gray-700 rounded-lg hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors"
+                  className="flex items-center gap-2 px-4 py-2 bg-s-raised rounded-lg hover:bg-s-line transition-colors"
                 >
                   <ExternalLink className="w-4 h-4" />
                   View
@@ -424,17 +424,17 @@ export default function ShareModal({ isOpen, onClose, projectData, onShare }: Sh
 
         {/* Footer */}
         {step === 'form' && (
-          <div className="flex items-center justify-between px-6 py-4 border-t border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900/50">
+          <div className="flex items-center justify-between px-6 py-4 border-t border-s-line bg-s-raised">
             <button
               onClick={onClose}
-              className="px-4 py-2 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 rounded-lg transition-colors"
+              className="px-4 py-2 text-s-muted hover:bg-s-raised rounded-lg transition-colors"
             >
               Cancel
             </button>
             <button
               onClick={handleShare}
               disabled={sharing || !title.trim()}
-              className="flex items-center gap-2 px-6 py-2 bg-gradient-to-r from-purple-600 to-pink-600 text-white rounded-lg font-medium disabled:opacity-50 hover:opacity-90 transition-opacity"
+              className="bg-s-accent text-s-accent-ink flex items-center gap-2 px-6 py-2 rounded-lg font-medium disabled:opacity-50 hover:opacity-90 transition-opacity"
             >
               {sharing ? (
                 <Loader2 className="w-4 h-4 animate-spin" />

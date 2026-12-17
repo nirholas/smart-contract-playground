@@ -14,10 +14,10 @@ export default function TutorialPage() {
   const isFallback = !tutorialId || tutorial.id !== tutorialId;
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
+    <div className="min-h-screen bg-s-bg">
       {isFallback && (
         <div className="container pt-6">
-          <div className="mb-4 rounded-lg border border-amber-200 bg-amber-50 text-amber-900 px-4 py-3 text-sm dark:border-amber-700 dark:bg-amber-900/40 dark:text-amber-100">
+          <div className="mb-4 rounded-lg border border-s-warn/30 bg-s-warn/10 text-s-warn px-4 py-3 text-sm">
             Requested tutorial was not found; showing the first available tutorial instead.
           </div>
         </div>

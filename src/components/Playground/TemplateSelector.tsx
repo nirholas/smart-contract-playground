@@ -243,15 +243,15 @@ export default function TemplateSelector({
   return (
     <div className={`flex flex-col h-full ${className}`}>
       {/* Search Bar */}
-      <div className="p-3 border-b border-gray-200 dark:border-gray-700">
+      <div className="p-3 border-b border-s-line">
         <div className="relative">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-s-faint" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search templates..."
-            className="w-full pl-9 pr-4 py-2 text-sm rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+            className="w-full pl-9 pr-4 py-2 text-sm rounded-lg border border-s-line bg-s-panel focus:ring-2 focus:ring-s-accent/25 focus:border-transparent"
           />
         </div>
 
@@ -259,7 +259,7 @@ export default function TemplateSelector({
         <div className="flex items-center justify-between mt-2">
           <button
             onClick={() => setShowFilters(!showFilters)}
-            className="flex items-center gap-1 text-xs text-gray-600 dark:text-gray-400 hover:text-primary-600"
+            className="flex items-center gap-1 text-xs text-s-muted hover:text-s-accent"
           >
             <Filter className="w-3 h-3" />
             Filters
@@ -276,8 +276,8 @@ export default function TemplateSelector({
               }}
               className={`p-1.5 rounded ${
                 viewMode === 'grid'
-                  ? 'bg-primary-100 dark:bg-primary-900/30 text-primary-600'
-                  : 'text-gray-400 hover:text-gray-600'
+                  ? 'bg-s-accent-soft text-s-accent'
+                  : 'text-s-muted hover:text-s-text'
               }`}
               title="Grid view"
             >
@@ -290,8 +290,8 @@ export default function TemplateSelector({
               }}
               className={`p-1.5 rounded ${
                 viewMode === 'list'
-                  ? 'bg-primary-100 dark:bg-primary-900/30 text-primary-600'
-                  : 'text-gray-400 hover:text-gray-600'
+                  ? 'bg-s-accent-soft text-s-accent'
+                  : 'text-s-muted hover:text-s-text'
               }`}
               title="List view"
             >
@@ -407,9 +407,9 @@ export default function TemplateSelector({
         {/* No results */}
         {filteredTemplates.length === 0 && (
           <div className="p-8 text-center">
-            <FileCode className="w-12 h-12 mx-auto mb-3 text-gray-400" />
-            <p className="text-gray-600 dark:text-gray-400">No templates found</p>
-            <p className="text-sm text-gray-500 mt-1">Try adjusting your search or filters</p>
+            <FileCode className="w-12 h-12 mx-auto mb-3 text-s-faint" />
+            <p className="text-s-muted">No templates found</p>
+            <p className="text-sm text-s-muted mt-1">Try adjusting your search or filters</p>
           </div>
         )}
       </div>
@@ -435,8 +435,8 @@ function FilterChip({ label, isActive, onClick, count, colorClass }: FilterChipP
       className={`
         px-2 py-1 text-xs rounded-full transition-colors
         ${isActive
-          ? 'bg-primary-100 dark:bg-primary-900/30 text-primary-700 dark:text-primary-300 font-medium'
-          : colorClass || 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-700'
+          ? 'bg-s-accent-soft text-s-accent font-medium'
+          : colorClass || 'bg-s-raised text-s-muted hover:bg-s-line'
         }
       `}
     >
@@ -482,21 +482,21 @@ function TemplateSection({
   };
 
   return (
-    <div className="border-b border-gray-200 dark:border-gray-700 last:border-b-0">
+    <div className="border-b border-s-line last:border-b-0">
       {/* Section header */}
       <button
         onClick={handleToggle}
-        className="w-full flex items-center justify-between p-3 hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors"
+        className="w-full flex items-center justify-between p-3 hover:bg-s-raised transition-colors"
       >
-        <span className="font-medium text-sm text-gray-900 dark:text-gray-100">
+        <span className="font-medium text-sm text-s-text">
           {title}
         </span>
         <div className="flex items-center gap-2">
-          <span className="text-xs text-gray-500">{templates.length}</span>
+          <span className="text-xs text-s-muted">{templates.length}</span>
           {isExpanded ? (
-            <ChevronDown className="w-4 h-4 text-gray-400" />
+            <ChevronDown className="w-4 h-4 text-s-faint" />
           ) : (
-            <ChevronRight className="w-4 h-4 text-gray-400" />
+            <ChevronRight className="w-4 h-4 text-s-faint" />
           )}
         </div>
       </button>
@@ -556,8 +556,8 @@ function TemplateCard({
         className={`
           flex items-center gap-3 p-2 rounded-lg cursor-pointer transition-colors
           ${isSelected
-            ? 'bg-primary-50 dark:bg-primary-900/20 border border-primary-500'
-            : 'hover:bg-gray-50 dark:hover:bg-gray-800 border border-transparent'
+            ? 'bg-s-accent-soft border border-s-accent'
+            : 'hover:bg-s-raised border border-transparent'
           }
         `}
       >
@@ -565,7 +565,7 @@ function TemplateCard({
           <div className="flex items-center gap-2">
             <span className="font-medium text-sm truncate">{template.name}</span>
           </div>
-          <p className="text-xs text-gray-500 truncate">{template.description}</p>
+          <p className="text-xs text-s-muted truncate">{template.description}</p>
         </div>
 
         <span className={`text-xs px-2 py-0.5 rounded ${difficultyInfo.bgClass} ${difficultyInfo.colorClass}`}>
@@ -577,12 +577,12 @@ function TemplateCard({
             e.stopPropagation();
             onToggleFavorite();
           }}
-          className="p-1 hover:bg-gray-200 dark:hover:bg-gray-700 rounded"
+          className="p-1 hover:bg-s-raised rounded"
         >
           {isFavorite ? (
-            <Star className="w-4 h-4 text-yellow-500 fill-yellow-500" />
+            <Star className="w-4 h-4 text-s-warn fill-s-warn" />
           ) : (
-            <StarOff className="w-4 h-4 text-gray-400" />
+            <StarOff className="w-4 h-4 text-s-faint" />
           )}
         </button>
       </div>
@@ -596,8 +596,8 @@ function TemplateCard({
       className={`
         p-3 rounded-lg cursor-pointer transition-all border-2
         ${isSelected
-          ? 'border-primary-500 bg-primary-50 dark:bg-primary-900/20 shadow-md'
-          : 'border-gray-200 dark:border-gray-700 hover:border-primary-300 dark:hover:border-primary-700 hover:shadow-sm'
+          ? 'border-s-accent bg-s-accent-soft'
+          : 'border-s-line hover:border-s-accent/30'
         }
       `}
     >
@@ -605,7 +605,7 @@ function TemplateCard({
       <div className="flex items-start justify-between mb-2">
         <div className="flex items-center gap-2">
           <span className="text-lg">{getCategoryInfo(template.category).icon}</span>
-          <h4 className="font-medium text-sm text-gray-900 dark:text-gray-100 line-clamp-1">
+          <h4 className="font-medium text-[14px] text-s-text line-clamp-1">
             {template.name}
           </h4>
         </div>
@@ -615,18 +615,18 @@ function TemplateCard({
             e.stopPropagation();
             onToggleFavorite();
           }}
-          className="p-1 hover:bg-gray-200 dark:hover:bg-gray-700 rounded -mr-1 -mt-1"
+          className="p-1 hover:bg-s-raised rounded -mr-1 -mt-1"
         >
           {isFavorite ? (
-            <Star className="w-4 h-4 text-yellow-500 fill-yellow-500" />
+            <Star className="w-4 h-4 text-s-warn fill-s-warn" />
           ) : (
-            <StarOff className="w-4 h-4 text-gray-400" />
+            <StarOff className="w-4 h-4 text-s-faint" />
           )}
         </button>
       </div>
 
       {/* Description */}
-      <p className="text-xs text-gray-600 dark:text-gray-400 line-clamp-2 mb-3">
+      <p className="text-xs text-s-muted line-clamp-2 mb-3">
         {template.description}
       </p>
 
@@ -640,7 +640,7 @@ function TemplateCard({
 
         {/* Chain/Blockchain badge */}
         <div className="flex items-center gap-0.5">
-          <span className="text-xs px-1.5 py-0.5 rounded bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300">
+          <span className="text-xs px-1.5 py-0.5 rounded bg-s-accent-soft text-s-accent">
             {template.blockchain}
           </span>
         </div>
@@ -652,7 +652,7 @@ function TemplateCard({
           {template.examplePrompts.slice(0, 2).map((prompt, idx) => (
             <span
               key={idx}
-              className="text-[10px] px-1.5 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 truncate max-w-[120px]"
+              className="text-[10px] px-1.5 py-0.5 rounded bg-s-raised text-s-muted truncate max-w-[120px]"
               title={prompt}
             >
               {prompt.substring(0, 20)}...

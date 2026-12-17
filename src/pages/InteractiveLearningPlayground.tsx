@@ -370,20 +370,20 @@ contract SimpleWallet {
           showContractTemplates={true}
         />
       )}
-      <div className="h-screen flex flex-col bg-gray-50 dark:bg-gray-900">
+      <div className="h-screen flex flex-col bg-s-raised">
       {/* Header */}
-      <header className="flex-none bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 px-6 py-4">
+      <header className="flex-none bg-s-panel border-b border-s-line px-6 py-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-4">
             <Link
               to="/"
-              className="flex items-center gap-2 text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors"
+              className="flex items-center gap-2 text-s-muted hover:text-s-text transition-colors"
             >
               <ArrowLeft className="w-5 h-5" />
               <span>Back</span>
             </Link>
-            <div className="h-6 w-px bg-gray-300 dark:bg-gray-600" />
-            <h1 className="text-xl font-bold text-gray-900 dark:text-white">
+            <div className="h-6 w-px bg-s-line-strong" />
+            <h1 className="text-[28px] tracking-tight font-semibold text-s-text">
               Interactive Learning Playground
             </h1>
           </div>
@@ -393,8 +393,8 @@ contract SimpleWallet {
               onClick={() => setViewMode('tutorial')}
               className={`flex items-center gap-2 px-4 py-2 rounded-lg font-medium transition-colors ${
                 viewMode === 'tutorial'
-                  ? 'bg-primary-100 dark:bg-primary-900 text-primary-700 dark:text-primary-300'
-                  : 'text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700'
+                  ? 'bg-s-accent-soft text-s-accent'
+                  : 'text-s-muted hover:bg-s-raised'
               }`}
             >
               <BookOpen className="w-4 h-4" />
@@ -404,8 +404,8 @@ contract SimpleWallet {
               onClick={() => setViewMode('challenge')}
               className={`flex items-center gap-2 px-4 py-2 rounded-lg font-medium transition-colors ${
                 viewMode === 'challenge'
-                  ? 'bg-primary-100 dark:bg-primary-900 text-primary-700 dark:text-primary-300'
-                  : 'text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700'
+                  ? 'bg-s-accent-soft text-s-accent'
+                  : 'text-s-muted hover:bg-s-raised'
               }`}
             >
               <Zap className="w-4 h-4" />
@@ -415,19 +415,19 @@ contract SimpleWallet {
               onClick={() => setViewMode('freeform')}
               className={`flex items-center gap-2 px-4 py-2 rounded-lg font-medium transition-colors ${
                 viewMode === 'freeform'
-                  ? 'bg-primary-100 dark:bg-primary-900 text-primary-700 dark:text-primary-300'
-                  : 'text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700'
+                  ? 'bg-s-accent-soft text-s-accent'
+                  : 'text-s-muted hover:bg-s-raised'
               }`}
             >
               <Code2 className="w-4 h-4" />
               Freeform
             </button>
 
-            <div className="h-6 w-px bg-gray-300 dark:bg-gray-600 mx-2" />
+            <div className="h-6 w-px bg-s-line-strong mx-2" />
 
             <button
               onClick={() => setShowTemplateSelector(true)}
-              className="flex items-center gap-2 px-3 py-2 bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-300 rounded-lg font-medium transition-colors hover:bg-purple-200 dark:hover:bg-purple-900/50"
+              className="flex items-center gap-2 px-3 py-2 bg-s-accent-soft text-s-accent rounded-lg font-medium transition-colors hover:bg-s-raised"
               title={`Load from ${sandboxTemplates.length + contractTemplates.length} templates`}
             >
               <FileCode className="w-4 h-4" />
@@ -436,7 +436,7 @@ contract SimpleWallet {
 
             <button
               onClick={() => setShowSidebar(!showSidebar)}
-              className="p-2 text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors"
+              className="p-2 text-s-muted hover:bg-s-raised rounded-lg transition-colors"
             >
               <Layout className="w-5 h-5" />
             </button>
@@ -449,7 +449,7 @@ contract SimpleWallet {
         <div className="h-full flex">
           {/* Left Sidebar - Levels */}
           {showSidebar && (
-            <div className="w-80 bg-white dark:bg-gray-800 border-r border-gray-200 dark:border-gray-700 overflow-y-auto">
+            <div className="w-80 bg-s-panel border-r border-s-line overflow-y-auto">
               <div className="p-6">
                 <ProgressiveLevels
                   levels={levels}
@@ -492,7 +492,7 @@ contract SimpleWallet {
           </div>
 
           {/* Right Sidebar - Tutorial/Challenge/Annotations */}
-          <div className="w-96 bg-white dark:bg-gray-800 border-l border-gray-200 dark:border-gray-700 overflow-hidden">
+          <div className="w-96 bg-s-panel border-l border-s-line overflow-hidden">
             {viewMode === 'tutorial' && (
               <InteractiveTutorial
                 steps={tutorialSteps}

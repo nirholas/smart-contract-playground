@@ -4,6 +4,7 @@
  * 💫 Making the digital world a better place 🌐
  */
 
+import { defineStudioThemes, studioTheme } from '@/studio/monacoTheme';
 import { useState, useRef, useCallback, useEffect, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import Editor, { type OnMount } from '@monaco-editor/react';
@@ -1292,13 +1293,13 @@ contract ${contractName} {
         className={cn(
           'w-full text-left p-3 rounded-lg border transition-colors focus:outline-none focus-visible:ring-2',
           isError
-            ? 'bg-red-500/10 border-red-500/30 focus-visible:ring-red-400'
-            : 'bg-yellow-500/10 border-yellow-500/30 focus-visible:ring-yellow-400',
-          canReveal && (isError ? 'hover:bg-red-500/20' : 'hover:bg-yellow-500/20'),
+            ? 'bg-s-err/10 border-s-err/30 focus-visible:ring-s-accent'
+            : 'bg-s-warn/10 border-s-warn/30 focus-visible:ring-s-accent',
+          canReveal && (isError ? 'hover:bg-s-err/20' : 'hover:bg-s-warn/20'),
           !canReveal && 'cursor-default'
         )}
       >
-        <div className={cn('flex items-center gap-2', isError ? 'text-red-400' : 'text-yellow-400')}>
+        <div className={cn('flex items-center gap-2', isError ? 'text-s-err' : 'text-s-warn')}>
           {isError ? <XCircle className="w-4 h-4" /> : <AlertTriangle className="w-4 h-4" />}
           <span className="text-xs font-medium">{isError ? 'Error' : 'Warning'}</span>
           {message.file && message.line !== undefined && (
@@ -1307,7 +1308,7 @@ contract ${contractName} {
             </span>
           )}
         </div>
-        <p className={cn('mt-1 text-sm', isError ? 'text-red-300' : 'text-yellow-300')}>{message.message}</p>
+        <p className={cn('mt-1 text-sm', isError ? 'text-s-err' : 'text-s-warn')}>{message.message}</p>
       </button>
     );
   };
@@ -1325,7 +1326,7 @@ contract ${contractName} {
       placeholder={`${param.name || `arg${index}`} (${param.type})`}
       value={inputValue}
       onChange={(e) => onChange(e.target.value)}
-      className="w-full bg-gray-800 border border-gray-600 rounded px-2 py-1.5 text-sm font-mono hover:border-gray-500 focus:border-primary-500 focus:outline-none"
+      className="w-full bg-s-panel border border-s-line rounded px-2 py-1.5 text-sm font-mono hover:border-s-line-strong focus:border-s-accent focus:outline-none"
     />
   );
 
@@ -1333,19 +1334,19 @@ contract ${contractName} {
     <div className="p-4 space-y-4">
       {/* Compiler Version */}
       <div>
-        <label htmlFor="solc-version" className="block text-xs font-medium text-gray-400 mb-2">COMPILER</label>
+        <label htmlFor="solc-version" className="block text-xs font-medium text-s-muted mb-2">COMPILER</label>
         <select
           id="solc-version"
           value={solcVersion}
           onChange={(e) => setSolcVersion(e.target.value)}
-          className="w-full bg-gray-700 border border-gray-600 rounded-lg px-3 py-2 text-sm hover:border-gray-500 focus:border-primary-500 focus:outline-none"
+          className="w-full bg-s-raised border border-s-line rounded-lg px-3 py-2 text-sm hover:border-s-line-strong focus:border-s-accent focus:outline-none"
         >
           <option value="auto">Auto (newest the pragma allows)</option>
           {solcVersions.map((v) => (
             <option key={v} value={v}>{v}</option>
           ))}
         </select>
-        <p className="mt-1.5 text-xs text-gray-500">
+        <p className="mt-1.5 text-xs text-s-muted">
           The official solc compiler runs in your browser. The first compile downloads it (about 8 MB).
         </p>
       </div>
@@ -1355,10 +1356,10 @@ contract ${contractName} {
         onClick={() => void compile()}
         disabled={isCompiling || !activeFile}
         className={cn(
-          "w-full min-w-0 flex items-center justify-center gap-2 px-3 py-3 rounded-lg font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-400",
+          "w-full min-w-0 flex items-center justify-center gap-2 px-3 py-3 rounded-lg font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-s-accent",
           isCompiling
-            ? "bg-gray-600 cursor-not-allowed"
-            : "bg-primary-600 hover:bg-primary-700 active:bg-primary-800"
+            ? "bg-s-raised text-s-muted cursor-not-allowed"
+            : "bg-s-accent text-s-accent-ink hover:bg-s-accent/90 active:bg-s-accent/80"
         )}
       >
         {isCompiling ? (
@@ -1376,13 +1377,13 @@ contract ${contractName} {
 
       {isCompiling && (
         <div className="space-y-2" aria-hidden="true">
-          <div className="h-10 rounded-lg bg-gray-700/60 animate-pulse" />
-          <div className="h-16 rounded-lg bg-gray-700/40 animate-pulse" />
+          <div className="h-10 rounded-lg bg-s-raised animate-pulse" />
+          <div className="h-16 rounded-lg bg-s-raised animate-pulse" />
         </div>
       )}
 
       {!isCompiling && !compilationResult && (
-        <p className="text-xs text-gray-500">
+        <p className="text-xs text-s-muted">
           Press Compile or Ctrl+S (Cmd+S on Mac). Errors are underlined in the editor; click one here to jump to it.
         </p>
       )}
@@ -1393,8 +1394,8 @@ contract ${contractName} {
           <div className={cn(
             "flex items-center gap-2 p-3 rounded-lg",
             compilationResult.success
-              ? "bg-green-500/20 text-green-400"
-              : "bg-red-500/20 text-red-400"
+              ? "bg-s-ok/10 text-s-ok"
+              : "bg-s-err/10 text-s-err"
           )}>
             {compilationResult.success ? (
               <CheckCircle className="w-5 h-5" />
@@ -1415,7 +1416,7 @@ contract ${contractName} {
           {compiledContracts.map((contract) => {
             const runtimeBytes = byteLength(contract.deployedBytecode);
             return (
-              <div key={contract.name} className="p-3 bg-gray-700/50 rounded-lg">
+              <div key={contract.name} className="p-3 bg-s-raised rounded-lg">
                 <p className="font-medium break-all mb-2">{contract.name}</p>
                 <div className="flex items-center gap-2 mb-2">
                   <div className="flex items-center gap-2">
@@ -1424,7 +1425,7 @@ contract ${contractName} {
                         void navigator.clipboard.writeText(JSON.stringify(contract.abi, null, 2));
                         log('info', `Copied the ${contract.name} ABI`);
                       }}
-                      className="text-xs px-2 py-1 bg-gray-600 hover:bg-gray-500 active:bg-gray-400 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-400"
+                      className="text-xs px-2 py-1 bg-s-panel border border-s-line hover:bg-s-line active:bg-s-line rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-s-accent"
                     >
                       Copy ABI
                     </button>
@@ -1434,14 +1435,14 @@ contract ${contractName} {
                           void navigator.clipboard.writeText(contract.bytecode);
                           log('info', `Copied the ${contract.name} bytecode`);
                         }}
-                        className="text-xs px-2 py-1 bg-gray-600 hover:bg-gray-500 active:bg-gray-400 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-400"
+                        className="text-xs px-2 py-1 bg-s-panel border border-s-line hover:bg-s-line active:bg-s-line rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-s-accent"
                       >
                         Copy Bytecode
                       </button>
                     )}
                   </div>
                 </div>
-                <div className="text-xs text-gray-400 space-y-1">
+                <div className="text-xs text-s-muted space-y-1">
                   {isDeployable(contract) ? (
                     <>
                       <p>Runtime size: {runtimeBytes.toLocaleString()} bytes</p>
@@ -1449,7 +1450,7 @@ contract ${contractName} {
                         <p>Deploy gas estimate: {Number(contract.gasEstimates.creation.totalCost).toLocaleString()}</p>
                       )}
                       {runtimeBytes > MAX_RUNTIME_BYTES && (
-                        <p className="text-yellow-400">
+                        <p className="text-s-warn">
                           Over the 24,576 byte limit (EIP-170). Networks will refuse to deploy it.
                         </p>
                       )}
@@ -1466,7 +1467,7 @@ contract ${contractName} {
           {compilationResult.success && deployableContracts.length > 0 && (
             <button
               onClick={() => setActivePanel('deploy')}
-              className="w-full flex items-center justify-center gap-2 py-2 rounded-lg text-sm font-medium bg-orange-600/20 text-orange-300 border border-orange-600/30 hover:bg-orange-600/30 active:bg-orange-600/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-400"
+              className="w-full flex items-center justify-center gap-2 py-2 rounded-lg text-sm font-medium bg-s-warn/10 text-s-warn border border-s-warn/30 hover:bg-s-warn/20 active:bg-s-warn/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-s-accent"
             >
               <Rocket className="w-4 h-4" />
               Go to Deploy
@@ -1481,42 +1482,42 @@ contract ${contractName} {
     <div className="p-4 space-y-4">
       {/* Environment */}
       <div>
-        <label htmlFor="deploy-env" className="block text-xs font-medium text-gray-400 mb-2">ENVIRONMENT</label>
+        <label htmlFor="deploy-env" className="block text-xs font-medium text-s-muted mb-2">ENVIRONMENT</label>
         <select
           id="deploy-env"
           value={environment}
           onChange={(e) => selectEnvironment(e.target.value === 'injected' ? 'injected' : 'vm')}
-          className="w-full bg-gray-700 border border-gray-600 rounded-lg px-3 py-2 text-sm hover:border-gray-500 focus:border-primary-500 focus:outline-none"
+          className="w-full bg-s-raised border border-s-line rounded-lg px-3 py-2 text-sm hover:border-s-line-strong focus:border-s-accent focus:outline-none"
         >
           {ENVIRONMENTS.map(env => (
             <option key={env.id} value={env.id}>{env.name}</option>
           ))}
         </select>
-        <p className="mt-1.5 text-xs text-gray-500">{environmentInfo.description}</p>
+        <p className="mt-1.5 text-xs text-s-muted">{environmentInfo.description}</p>
       </div>
 
       {/* Account */}
       <div>
-        <span className="block text-xs font-medium text-gray-400 mb-2">ACCOUNT</span>
+        <span className="block text-xs font-medium text-s-muted mb-2">ACCOUNT</span>
         {environment === 'vm' ? (
           vmError ? (
-            <div className="p-3 rounded-lg bg-red-500/10 border border-red-500/30 text-sm text-red-300 space-y-2">
+            <div className="p-3 rounded-lg bg-s-err/10 border border-s-err/30 text-sm text-s-err space-y-2">
               <p>{vmError}</p>
               <button
                 onClick={startVm}
-                className="text-xs px-2 py-1 rounded bg-red-500/20 hover:bg-red-500/30 active:bg-red-500/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-400"
+                className="text-xs px-2 py-1 rounded bg-s-err/10 hover:bg-s-err/20 active:bg-s-err/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-s-accent"
               >
                 Try again
               </button>
             </div>
           ) : vmAccounts === null ? (
-            <div className="h-9 rounded-lg bg-gray-700/60 animate-pulse" aria-label="Starting the in-browser EVM" />
+            <div className="h-9 rounded-lg bg-s-raised animate-pulse" aria-label="Starting the in-browser EVM" />
           ) : (
             <select
               aria-label="Account"
               value={selectedAccount}
               onChange={(e) => setSelectedAccount(e.target.value)}
-              className="w-full bg-gray-700 border border-gray-600 rounded-lg px-3 py-2 text-sm font-mono hover:border-gray-500 focus:border-primary-500 focus:outline-none"
+              className="w-full bg-s-raised border border-s-line rounded-lg px-3 py-2 text-sm font-mono hover:border-s-line-strong focus:border-s-accent focus:outline-none"
             >
               {vmAccounts.map(a => (
                 <option key={a.address} value={a.address}>
@@ -1526,22 +1527,22 @@ contract ${contractName} {
             </select>
           )
         ) : wallet ? (
-          <div className="p-3 rounded-lg bg-gray-700/50 text-xs space-y-1">
-            <p className="font-mono text-sm text-gray-200">{shortAddress(wallet.address)}</p>
-            <p className="text-gray-400">{formatEtherShort(wallet.balance)} ETH on {wallet.networkName}</p>
+          <div className="p-3 rounded-lg bg-s-raised text-xs space-y-1">
+            <p className="font-mono text-sm text-s-text">{shortAddress(wallet.address)}</p>
+            <p className="text-s-muted">{formatEtherShort(wallet.balance)} ETH on {wallet.networkName}</p>
             {wallet.chainId === 1n && (
-              <p className="text-yellow-400">This is Ethereum Mainnet. Deploying spends real ETH.</p>
+              <p className="text-s-warn">This is Ethereum Mainnet. Deploying spends real ETH.</p>
             )}
           </div>
         ) : (
           <div className="space-y-2">
             {walletError && (
-              <p className="p-3 rounded-lg bg-red-500/10 border border-red-500/30 text-sm text-red-300">{walletError}</p>
+              <p className="p-3 rounded-lg bg-s-err/10 border border-s-err/30 text-sm text-s-err">{walletError}</p>
             )}
             <button
               onClick={() => void connectWalletFromUi()}
               disabled={isConnectingWallet || !window.ethereum}
-              className="w-full flex items-center justify-center gap-2 py-2 rounded-lg text-sm font-medium bg-primary-600 hover:bg-primary-700 active:bg-primary-800 disabled:opacity-50 disabled:cursor-not-allowed focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-400"
+              className="w-full flex items-center justify-center gap-2 py-2 rounded-lg text-sm font-medium bg-s-accent text-s-accent-ink hover:bg-s-accent/90 active:bg-s-accent/80 disabled:opacity-50 disabled:cursor-not-allowed focus:outline-none focus-visible:ring-2 focus-visible:ring-s-accent"
             >
               {isConnectingWallet ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Wallet className="w-4 h-4" />}
               {isConnectingWallet ? 'Waiting for your wallet...' : 'Connect wallet'}
@@ -1553,23 +1554,23 @@ contract ${contractName} {
       {/* Gas Limit */}
       {environment === 'vm' ? (
         <div>
-          <label htmlFor="gas-limit" className="block text-xs font-medium text-gray-400 mb-2">GAS LIMIT</label>
+          <label htmlFor="gas-limit" className="block text-xs font-medium text-s-muted mb-2">GAS LIMIT</label>
           <input
             id="gas-limit"
             type="text"
             inputMode="numeric"
             value={gasLimit}
             onChange={(e) => setGasLimit(e.target.value)}
-            className="w-full bg-gray-700 border border-gray-600 rounded-lg px-3 py-2 text-sm hover:border-gray-500 focus:border-primary-500 focus:outline-none"
+            className="w-full bg-s-raised border border-s-line rounded-lg px-3 py-2 text-sm hover:border-s-line-strong focus:border-s-accent focus:outline-none"
           />
         </div>
       ) : (
-        <p className="text-xs text-gray-500">Your wallet estimates gas and shows the fee before you confirm.</p>
+        <p className="text-xs text-s-muted">Your wallet estimates gas and shows the fee before you confirm.</p>
       )}
 
       {/* Value */}
       <div>
-        <label htmlFor="tx-value" className="block text-xs font-medium text-gray-400 mb-2">VALUE</label>
+        <label htmlFor="tx-value" className="block text-xs font-medium text-s-muted mb-2">VALUE</label>
         <div className="flex gap-2">
           <input
             id="tx-value"
@@ -1577,31 +1578,31 @@ contract ${contractName} {
             inputMode="decimal"
             value={value}
             onChange={(e) => setValue(e.target.value)}
-            className="flex-1 min-w-0 bg-gray-700 border border-gray-600 rounded-lg px-3 py-2 text-sm hover:border-gray-500 focus:border-primary-500 focus:outline-none"
+            className="flex-1 min-w-0 bg-s-raised border border-s-line rounded-lg px-3 py-2 text-sm hover:border-s-line-strong focus:border-s-accent focus:outline-none"
           />
           <select
             aria-label="Value unit"
             value={valueUnit}
             onChange={(e) => setValueUnit(parseValueUnit(e.target.value, valueUnit))}
-            className="bg-gray-700 border border-gray-600 rounded-lg px-3 py-2 text-sm hover:border-gray-500 focus:border-primary-500 focus:outline-none"
+            className="bg-s-raised border border-s-line rounded-lg px-3 py-2 text-sm hover:border-s-line-strong focus:border-s-accent focus:outline-none"
           >
             <option value="wei">Wei</option>
             <option value="gwei">Gwei</option>
             <option value="ether">Ether</option>
           </select>
         </div>
-        <p className="mt-1.5 text-xs text-gray-500">Ether sent with a deploy or a payable function call.</p>
+        <p className="mt-1.5 text-xs text-s-muted">Ether sent with a deploy or a payable function call.</p>
       </div>
 
       {/* Deploy Contracts */}
       <div>
-        <span className="block text-xs font-medium text-gray-400 mb-2">CONTRACT</span>
+        <span className="block text-xs font-medium text-s-muted mb-2">CONTRACT</span>
         {deployableContracts.length === 0 ? (
-          <div className="text-sm text-gray-400 p-4 bg-gray-700/50 rounded-lg text-center space-y-2">
+          <div className="text-sm text-s-muted p-4 bg-s-raised rounded-lg text-center space-y-2">
             <p>{compilationResult ? 'Nothing deployable in the last compile.' : 'No compiled contracts yet.'}</p>
             <button
               onClick={() => setActivePanel('compile')}
-              className="text-xs px-3 py-1.5 rounded bg-gray-600 hover:bg-gray-500 active:bg-gray-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-400"
+              className="text-xs px-3 py-1.5 rounded bg-s-panel border border-s-line hover:bg-s-line active:bg-s-line focus:outline-none focus-visible:ring-2 focus-visible:ring-s-accent"
             >
               Open Compile
             </button>
@@ -1621,7 +1622,7 @@ contract ${contractName} {
                   <button
                     onClick={() => void deployContract(contract)}
                     disabled={busyAction !== null || !environmentReady && environment === 'vm'}
-                    className="w-full flex items-center justify-between p-3 bg-orange-600 hover:bg-orange-700 active:bg-orange-800 disabled:opacity-60 disabled:cursor-not-allowed rounded-lg transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-300"
+                    className="w-full flex items-center justify-between p-3 bg-s-warn/10 text-s-warn hover:bg-s-warn/20 active:bg-s-warn/20 disabled:opacity-60 disabled:cursor-not-allowed rounded-lg transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-s-accent"
                   >
                     <span className="font-medium">Deploy {contract.name}</span>
                     {busy ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Rocket className="w-4 h-4" />}
@@ -1638,13 +1639,13 @@ contract ${contractName} {
   const renderContractsPanel = () => (
     <div className="p-4 space-y-3">
       {deployedContracts.length === 0 ? (
-        <div className="text-sm text-gray-400 p-8 text-center space-y-3">
+        <div className="text-sm text-s-muted p-8 text-center space-y-3">
           <Box className="w-12 h-12 mx-auto opacity-50" />
           <p>No deployed contracts</p>
-          <p className="text-xs text-gray-500">Compile a contract, then deploy it to call its functions here.</p>
+          <p className="text-xs text-s-muted">Compile a contract, then deploy it to call its functions here.</p>
           <button
             onClick={() => setActivePanel(deployableContracts.length > 0 ? 'deploy' : 'compile')}
-            className="text-xs px-3 py-1.5 rounded bg-gray-600 hover:bg-gray-500 active:bg-gray-400 text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-400"
+            className="text-xs px-3 py-1.5 rounded bg-s-panel border border-s-line hover:bg-s-line active:bg-s-line text-s-text focus:outline-none focus-visible:ring-2 focus-visible:ring-s-accent"
           >
             {deployableContracts.length > 0 ? 'Open Deploy' : 'Open Compile'}
           </button>
@@ -1656,22 +1657,22 @@ contract ${contractName} {
             (item) => item.type === 'receive' || (item.type === 'fallback' && item.stateMutability === 'payable')
           );
           return (
-            <div key={contract.id} className="bg-gray-700/50 rounded-lg overflow-hidden">
+            <div key={contract.id} className="bg-s-raised rounded-lg overflow-hidden">
               {/* Header */}
               <button
                 onClick={() => toggleContractExpanded(contract.id)}
                 aria-expanded={expandedContracts.has(contract.id)}
-                className="w-full flex items-center justify-between p-3 hover:bg-gray-700/70 active:bg-gray-700 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary-400"
+                className="w-full flex items-center justify-between p-3 hover:bg-s-raised active:bg-s-line transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-s-accent"
               >
                 <div className="flex items-center gap-2 min-w-0">
                   {expandedContracts.has(contract.id) ? (
-                    <ChevronDown className="w-4 h-4 text-gray-400 flex-shrink-0" />
+                    <ChevronDown className="w-4 h-4 text-s-faint flex-shrink-0" />
                   ) : (
-                    <ChevronRight className="w-4 h-4 text-gray-400 flex-shrink-0" />
+                    <ChevronRight className="w-4 h-4 text-s-faint flex-shrink-0" />
                   )}
-                  <span className="font-medium text-orange-400 truncate">{contract.name}</span>
+                  <span className="font-medium text-s-warn truncate">{contract.name}</span>
                 </div>
-                <span className="text-xs text-gray-400 flex items-center gap-1 flex-shrink-0">
+                <span className="text-xs text-s-muted flex items-center gap-1 flex-shrink-0">
                   {contract.environment === 'vm' ? <Cpu className="w-3 h-3" /> : <Wallet className="w-3 h-3" />}
                   {contract.networkName}
                 </span>
@@ -1679,15 +1680,15 @@ contract ${contractName} {
 
               {/* Functions */}
               {expandedContracts.has(contract.id) && (
-                <div className="border-t border-gray-600 p-3 space-y-3">
-                  <div className="flex items-center gap-2 text-xs text-gray-400">
+                <div className="border-t border-s-line p-3 space-y-3">
+                  <div className="flex items-center gap-2 text-xs text-s-muted">
                     <span>at</span>
-                    <span className="font-mono bg-gray-800 px-2 py-0.5 rounded truncate">
+                    <span className="font-mono bg-s-panel px-2 py-0.5 rounded truncate">
                       {contract.address}
                     </span>
                     <button
                       onClick={() => void navigator.clipboard.writeText(contract.address)}
-                      className="p-1 hover:bg-gray-600 active:bg-gray-500 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-400"
+                      className="p-1 hover:bg-s-raised active:bg-s-line rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-s-accent"
                       aria-label="Copy address"
                       title="Copy address"
                     >
@@ -1695,7 +1696,7 @@ contract ${contractName} {
                     </button>
                     <button
                       onClick={() => removeDeployedContract(contract.id)}
-                      className="p-1 hover:bg-gray-600 active:bg-gray-500 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-400"
+                      className="p-1 hover:bg-s-raised active:bg-s-line rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-s-accent"
                       aria-label="Remove from list"
                       title="Remove from list"
                     >
@@ -1704,7 +1705,7 @@ contract ${contractName} {
                   </div>
 
                   {functions.length === 0 && !acceptsEther && (
-                    <p className="text-xs text-gray-500">This contract has no public functions.</p>
+                    <p className="text-xs text-s-muted">This contract has no public functions.</p>
                   )}
 
                   {functions.map((func) => {
@@ -1728,10 +1729,10 @@ contract ${contractName} {
                           className={cn(
                             "w-full flex items-center justify-between px-3 py-2 rounded-lg text-sm font-medium transition-colors disabled:opacity-60 disabled:cursor-not-allowed focus:outline-none focus-visible:ring-2",
                             isView
-                              ? "bg-blue-600/20 text-blue-400 hover:bg-blue-600/30 active:bg-blue-600/40 border border-blue-600/30 focus-visible:ring-blue-400"
+                              ? "bg-s-accent-soft text-s-accent hover:bg-s-raised active:bg-s-raised border border-s-accent/30 focus-visible:ring-s-accent"
                               : fragment.payable
-                                ? "bg-red-600/20 text-red-300 hover:bg-red-600/30 active:bg-red-600/40 border border-red-600/30 focus-visible:ring-red-400"
-                                : "bg-orange-600/20 text-orange-400 hover:bg-orange-600/30 active:bg-orange-600/40 border border-orange-600/30 focus-visible:ring-orange-400"
+                                ? "bg-s-err/10 text-s-err hover:bg-s-err/20 active:bg-s-err/20 border border-s-err/30 focus-visible:ring-s-accent"
+                                : "bg-s-warn/10 text-s-warn hover:bg-s-warn/20 active:bg-s-warn/20 border border-s-warn/30 focus-visible:ring-s-accent"
                           )}
                         >
                           <span className="truncate">{func.name}{fragment.payable ? ' (payable)' : ''}</span>
@@ -1751,7 +1752,7 @@ contract ${contractName} {
                     <button
                       onClick={() => void sendEther(contract)}
                       disabled={busyAction !== null}
-                      className="w-full flex items-center justify-between px-3 py-2 rounded-lg text-sm font-medium bg-red-600/20 text-red-300 hover:bg-red-600/30 active:bg-red-600/40 border border-red-600/30 disabled:opacity-60 disabled:cursor-not-allowed focus:outline-none focus-visible:ring-2 focus-visible:ring-red-400"
+                      className="w-full flex items-center justify-between px-3 py-2 rounded-lg text-sm font-medium bg-s-err/10 text-s-err hover:bg-s-err/20 active:bg-s-err/20 border border-s-err/30 disabled:opacity-60 disabled:cursor-not-allowed focus:outline-none focus-visible:ring-2 focus-visible:ring-s-accent"
                       title="Send the VALUE set in the Deploy panel with no calldata"
                     >
                       <span>Send ether (receive)</span>
@@ -1770,34 +1771,34 @@ contract ${contractName} {
   const renderTransactionsPanel = () => (
     <div className="p-4 space-y-2">
       {transactions.length === 0 ? (
-        <div className="text-sm text-gray-400 p-8 text-center space-y-2">
+        <div className="text-sm text-s-muted p-8 text-center space-y-2">
           <Activity className="w-12 h-12 mx-auto opacity-50" />
           <p>No transactions yet</p>
-          <p className="text-xs text-gray-500">Deploys, calls and transactions appear here with their gas and results.</p>
+          <p className="text-xs text-s-muted">Deploys, calls and transactions appear here with their gas and results.</p>
         </div>
       ) : (
         transactions.map(tx => (
-          <div key={tx.id} className="p-3 bg-gray-700/50 rounded-lg">
+          <div key={tx.id} className="p-3 bg-s-raised rounded-lg">
             <div className="flex items-center justify-between mb-2">
               <div className="flex items-center gap-2 min-w-0">
                 {tx.status === 'success' ? (
-                  <CheckCircle className="w-4 h-4 text-green-500 flex-shrink-0" />
+                  <CheckCircle className="w-4 h-4 text-s-ok flex-shrink-0" />
                 ) : (
-                  <XCircle className="w-4 h-4 text-red-500 flex-shrink-0" />
+                  <XCircle className="w-4 h-4 text-s-err flex-shrink-0" />
                 )}
                 <span className="font-medium text-sm truncate">
                   {tx.type === 'deploy' ? 'Deploy' : tx.functionName}
                 </span>
                 {tx.contractName && (
-                  <span className="text-xs text-gray-400 truncate">({tx.contractName})</span>
+                  <span className="text-xs text-s-muted truncate">({tx.contractName})</span>
                 )}
               </div>
-              <span className="text-xs text-gray-400 flex-shrink-0">
+              <span className="text-xs text-s-muted flex-shrink-0">
                 {tx.timestamp.toLocaleTimeString()}
               </span>
             </div>
 
-            <div className="text-xs font-mono text-gray-400 space-y-1">
+            <div className="text-xs font-mono text-s-muted space-y-1">
               <p>{tx.type === 'call' ? 'Call (no transaction)' : 'Transaction'} on {tx.networkName}</p>
               {tx.txHash && <p className="truncate">TX: {tx.txHash}</p>}
               <p className="truncate">From: {tx.from}</p>
@@ -1805,9 +1806,9 @@ contract ${contractName} {
               {tx.value !== '0' && <p>Value: {tx.value}</p>}
               <p>{tx.type === 'call' ? 'Execution gas' : 'Gas used'}: {tx.gasUsed}</p>
               {tx.result !== undefined && tx.result !== '' && (
-                <p className="text-green-400 break-all">Result: {tx.result}</p>
+                <p className="text-s-ok break-all">Result: {tx.result}</p>
               )}
-              {tx.error && <p className="text-red-400 break-all">Error: {tx.error}</p>}
+              {tx.error && <p className="text-s-err break-all">Error: {tx.error}</p>}
             </div>
           </div>
         ))
@@ -1820,31 +1821,31 @@ contract ${contractName} {
   // ---------------------------------------------------------------------------
 
   const iconButton =
-    'p-1 hover:bg-gray-700 active:bg-gray-600 rounded transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-400';
+    'p-1 hover:bg-s-raised active:bg-s-line rounded transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-s-accent';
 
   return (
     <div
       ref={containerRef}
       className={cn(
-        "flex flex-col h-screen bg-gray-900 text-white overflow-hidden",
+        "flex flex-col h-screen bg-s-sunken text-s-text overflow-hidden",
         isFullscreen && "fixed inset-0 z-50"
       )}
     >
       {/* Header */}
-      <header className="flex items-center justify-between px-4 h-12 bg-gray-800 border-b border-gray-700 flex-shrink-0">
+      <header className="flex items-center justify-between px-4 h-12 bg-s-panel border-b border-s-line flex-shrink-0">
         <div className="flex items-center gap-3">
           <Link
             to="/"
-            className="flex items-center gap-1.5 px-2 py-1 text-gray-400 hover:text-white hover:bg-gray-700 active:bg-gray-600 rounded transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-400"
+            className="flex items-center gap-1.5 px-2 py-1 text-s-muted hover:text-s-text hover:bg-s-raised active:bg-s-line rounded transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-s-accent"
             title="Back to Home"
             aria-label="Back to Home"
           >
             <Home className="w-4 h-4" />
           </Link>
-          <div className="w-px h-5 bg-gray-700" />
-          <Code2 className="w-5 h-5 text-purple-500" />
+          <div className="w-px h-5 bg-s-line" />
+          <Code2 className="w-5 h-5 text-s-accent" />
           <h1 className="font-semibold text-sm">Solidity IDE</h1>
-          <span className="text-xs px-2 py-0.5 bg-purple-600/30 text-purple-400 rounded">
+          <span className="text-xs px-2 py-0.5 bg-s-accent-soft text-s-accent rounded">
             {solcVersion === 'auto' ? `solc ${compilationResult?.compilerVersion ?? 'auto'}` : `solc ${solcVersion}`}
           </span>
         </div>
@@ -1853,30 +1854,30 @@ contract ${contractName} {
           <button
             onClick={() => void compile()}
             disabled={isCompiling}
-            className="flex items-center gap-2 px-3 py-1.5 bg-green-600 hover:bg-green-700 active:bg-green-800 rounded-lg text-sm font-medium transition-colors disabled:opacity-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-green-300"
+            className="flex items-center gap-2 px-3 py-1.5 bg-s-accent text-s-accent-ink hover:bg-s-accent/90 active:bg-s-accent/80 rounded-lg text-sm font-medium transition-colors disabled:opacity-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-s-accent"
           >
             {isCompiling ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Play className="w-4 h-4" />}
             {isCompiling ? 'Compiling...' : 'Compile'}
           </button>
 
-          <div className="w-px h-6 bg-gray-700" />
+          <div className="w-px h-6 bg-s-line" />
 
           <button
             onClick={() => setActivePanel('deploy')}
-            className="flex items-center gap-1.5 px-2 py-1 text-sm text-gray-400 hover:text-gray-200 hover:bg-gray-700 active:bg-gray-600 rounded transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-400"
+            className="flex items-center gap-1.5 px-2 py-1 text-sm text-s-muted hover:text-s-text hover:bg-s-raised active:bg-s-line rounded transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-s-accent"
             title="Change the deploy environment"
           >
             <span
               className={cn(
                 'w-2 h-2 rounded-full',
-                environmentReady ? 'bg-green-500' : environment === 'vm' && !vmError ? 'bg-yellow-500' : 'bg-red-500'
+                environmentReady ? 'bg-s-ok' : environment === 'vm' && !vmError ? 'bg-s-warn' : 'bg-s-err'
               )}
             />
             {environment === 'vm' ? <Cpu className="w-4 h-4" /> : <Wallet className="w-4 h-4" />}
             <span>{environmentLabel}</span>
           </button>
 
-          <div className="w-px h-6 bg-gray-700" />
+          <div className="w-px h-6 bg-s-line" />
 
           <button
             onClick={() => {
@@ -1886,7 +1887,7 @@ contract ${contractName} {
                 setShowShareModal(true);
               }
             }}
-            className="p-2 hover:bg-gray-700 active:bg-gray-600 rounded-lg transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-400"
+            className="p-2 hover:bg-s-raised active:bg-s-line rounded-lg transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-s-accent"
             title="Share"
             aria-label="Share"
           >
@@ -1895,7 +1896,7 @@ contract ${contractName} {
 
           <button
             onClick={() => setIsFullscreen(!isFullscreen)}
-            className="p-2 hover:bg-gray-700 active:bg-gray-600 rounded-lg transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-400"
+            className="p-2 hover:bg-s-raised active:bg-s-line rounded-lg transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-s-accent"
             title={isFullscreen ? 'Exit fullscreen' : 'Fullscreen'}
             aria-label={isFullscreen ? 'Exit fullscreen' : 'Fullscreen'}
           >
@@ -1908,9 +1909,9 @@ contract ${contractName} {
       <div className="flex flex-1 overflow-hidden">
         {/* Left Sidebar - Files */}
         {showSidebar && (
-          <aside className="w-56 bg-gray-850 border-r border-gray-700 flex flex-col flex-shrink-0">
-            <div className="flex items-center justify-between px-3 py-2 border-b border-gray-700">
-              <span className="text-xs font-semibold text-gray-400 uppercase tracking-wider">Contracts</span>
+          <aside className="w-56 bg-s-panel border-r border-s-line flex flex-col flex-shrink-0">
+            <div className="flex items-center justify-between px-3 py-2 border-b border-s-line">
+              <span className="text-xs font-semibold text-s-muted uppercase tracking-wider">Contracts</span>
               <div className="flex items-center gap-1">
                 <button
                   onClick={() => setShowTemplateSelector(true)}
@@ -1918,7 +1919,7 @@ contract ${contractName} {
                   title={`Browse ${SOLIDITY_TEMPLATE_COUNT} contract templates`}
                   aria-label="Browse contract templates"
                 >
-                  <BookOpen className="w-4 h-4 text-purple-400" />
+                  <BookOpen className="w-4 h-4 text-s-accent" />
                 </button>
                 <button
                   onClick={createNewFile}
@@ -1934,7 +1935,7 @@ contract ${contractName} {
             {/* Templates Quick Access */}
             <button
               onClick={() => setShowTemplateSelector(true)}
-              className="mx-2 mt-2 px-3 py-2 bg-purple-600/20 hover:bg-purple-600/30 active:bg-purple-600/40 border border-purple-500/30 rounded-lg text-purple-400 text-xs font-medium flex items-center gap-2 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-400"
+              className="mx-2 mt-2 px-3 py-2 bg-s-accent-soft hover:bg-s-raised active:bg-s-raised border border-s-accent/30 rounded-lg text-s-accent text-xs font-medium flex items-center gap-2 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-s-accent"
             >
               <BookOpen className="w-3.5 h-3.5" />
               {SOLIDITY_TEMPLATE_COUNT} Templates Available
@@ -1947,10 +1948,10 @@ contract ${contractName} {
                   role="button"
                   tabIndex={0}
                   className={cn(
-                    "group flex items-center gap-2 px-3 py-1.5 cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary-400",
+                    "group flex items-center gap-2 px-3 py-1.5 cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-s-accent",
                     activeFileId === file.id
-                      ? "bg-gray-700 text-white"
-                      : "text-gray-400 hover:bg-gray-800 hover:text-gray-200"
+                      ? "bg-s-raised text-s-text"
+                      : "text-s-muted hover:bg-s-raised hover:text-s-text"
                   )}
                   onClick={() => openFile(file.id)}
                   onKeyDown={(e) => {
@@ -1960,16 +1961,16 @@ contract ${contractName} {
                     }
                   }}
                 >
-                  <FileCode className="w-4 h-4 text-purple-500" />
+                  <FileCode className="w-4 h-4 text-s-accent" />
                   <span className="flex-1 text-sm truncate">{file.name}</span>
                   {files.length > 1 && (
                     <button
                       onClick={(e) => { e.stopPropagation(); deleteFile(file.id); }}
-                      className="opacity-0 group-hover:opacity-100 focus:opacity-100 p-0.5 hover:bg-gray-600 active:bg-gray-500 rounded transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-red-400"
+                      className="opacity-0 group-hover:opacity-100 focus:opacity-100 p-0.5 hover:bg-s-raised active:bg-s-line rounded transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-s-accent"
                       aria-label={`Delete ${file.name}`}
                       title={`Delete ${file.name}`}
                     >
-                      <Trash2 className="w-3 h-3 text-red-400" />
+                      <Trash2 className="w-3 h-3 text-s-err" />
                     </button>
                   )}
                 </div>
@@ -1980,11 +1981,11 @@ contract ${contractName} {
 
         {/* Editor */}
         <div
-          className="flex-1 flex flex-col bg-gray-900 overflow-hidden border-r border-gray-700"
+          className="flex-1 flex flex-col bg-s-sunken overflow-hidden border-r border-s-line"
           style={{ width: `${splitPosition}%` }}
         >
           {/* Tabs */}
-          <div className="flex items-center bg-gray-800 border-b border-gray-700 overflow-x-auto">
+          <div className="flex items-center bg-s-panel border-b border-s-line overflow-x-auto">
             {openTabs.map(tabId => {
               const file = files.find(f => f.id === tabId);
               if (!file) return null;
@@ -1996,10 +1997,10 @@ contract ${contractName} {
                   tabIndex={0}
                   aria-selected={activeFileId === tabId}
                   className={cn(
-                    "group flex items-center gap-2 px-3 py-2 border-r border-gray-700 cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary-400",
+                    "group flex items-center gap-2 px-3 py-2 border-r border-s-line cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-s-accent",
                     activeFileId === tabId
-                      ? "bg-gray-900 text-white"
-                      : "bg-gray-800 text-gray-400 hover:text-gray-200"
+                      ? "bg-s-sunken text-s-text"
+                      : "bg-s-panel text-s-muted hover:text-s-text"
                   )}
                   onClick={() => setActiveFileId(tabId)}
                   onKeyDown={(e) => {
@@ -2009,12 +2010,12 @@ contract ${contractName} {
                     }
                   }}
                 >
-                  <FileCode className="w-4 h-4 text-purple-500" />
+                  <FileCode className="w-4 h-4 text-s-accent" />
                   <span className="text-sm whitespace-nowrap">{file.name}</span>
                   {openTabs.length > 1 && (
                     <button
                       onClick={(e) => closeTab(tabId, e)}
-                      className="opacity-0 group-hover:opacity-100 focus:opacity-100 p-0.5 hover:bg-gray-700 active:bg-gray-600 rounded transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-400"
+                      className="opacity-0 group-hover:opacity-100 focus:opacity-100 p-0.5 hover:bg-s-raised active:bg-s-line rounded transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-s-accent"
                       aria-label={`Close ${file.name}`}
                       title={`Close ${file.name}`}
                     >
@@ -2034,7 +2035,8 @@ contract ${contractName} {
                 language="sol"
                 path={activeFile.name}
                 value={activeFile.content}
-                theme={appTheme === 'dark' ? 'vs-dark' : 'light'}
+                theme={studioTheme(appTheme)}
+                beforeMount={defineStudioThemes}
                 onChange={(value) => updateFile(activeFile.id, value || '')}
                 onMount={handleEditorMount}
                 options={{
@@ -2051,9 +2053,9 @@ contract ${contractName} {
         </div>
 
         {/* Right Panel */}
-        <div className="w-80 bg-gray-800 flex flex-col flex-shrink-0">
+        <div className="w-80 bg-s-panel flex flex-col flex-shrink-0">
           {/* Panel Tabs */}
-          <div className="flex border-b border-gray-700" role="tablist">
+          <div className="flex border-b border-s-line" role="tablist">
             {PANEL_TABS.map(tab => (
               <button
                 key={tab.id}
@@ -2061,16 +2063,16 @@ contract ${contractName} {
                 aria-selected={activePanel === tab.id}
                 onClick={() => setActivePanel(tab.id)}
                 className={cn(
-                  "flex-1 flex items-center justify-center gap-1.5 py-2.5 text-xs font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary-400",
+                  "flex-1 flex items-center justify-center gap-1.5 py-2.5 text-xs font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-s-accent",
                   activePanel === tab.id
-                    ? "bg-gray-900 text-white border-b-2 border-primary-500"
-                    : "text-gray-400 hover:text-gray-200 hover:bg-gray-700/50 active:bg-gray-700"
+                    ? "bg-s-sunken text-s-text border-b-2 border-s-accent"
+                    : "text-s-muted hover:text-s-text hover:bg-s-raised active:bg-s-line"
                 )}
               >
                 <tab.icon className="w-4 h-4" />
                 {tab.label}
                 {tab.id === 'contracts' && deployedContracts.length > 0 && (
-                  <span className="text-[10px] px-1 rounded bg-gray-700">{deployedContracts.length}</span>
+                  <span className="text-[10px] px-1 rounded bg-s-raised">{deployedContracts.length}</span>
                 )}
               </button>
             ))}
@@ -2088,11 +2090,11 @@ contract ${contractName} {
 
       {/* Console */}
       {showConsole ? (
-        <div className="h-40 bg-gray-900 border-t border-gray-700 flex flex-col flex-shrink-0">
-          <div className="flex items-center justify-between px-3 py-1.5 bg-gray-800 border-b border-gray-700">
+        <div className="h-40 bg-s-sunken border-t border-s-line flex flex-col flex-shrink-0">
+          <div className="flex items-center justify-between px-3 py-1.5 bg-s-panel border-b border-s-line">
             <div className="flex items-center gap-2">
-              <Terminal className="w-4 h-4 text-gray-400" />
-              <span className="text-xs font-medium text-gray-400">Console</span>
+              <Terminal className="w-4 h-4 text-s-faint" />
+              <span className="text-xs font-medium text-s-muted">Console</span>
             </div>
             <div className="flex items-center gap-1">
               <button
@@ -2101,7 +2103,7 @@ contract ${contractName} {
                 title="Clear console"
                 aria-label="Clear console"
               >
-                <Trash2 className="w-3.5 h-3.5 text-gray-400" />
+                <Trash2 className="w-3.5 h-3.5 text-s-faint" />
               </button>
               <button
                 onClick={() => setShowConsole(false)}
@@ -2109,27 +2111,27 @@ contract ${contractName} {
                 title="Hide console"
                 aria-label="Hide console"
               >
-                <X className="w-3.5 h-3.5 text-gray-400" />
+                <X className="w-3.5 h-3.5 text-s-faint" />
               </button>
             </div>
           </div>
 
           <div className="flex-1 overflow-y-auto font-mono text-xs p-2 space-y-1" role="log" aria-live="polite">
             {consoleMessages.length === 0 && (
-              <p className="text-gray-600">Compiler output, deployments, calls and events show up here.</p>
+              <p className="text-s-muted">Compiler output, deployments, calls and events show up here.</p>
             )}
             {consoleMessages.map(msg => (
               <div
                 key={msg.id}
                 className={cn(
                   "flex items-start gap-2",
-                  msg.type === 'error' && "text-red-400",
-                  msg.type === 'warn' && "text-yellow-400",
-                  msg.type === 'info' && "text-blue-400",
-                  msg.type === 'log' && "text-gray-300"
+                  msg.type === 'error' && "text-s-err",
+                  msg.type === 'warn' && "text-s-warn",
+                  msg.type === 'info' && "text-s-accent",
+                  msg.type === 'log' && "text-s-muted"
                 )}
               >
-                <span className="text-gray-600 flex-shrink-0">[{msg.timestamp.toLocaleTimeString()}]</span>
+                <span className="text-s-muted flex-shrink-0">[{msg.timestamp.toLocaleTimeString()}]</span>
                 <span className="whitespace-pre-wrap break-all">{msg.message}</span>
               </div>
             ))}
@@ -2139,7 +2141,7 @@ contract ${contractName} {
       ) : (
         <button
           onClick={() => setShowConsole(true)}
-          className="flex items-center gap-2 px-3 py-1.5 bg-gray-800 border-t border-gray-700 text-xs text-gray-400 hover:text-gray-200 hover:bg-gray-700 active:bg-gray-600 flex-shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary-400"
+          className="flex items-center gap-2 px-3 py-1.5 bg-s-panel border-t border-s-line text-xs text-s-muted hover:text-s-text hover:bg-s-raised active:bg-s-line flex-shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-s-accent"
         >
           <Terminal className="w-4 h-4" />
           Show console
@@ -2164,19 +2166,19 @@ contract ${contractName} {
 
       {/* Wallet Connect Modal */}
       {showWalletModal && (
-        <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50">
-          <div className="bg-white dark:bg-gray-800 rounded-xl p-6 max-w-md w-full mx-4 shadow-2xl" role="dialog" aria-modal="true" aria-labelledby="sol-wallet-title">
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
+          <div className="bg-s-panel rounded-xl p-6 max-w-md w-full mx-4" role="dialog" aria-modal="true" aria-labelledby="sol-wallet-title">
             <div className="flex justify-between items-center mb-4">
-              <h3 id="sol-wallet-title" className="text-lg font-semibold text-gray-900 dark:text-white">Connect Wallet</h3>
+              <h3 id="sol-wallet-title" className="text-[15px] font-semibold text-s-text">Connect Wallet</h3>
               <button
                 onClick={() => setShowWalletModal(false)}
-                className="p-1 rounded text-gray-500 hover:text-gray-700 hover:bg-gray-100 dark:hover:bg-gray-700 dark:hover:text-gray-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-400"
+                className="p-1 rounded text-s-muted hover:text-s-text hover:bg-s-raised focus:outline-none focus-visible:ring-2 focus-visible:ring-s-accent"
                 aria-label="Close"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
-            <p className="text-gray-600 dark:text-gray-400 mb-4">
+            <p className="text-s-muted mb-4">
               Connect your wallet to share projects and access community features.
             </p>
             <WalletConnect onConnect={() => setShowWalletModal(false)} />
@@ -2186,16 +2188,16 @@ contract ${contractName} {
 
       {/* Template Selector Modal */}
       {showTemplateSelector && (
-        <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50">
-          <div className="bg-white dark:bg-gray-800 rounded-xl w-full max-w-6xl max-h-[90vh] mx-4 shadow-2xl flex flex-col overflow-hidden" role="dialog" aria-modal="true" aria-labelledby="sol-templates-title">
-            <div className="flex justify-between items-center p-4 border-b border-gray-200 dark:border-gray-700">
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
+          <div className="bg-s-panel rounded-xl w-full max-w-6xl max-h-[90vh] mx-4 flex flex-col overflow-hidden" role="dialog" aria-modal="true" aria-labelledby="sol-templates-title">
+            <div className="flex justify-between items-center p-4 border-b border-s-line">
               <div>
-                <h3 id="sol-templates-title" className="text-lg font-semibold text-gray-900 dark:text-white">Contract Templates</h3>
-                <p className="text-sm text-gray-600 dark:text-gray-400">{SOLIDITY_TEMPLATE_COUNT} smart contract templates that compile as they are</p>
+                <h3 id="sol-templates-title" className="text-[15px] font-semibold text-s-text">Contract Templates</h3>
+                <p className="text-sm text-s-muted">{SOLIDITY_TEMPLATE_COUNT} smart contract templates that compile as they are</p>
               </div>
               <button
                 onClick={() => setShowTemplateSelector(false)}
-                className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 active:bg-gray-200 rounded-lg text-gray-500 hover:text-gray-700 dark:hover:text-gray-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-400"
+                className="p-2 hover:bg-s-raised active:bg-s-line rounded-lg text-s-muted hover:text-s-text focus:outline-none focus-visible:ring-2 focus-visible:ring-s-accent"
                 aria-label="Close"
               >
                 <X className="w-5 h-5" />

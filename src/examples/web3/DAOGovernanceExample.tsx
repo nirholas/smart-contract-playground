@@ -117,8 +117,8 @@ export default function DAOGovernanceExample() {
   return (
     <div className="max-w-6xl mx-auto">
       <div className="mb-8">
-        <h1 className="text-3xl font-bold mb-2">DAO Governance</h1>
-        <p className="text-gray-600 dark:text-gray-400">
+        <h1 className="text-[28px] tracking-tight font-semibold mb-2">DAO Governance</h1>
+        <p className="text-s-muted">
           Create and vote on proposals to govern the protocol
         </p>
       </div>
@@ -127,34 +127,34 @@ export default function DAOGovernanceExample() {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
         <div className="card">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-sm text-gray-600 dark:text-gray-400">Your Voting Power</span>
-            <Vote className="w-5 h-5 text-purple-600" />
+            <span className="text-sm text-s-muted">Your Voting Power</span>
+            <Vote className="w-5 h-5 text-s-accent" />
           </div>
-          <p className="text-2xl font-bold">{votingPower.toLocaleString()}</p>
+          <p className="text-2xl font-semibold">{votingPower.toLocaleString()}</p>
         </div>
         
         <div className="card">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-sm text-gray-600 dark:text-gray-400">Active Proposals</span>
-            <TrendingUp className="w-5 h-5 text-blue-600" />
+            <span className="text-sm text-s-muted">Active Proposals</span>
+            <TrendingUp className="w-5 h-5 text-s-accent" />
           </div>
-          <p className="text-2xl font-bold">
+          <p className="text-2xl font-semibold">
             {proposals.filter(p => p.status === 'active').length}
           </p>
         </div>
         
         <div className="card">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-sm text-gray-600 dark:text-gray-400">Total Members</span>
-            <Users className="w-5 h-5 text-green-600" />
+            <span className="text-sm text-s-muted">Total Members</span>
+            <Users className="w-5 h-5 text-s-ok" />
           </div>
-          <p className="text-2xl font-bold">1,247</p>
+          <p className="text-2xl font-semibold">1,247</p>
         </div>
       </div>
 
       {/* Create Proposal */}
       <div className="card mb-8">
-        <h2 className="text-xl font-bold mb-4">Create New Proposal</h2>
+        <h2 className="text-[17px] font-semibold mb-4">Create New Proposal</h2>
         
         <div className="space-y-4">
           <div>
@@ -164,7 +164,7 @@ export default function DAOGovernanceExample() {
               value={newProposal.title}
               onChange={(e) => setNewProposal({ ...newProposal, title: e.target.value })}
               placeholder="Enter proposal title"
-              className="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800"
+              className="w-full px-4 py-2 rounded-lg border border-s-line bg-s-panel"
             />
           </div>
 
@@ -175,7 +175,7 @@ export default function DAOGovernanceExample() {
               onChange={(e) => setNewProposal({ ...newProposal, description: e.target.value })}
               placeholder="Describe your proposal in detail"
               rows={4}
-              className="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800"
+              className="w-full px-4 py-2 rounded-lg border border-s-line bg-s-panel"
             />
           </div>
 
@@ -190,7 +190,7 @@ export default function DAOGovernanceExample() {
 
       {/* Proposals List */}
       <div className="space-y-4">
-        <h2 className="text-xl font-bold">Active Proposals</h2>
+        <h2 className="text-[17px] font-semibold">Active Proposals</h2>
         
         {proposals.map(proposal => {
           const totalVotes = proposal.votesFor + proposal.votesAgainst + proposal.votesAbstain;
@@ -204,23 +204,23 @@ export default function DAOGovernanceExample() {
               <div className="flex items-start justify-between mb-4">
                 <div className="flex-1">
                   <div className="flex items-center gap-2 mb-2">
-                    <h3 className="text-lg font-bold">{proposal.title}</h3>
+                    <h3 className="text-[15px] font-semibold">{proposal.title}</h3>
                     <span className={`text-xs px-2 py-1 rounded ${
-                      proposal.status === 'active' ? 'bg-green-100 dark:bg-green-900/30 text-green-800 dark:text-green-300' :
-                      proposal.status === 'passed' ? 'bg-blue-100 dark:bg-blue-900/30 text-blue-800 dark:text-blue-300' :
-                      'bg-red-100 dark:bg-red-900/30 text-red-800 dark:text-red-300'
+                      proposal.status === 'active' ? 'bg-s-ok/10 text-s-ok' :
+                      proposal.status === 'passed' ? 'bg-s-accent-soft text-s-accent' :
+                      'bg-s-err/10 text-s-err'
                     }`}>
                       {proposal.status.toUpperCase()}
                     </span>
                   </div>
-                  <p className="text-sm text-gray-600 dark:text-gray-400 mb-2">
+                  <p className="text-sm text-s-muted mb-2">
                     {proposal.description}
                   </p>
-                  <p className="text-xs text-gray-500">
+                  <p className="text-xs text-s-muted">
                     Proposed by {proposal.proposer}
                   </p>
                 </div>
-                <div className="flex items-center text-sm text-gray-600 dark:text-gray-400">
+                <div className="flex items-center text-sm text-s-muted">
                   <Clock className="w-4 h-4 mr-1" />
                   {getTimeRemaining(proposal.deadline)}
                 </div>
@@ -229,16 +229,16 @@ export default function DAOGovernanceExample() {
               {/* Voting Stats */}
               <div className="mb-4">
                 <div className="flex justify-between text-sm mb-2">
-                  <span className="text-gray-600 dark:text-gray-400">
+                  <span className="text-s-muted">
                     Progress to Quorum: {progress.toFixed(1)}%
                   </span>
                   <span className="font-semibold">
                     {totalVotes.toLocaleString()} / {proposal.quorum.toLocaleString()} votes
                   </span>
                 </div>
-                <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2 mb-3">
+                <div className="w-full bg-s-raised rounded-full h-2 mb-3">
                   <div
-                    className="bg-blue-600 h-2 rounded-full transition-all"
+                    className="bg-s-accent h-2 rounded-full transition-all"
                     style={{ width: `${Math.min(progress, 100)}%` }}
                   />
                 </div>
@@ -246,28 +246,28 @@ export default function DAOGovernanceExample() {
                 <div className="grid grid-cols-3 gap-4 text-center">
                   <div>
                     <div className="flex items-center justify-center mb-1">
-                      <CheckCircle className="w-4 h-4 text-green-600 mr-1" />
-                      <span className="text-xs text-gray-600 dark:text-gray-400">For</span>
+                      <CheckCircle className="w-4 h-4 text-s-ok mr-1" />
+                      <span className="text-xs text-s-muted">For</span>
                     </div>
-                    <p className="font-bold text-green-600">{forPercentage.toFixed(1)}%</p>
-                    <p className="text-xs text-gray-500">{proposal.votesFor.toLocaleString()}</p>
+                    <p className="font-semibold text-s-ok">{forPercentage.toFixed(1)}%</p>
+                    <p className="text-xs text-s-muted">{proposal.votesFor.toLocaleString()}</p>
                   </div>
                   <div>
                     <div className="flex items-center justify-center mb-1">
-                      <XCircle className="w-4 h-4 text-red-600 mr-1" />
-                      <span className="text-xs text-gray-600 dark:text-gray-400">Against</span>
+                      <XCircle className="w-4 h-4 text-s-err mr-1" />
+                      <span className="text-xs text-s-muted">Against</span>
                     </div>
-                    <p className="font-bold text-red-600">{againstPercentage.toFixed(1)}%</p>
-                    <p className="text-xs text-gray-500">{proposal.votesAgainst.toLocaleString()}</p>
+                    <p className="font-semibold text-s-err">{againstPercentage.toFixed(1)}%</p>
+                    <p className="text-xs text-s-muted">{proposal.votesAgainst.toLocaleString()}</p>
                   </div>
                   <div>
                     <div className="flex items-center justify-center mb-1">
-                      <span className="text-xs text-gray-600 dark:text-gray-400">Abstain</span>
+                      <span className="text-xs text-s-muted">Abstain</span>
                     </div>
-                    <p className="font-bold text-gray-600">
+                    <p className="font-semibold text-s-muted">
                       {totalVotes > 0 ? ((proposal.votesAbstain / totalVotes) * 100).toFixed(1) : 0}%
                     </p>
-                    <p className="text-xs text-gray-500">{proposal.votesAbstain.toLocaleString()}</p>
+                    <p className="text-xs text-s-muted">{proposal.votesAbstain.toLocaleString()}</p>
                   </div>
                 </div>
               </div>
@@ -278,21 +278,21 @@ export default function DAOGovernanceExample() {
                   <button
                     onClick={() => handleVote(proposal.id, 'for')}
                     disabled={hasVoted}
-                    className="flex-1 px-4 py-2 bg-green-600 hover:bg-green-700 disabled:bg-gray-400 text-white rounded-lg transition-colors disabled:cursor-not-allowed"
+                    className="bg-s-accent text-s-accent-ink flex-1 px-4 py-2 hover:bg-s-accent/90 disabled:bg-s-raised disabled:text-s-faint rounded-lg transition-colors disabled:cursor-not-allowed"
                   >
                     Vote For
                   </button>
                   <button
                     onClick={() => handleVote(proposal.id, 'against')}
                     disabled={hasVoted}
-                    className="flex-1 px-4 py-2 bg-red-600 hover:bg-red-700 disabled:bg-gray-400 text-white rounded-lg transition-colors disabled:cursor-not-allowed"
+                    className="bg-s-err/10 text-s-err flex-1 px-4 py-2 hover:bg-s-err/20 disabled:bg-s-raised disabled:text-s-faint rounded-lg transition-colors disabled:cursor-not-allowed"
                   >
                     Vote Against
                   </button>
                   <button
                     onClick={() => handleVote(proposal.id, 'abstain')}
                     disabled={hasVoted}
-                    className="flex-1 px-4 py-2 bg-gray-600 hover:bg-gray-700 disabled:bg-gray-400 text-white rounded-lg transition-colors disabled:cursor-not-allowed"
+                    className="flex-1 px-4 py-2 bg-s-panel border border-s-line hover:bg-s-line disabled:bg-s-raised disabled:text-s-faint text-s-text rounded-lg transition-colors disabled:cursor-not-allowed"
                   >
                     Abstain
                   </button>
@@ -300,7 +300,7 @@ export default function DAOGovernanceExample() {
               )}
 
               {hasVoted && (
-                <div className="mt-2 text-sm text-green-600 dark:text-green-400 text-center">
+                <div className="mt-2 text-sm text-s-ok text-center">
                   ✓ You have voted on this proposal
                 </div>
               )}
@@ -310,8 +310,8 @@ export default function DAOGovernanceExample() {
       </div>
 
       {/* Demo Notice */}
-      <div className="card bg-blue-50 dark:bg-blue-900/20 border-blue-200 dark:border-blue-800 mt-6">
-        <p className="text-sm text-blue-900 dark:text-blue-200">
+      <div className="card bg-s-accent-soft border-s-accent/30 mt-6">
+        <p className="text-sm text-s-text">
           <strong>Demo Mode:</strong> This is a simulation of DAO governance systems like Compound Governance or Snapshot. 
           In production, voting would be recorded on-chain with your token holdings determining voting power.
         </p>

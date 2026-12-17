@@ -442,24 +442,24 @@ export const LEARNING_PATHS: LearningPath[] = [
  */
 export const DIFFICULTY_COLORS: Record<TutorialDifficulty, { bg: string; text: string; border: string }> = {
   beginner: {
-    bg: 'bg-green-100 dark:bg-green-900/30',
-    text: 'text-green-800 dark:text-green-200',
-    border: 'border-green-200 dark:border-green-800'
+    bg: 'bg-s-ok/10',
+    text: 'text-s-text',
+    border: 'border-s-ok/30'
   },
   intermediate: {
-    bg: 'bg-yellow-100 dark:bg-yellow-900/30',
-    text: 'text-yellow-800 dark:text-yellow-200',
-    border: 'border-yellow-200 dark:border-yellow-800'
+    bg: 'bg-s-warn/10',
+    text: 'text-s-text',
+    border: 'border-s-warn/30'
   },
   advanced: {
-    bg: 'bg-orange-100 dark:bg-orange-900/30',
-    text: 'text-orange-800 dark:text-orange-200',
-    border: 'border-orange-200 dark:border-orange-800'
+    bg: 'bg-s-warn/10',
+    text: 'text-s-text',
+    border: 'border-s-warn/30'
   },
   expert: {
-    bg: 'bg-red-100 dark:bg-red-900/30',
-    text: 'text-red-800 dark:text-red-200',
-    border: 'border-red-200 dark:border-red-800'
+    bg: 'bg-s-err/10',
+    text: 'text-s-text',
+    border: 'border-s-err/30'
   }
 };
 

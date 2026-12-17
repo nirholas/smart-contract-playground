@@ -96,9 +96,9 @@ interface IconButtonProps {
 }
 
 const variantStyles = {
-  default: 'bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-200',
-  ghost: 'hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-600 dark:text-gray-400',
-  danger: 'hover:bg-red-100 dark:hover:bg-red-900/30 text-red-600 dark:text-red-400',
+  default: 'bg-s-raised hover:bg-s-line text-s-muted',
+  ghost: 'hover:bg-s-raised text-s-muted',
+  danger: 'hover:bg-s-err/20 text-s-err',
 };
 
 export function IconButton({
@@ -119,8 +119,8 @@ export function IconButton({
       aria-label={label}
       className={cn(
         'p-2 rounded-lg transition-colors',
-        'focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2',
-        'dark:focus:ring-offset-gray-900',
+        'focus:outline-none focus:ring-2 focus:ring-s-accent/25 focus:ring-offset-2',
+        'focus:ring-offset-s-bg',
         'disabled:opacity-50 disabled:cursor-not-allowed',
         variantStyles[variant],
         className

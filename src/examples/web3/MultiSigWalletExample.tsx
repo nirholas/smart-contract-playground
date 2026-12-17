@@ -116,8 +116,8 @@ export default function MultiSigWalletExample() {
   return (
     <div className="max-w-6xl mx-auto">
       <div className="mb-8">
-        <h1 className="text-3xl font-bold mb-2">Multi-Signature Wallet</h1>
-        <p className="text-gray-600 dark:text-gray-400">
+        <h1 className="text-[28px] tracking-tight font-semibold mb-2">Multi-Signature Wallet</h1>
+        <p className="text-s-muted">
           Secure wallet requiring multiple approvals for transactions
         </p>
       </div>
@@ -126,32 +126,32 @@ export default function MultiSigWalletExample() {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
         <div className="card">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-sm text-gray-600 dark:text-gray-400">Wallet Balance</span>
-            <Shield className="w-5 h-5 text-blue-600" />
+            <span className="text-sm text-s-muted">Wallet Balance</span>
+            <Shield className="w-5 h-5 text-s-accent" />
           </div>
-          <p className="text-2xl font-bold">{balance} ETH</p>
+          <p className="text-2xl font-semibold">{balance} ETH</p>
         </div>
         
         <div className="card">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-sm text-gray-600 dark:text-gray-400">Owners</span>
-            <Users className="w-5 h-5 text-purple-600" />
+            <span className="text-sm text-s-muted">Owners</span>
+            <Users className="w-5 h-5 text-s-accent" />
           </div>
-          <p className="text-2xl font-bold">{owners.length}</p>
+          <p className="text-2xl font-semibold">{owners.length}</p>
         </div>
         
         <div className="card">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-sm text-gray-600 dark:text-gray-400">Required Approvals</span>
-            <CheckCircle className="w-5 h-5 text-green-600" />
+            <span className="text-sm text-s-muted">Required Approvals</span>
+            <CheckCircle className="w-5 h-5 text-s-ok" />
           </div>
-          <p className="text-2xl font-bold">{requiredApprovals} / {owners.length}</p>
+          <p className="text-2xl font-semibold">{requiredApprovals} / {owners.length}</p>
         </div>
       </div>
 
       {/* Submit New Transaction */}
       <div className="card mb-8">
-        <h2 className="text-xl font-bold mb-4">Submit New Transaction</h2>
+        <h2 className="text-[17px] font-semibold mb-4">Submit New Transaction</h2>
         
         <div className="space-y-4">
           <div>
@@ -161,7 +161,7 @@ export default function MultiSigWalletExample() {
               value={newTx.to}
               onChange={(e) => setNewTx({ ...newTx, to: e.target.value })}
               placeholder="0x..."
-              className="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800"
+              className="w-full px-4 py-2 rounded-lg border border-s-line bg-s-panel"
             />
           </div>
 
@@ -172,7 +172,7 @@ export default function MultiSigWalletExample() {
               value={newTx.value}
               onChange={(e) => setNewTx({ ...newTx, value: e.target.value })}
               placeholder="0.0"
-              className="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800"
+              className="w-full px-4 py-2 rounded-lg border border-s-line bg-s-panel"
             />
           </div>
 
@@ -183,7 +183,7 @@ export default function MultiSigWalletExample() {
               value={newTx.description}
               onChange={(e) => setNewTx({ ...newTx, description: e.target.value })}
               placeholder="Payment purpose"
-              className="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800"
+              className="w-full px-4 py-2 rounded-lg border border-s-line bg-s-panel"
             />
           </div>
 
@@ -199,11 +199,11 @@ export default function MultiSigWalletExample() {
 
       {/* Pending Transactions */}
       <div className="mb-8">
-        <h2 className="text-xl font-bold mb-4">Pending Transactions</h2>
+        <h2 className="text-[17px] font-semibold mb-4">Pending Transactions</h2>
         
         {pendingTransactions.length === 0 ? (
           <div className="card text-center py-8">
-            <p className="text-gray-500">No pending transactions</p>
+            <p className="text-s-muted">No pending transactions</p>
           </div>
         ) : (
           <div className="space-y-4">
@@ -215,25 +215,25 @@ export default function MultiSigWalletExample() {
                 <div key={tx.id} className="card">
                   <div className="flex items-start justify-between mb-3">
                     <div className="flex-1">
-                      <h3 className="font-bold mb-1">{tx.description}</h3>
-                      <p className="text-sm text-gray-600 dark:text-gray-400 mb-1">
+                      <h3 className="font-semibold mb-1">{tx.description}</h3>
+                      <p className="text-sm text-s-muted mb-1">
                         To: <span className="font-mono text-xs">{tx.to}</span>
                       </p>
-                      <p className="text-sm text-gray-600 dark:text-gray-400">
+                      <p className="text-sm text-s-muted">
                         Amount: <span className="font-semibold">{tx.value} ETH</span>
                       </p>
                     </div>
-                    <div className="flex items-center text-xs text-gray-500">
+                    <div className="flex items-center text-xs text-s-muted">
                       <Clock className="w-3 h-3 mr-1" />
                       {getTimeAgo(tx.timestamp)}
                     </div>
                   </div>
 
                   {/* Approval Status */}
-                  <div className="mb-4 p-3 bg-gray-50 dark:bg-gray-700/50 rounded-lg">
+                  <div className="mb-4 p-3 bg-s-raised rounded-lg">
                     <div className="flex items-center justify-between mb-2">
                       <span className="text-sm font-medium">Approvals</span>
-                      <span className="text-sm font-bold">
+                      <span className="text-sm font-semibold">
                         {tx.approvals.length} / {requiredApprovals}
                       </span>
                     </div>
@@ -244,9 +244,9 @@ export default function MultiSigWalletExample() {
                           <div key={owner} className="flex items-center justify-between text-sm">
                             <span className="font-mono text-xs">{owner}</span>
                             {hasApproved ? (
-                              <CheckCircle className="w-4 h-4 text-green-600" />
+                              <CheckCircle className="w-4 h-4 text-s-ok" />
                             ) : (
-                              <XCircle className="w-4 h-4 text-gray-400" />
+                              <XCircle className="w-4 h-4 text-s-faint" />
                             )}
                           </div>
                         );
@@ -259,14 +259,14 @@ export default function MultiSigWalletExample() {
                     {!hasApproved ? (
                       <button
                         onClick={() => handleApprove(tx.id)}
-                        className="flex-1 px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded-lg transition-colors"
+                        className="bg-s-accent text-s-accent-ink flex-1 px-4 py-2 hover:bg-s-accent/90 rounded-lg transition-colors"
                       >
                         Approve
                       </button>
                     ) : (
                       <button
                         onClick={() => handleRevoke(tx.id)}
-                        className="flex-1 px-4 py-2 bg-yellow-600 hover:bg-yellow-700 text-white rounded-lg transition-colors"
+                        className="bg-s-warn/10 text-s-warn flex-1 px-4 py-2 hover:bg-s-warn/20 rounded-lg transition-colors"
                       >
                         Revoke Approval
                       </button>
@@ -275,14 +275,14 @@ export default function MultiSigWalletExample() {
                     <button
                       onClick={() => handleExecute(tx.id)}
                       disabled={!canExecute}
-                      className="flex-1 px-4 py-2 bg-blue-600 hover:bg-blue-700 disabled:bg-gray-400 text-white rounded-lg transition-colors disabled:cursor-not-allowed"
+                      className="bg-s-accent text-s-accent-ink flex-1 px-4 py-2 hover:bg-s-accent/90 disabled:bg-s-raised disabled:text-s-faint rounded-lg transition-colors disabled:cursor-not-allowed"
                     >
                       Execute
                     </button>
                   </div>
                   
                   {canExecute && (
-                    <p className="text-xs text-green-600 dark:text-green-400 text-center mt-2">
+                    <p className="text-xs text-s-ok text-center mt-2">
                       ✓ Ready to execute
                     </p>
                   )}
@@ -296,20 +296,20 @@ export default function MultiSigWalletExample() {
       {/* Transaction History */}
       {executedTransactions.length > 0 && (
         <div>
-          <h2 className="text-xl font-bold mb-4">Transaction History</h2>
+          <h2 className="text-[17px] font-semibold mb-4">Transaction History</h2>
           <div className="space-y-2">
             {executedTransactions.map(tx => (
-              <div key={tx.id} className="card bg-gray-50 dark:bg-gray-800/50">
+              <div key={tx.id} className="card bg-s-raised">
                 <div className="flex items-center justify-between">
                   <div className="flex-1">
                     <p className="font-medium text-sm">{tx.description}</p>
-                    <p className="text-xs text-gray-600 dark:text-gray-400">
+                    <p className="text-xs text-s-muted">
                       {tx.value} ETH → {tx.to}
                     </p>
                   </div>
                   <div className="flex items-center gap-2">
-                    <span className="text-xs text-gray-500">{getTimeAgo(tx.timestamp)}</span>
-                    <CheckCircle className="w-4 h-4 text-green-600" />
+                    <span className="text-xs text-s-muted">{getTimeAgo(tx.timestamp)}</span>
+                    <CheckCircle className="w-4 h-4 text-s-ok" />
                   </div>
                 </div>
               </div>
@@ -319,8 +319,8 @@ export default function MultiSigWalletExample() {
       )}
 
       {/* Demo Notice */}
-      <div className="card bg-blue-50 dark:bg-blue-900/20 border-blue-200 dark:border-blue-800 mt-6">
-        <p className="text-sm text-blue-900 dark:text-blue-200">
+      <div className="card bg-s-accent-soft border-s-accent/30 mt-6">
+        <p className="text-sm text-s-text">
           <strong>Demo Mode:</strong> This is a simulation of multi-signature wallets like Gnosis Safe. 
           In production, transactions would require multiple on-chain signatures before execution, providing enhanced security for shared funds.
         </p>

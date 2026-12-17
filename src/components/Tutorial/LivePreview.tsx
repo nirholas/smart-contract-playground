@@ -134,27 +134,27 @@ export default function LivePreview({ code, language, output }: LivePreviewProps
   };
 
   return (
-    <div className="flex flex-col h-full bg-white dark:bg-gray-900">
+    <div className="flex flex-col h-full bg-s-panel">
       {/* Preview Toolbar */}
-      <div className="flex items-center justify-between px-4 py-2 border-b border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800">
+      <div className="flex items-center justify-between px-4 py-2 border-b border-s-line bg-s-raised">
         <div className="flex items-center space-x-2">
-          <div className="w-3 h-3 rounded-full bg-red-400" />
-          <div className="w-3 h-3 rounded-full bg-yellow-400" />
-          <div className="w-3 h-3 rounded-full bg-green-400" />
-          <span className="ml-2 text-sm text-gray-600 dark:text-gray-400">Live Preview</span>
+          <div className="w-3 h-3 rounded-full bg-s-err" />
+          <div className="w-3 h-3 rounded-full bg-s-warn" />
+          <div className="w-3 h-3 rounded-full bg-s-ok" />
+          <span className="ml-2 text-sm text-s-muted">Live Preview</span>
         </div>
         
         <div className="flex items-center space-x-2">
           <button
             onClick={handleRefresh}
-            className="p-2 hover:bg-gray-200 dark:hover:bg-gray-700 rounded"
+            className="p-2 hover:bg-s-raised rounded"
             title="Refresh preview"
           >
             <RefreshCw className="w-4 h-4" />
           </button>
           <button
             onClick={handleOpenInNewTab}
-            className="p-2 hover:bg-gray-200 dark:hover:bg-gray-700 rounded"
+            className="p-2 hover:bg-s-raised rounded"
             title="Open in new tab"
           >
             <ExternalLink className="w-4 h-4" />
@@ -163,22 +163,22 @@ export default function LivePreview({ code, language, output }: LivePreviewProps
       </div>
 
       {/* Preview Content */}
-      <div className="flex-1 overflow-hidden bg-white">
+      <div className="flex-1 overflow-hidden bg-s-panel">
         {error ? (
           <div className="p-6">
-            <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg p-4">
-              <h3 className="text-red-800 dark:text-red-200 font-semibold mb-2">
+            <div className="bg-s-err/10 border border-s-err/30 rounded-lg p-4">
+              <h3 className="text-s-text font-semibold mb-2">
                 ❌ Preview Error
               </h3>
-              <pre className="text-sm text-red-700 dark:text-red-300 whitespace-pre-wrap">
+              <pre className="text-sm text-s-err whitespace-pre-wrap">
                 {error}
               </pre>
             </div>
           </div>
         ) : output ? (
           <div className="p-6">
-            <div className="bg-gray-50 dark:bg-gray-800 rounded-lg p-4 font-mono text-sm">
-              <pre className="whitespace-pre-wrap text-gray-800 dark:text-gray-200">
+            <div className="bg-s-raised rounded-lg p-4 font-mono text-sm">
+              <pre className="whitespace-pre-wrap text-s-text">
                 {output}
               </pre>
             </div>
@@ -191,7 +191,7 @@ export default function LivePreview({ code, language, output }: LivePreviewProps
             title="Live Preview"
           />
         ) : (
-          <div className="flex items-center justify-center h-full text-gray-400 dark:text-gray-600">
+          <div className="flex items-center justify-center h-full text-s-muted">
             <div className="text-center">
               <Play className="w-16 h-16 mx-auto mb-4 opacity-50" />
               <p className="text-lg">Run code to see live preview</p>

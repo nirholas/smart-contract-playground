@@ -145,16 +145,16 @@ export default function NFTMinterExample() {
     return (
       <div className="max-w-4xl mx-auto">
         <div className="mb-8">
-          <h1 className="text-3xl font-bold mb-2">NFT Minter</h1>
-          <p className="text-gray-600 dark:text-gray-400">
+          <h1 className="text-[28px] tracking-tight font-semibold mb-2">NFT Minter</h1>
+          <p className="text-s-muted">
             Create and mint NFTs with IPFS storage and metadata
           </p>
         </div>
 
         <div className="card text-center py-16">
-          <AlertCircle className="w-16 h-16 mx-auto mb-4 text-yellow-500" />
-          <h2 className="text-2xl font-bold mb-4">Wallet Not Connected</h2>
-          <p className="text-gray-600 dark:text-gray-400 mb-8">
+          <AlertCircle className="w-16 h-16 mx-auto mb-4 text-s-warn" />
+          <h2 className="text-[20px] tracking-tight font-semibold mb-4">Wallet Not Connected</h2>
+          <p className="text-s-muted mb-8">
             Please connect your wallet to mint NFTs
           </p>
         </div>
@@ -165,8 +165,8 @@ export default function NFTMinterExample() {
   return (
     <div className="max-w-6xl mx-auto">
       <div className="mb-8">
-        <h1 className="text-3xl font-bold mb-2">NFT Minter</h1>
-        <p className="text-gray-600 dark:text-gray-400">
+        <h1 className="text-[28px] tracking-tight font-semibold mb-2">NFT Minter</h1>
+        <p className="text-s-muted">
           Create and mint NFTs with IPFS storage and metadata
         </p>
       </div>
@@ -180,7 +180,7 @@ export default function NFTMinterExample() {
             {/* Image Upload */}
             <div className="mb-6">
               <label className="block text-sm font-medium mb-2">Upload Image *</label>
-              <div className="border-2 border-dashed border-gray-300 dark:border-gray-600 rounded-lg p-8 text-center">
+              <div className="border-2 border-dashed border-s-line rounded-lg p-8 text-center">
                 {imagePreview ? (
                   <div className="relative">
                     <img 
@@ -190,19 +190,19 @@ export default function NFTMinterExample() {
                     />
                     <button
                       onClick={() => setImagePreview('')}
-                      className="absolute top-2 right-2 bg-red-500 text-white px-3 py-1 rounded-md text-sm"
+                      className="bg-s-err/10 text-s-err absolute top-2 right-2 px-3 py-1 rounded-md text-sm"
                     >
                       Remove
                     </button>
                   </div>
                 ) : (
                   <div>
-                    <Upload className="w-12 h-12 mx-auto mb-4 text-gray-400" />
+                    <Upload className="w-12 h-12 mx-auto mb-4 text-s-faint" />
                     <label className="cursor-pointer">
-                      <span className="text-primary-600 hover:text-primary-700">
+                      <span className="text-s-accent hover:text-s-accent">
                         Click to upload
                       </span>
-                      <span className="text-gray-500"> or drag and drop</span>
+                      <span className="text-s-muted"> or drag and drop</span>
                       <input
                         type="file"
                         accept="image/*"
@@ -210,7 +210,7 @@ export default function NFTMinterExample() {
                         className="hidden"
                       />
                     </label>
-                    <p className="text-sm text-gray-500 mt-2">PNG, JPG, GIF up to 5MB</p>
+                    <p className="text-sm text-s-muted mt-2">PNG, JPG, GIF up to 5MB</p>
                   </div>
                 )}
               </div>
@@ -246,7 +246,7 @@ export default function NFTMinterExample() {
                   <label className="block text-sm font-medium">Attributes (Optional)</label>
                   <button
                     onClick={addAttribute}
-                    className="text-sm text-primary-600 hover:text-primary-700"
+                    className="text-sm text-s-accent hover:text-s-accent"
                   >
                     + Add Attribute
                   </button>
@@ -271,7 +271,7 @@ export default function NFTMinterExample() {
                       {attributes.length > 1 && (
                         <button
                           onClick={() => removeAttribute(index)}
-                          className="px-3 py-2 bg-red-500 text-white rounded-md hover:bg-red-600"
+                          className="bg-s-err/10 text-s-err px-3 py-2 rounded-md hover:bg-s-err/20"
                         >
                           ×
                         </button>
@@ -284,16 +284,16 @@ export default function NFTMinterExample() {
 
             {/* Error/Success Messages */}
             {error && (
-              <div className="mt-4 p-4 bg-red-100 dark:bg-red-900/20 border border-red-300 dark:border-red-800 rounded-lg flex items-center space-x-2">
-                <AlertCircle className="w-5 h-5 text-red-600 dark:text-red-400 flex-shrink-0" />
-                <span className="text-red-600 dark:text-red-400">{error}</span>
+              <div className="mt-4 p-4 bg-s-err/10 border border-s-err/30 rounded-lg flex items-center space-x-2">
+                <AlertCircle className="w-5 h-5 text-s-err flex-shrink-0" />
+                <span className="text-s-err">{error}</span>
               </div>
             )}
 
             {success && (
-              <div className="mt-4 p-4 bg-green-100 dark:bg-green-900/20 border border-green-300 dark:border-green-800 rounded-lg flex items-center space-x-2">
-                <CheckCircle className="w-5 h-5 text-green-600 dark:text-green-400 flex-shrink-0" />
-                <span className="text-green-600 dark:text-green-400">{success}</span>
+              <div className="mt-4 p-4 bg-s-ok/10 border border-s-ok/30 rounded-lg flex items-center space-x-2">
+                <CheckCircle className="w-5 h-5 text-s-ok flex-shrink-0" />
+                <span className="text-s-ok">{success}</span>
               </div>
             )}
 
@@ -318,11 +318,11 @@ export default function NFTMinterExample() {
           </div>
 
           {/* Info Card */}
-          <div className="card bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800">
-            <h3 className="font-semibold mb-2 text-blue-900 dark:text-blue-100">
+          <div className="card bg-s-accent-soft border border-s-accent/30">
+            <h3 className="font-semibold mb-2 text-s-text">
               ℹ️ Demo Mode
             </h3>
-            <p className="text-sm text-blue-800 dark:text-blue-200">
+            <p className="text-sm text-s-text">
               This is a demonstration. In production, your image and metadata would be uploaded to IPFS,
               and an ERC-721 token would be minted on-chain. The demo simulates these processes.
             </p>
@@ -335,25 +335,25 @@ export default function NFTMinterExample() {
             <h2 className="text-xl font-semibold mb-4">Your Minted NFTs</h2>
             
             {mintedNFTs.length === 0 ? (
-              <div className="text-center py-8 text-gray-500">
+              <div className="text-center py-8 text-s-muted">
                 <Image className="w-12 h-12 mx-auto mb-3 opacity-50" />
                 <p>No NFTs minted yet</p>
               </div>
             ) : (
               <div className="space-y-4">
                 {mintedNFTs.map((nft) => (
-                  <div key={nft.id} className="border border-gray-200 dark:border-gray-700 rounded-lg p-4">
+                  <div key={nft.id} className="border border-s-line rounded-lg p-4">
                     <img 
                       src={nft.image} 
                       alt={nft.name}
                       className="w-full h-32 object-cover rounded-lg mb-3"
                     />
                     <h3 className="font-semibold mb-1">{nft.name}</h3>
-                    <p className="text-sm text-gray-600 dark:text-gray-400 mb-2 line-clamp-2">
+                    <p className="text-sm text-s-muted mb-2 line-clamp-2">
                       {nft.description}
                     </p>
                     {nft.tokenId && (
-                      <p className="text-xs text-gray-500 mb-2">
+                      <p className="text-xs text-s-muted mb-2">
                         Token ID: #{nft.tokenId}
                       </p>
                     )}
@@ -364,7 +364,7 @@ export default function NFTMinterExample() {
                           {nft.attributes.map((attr, idx) => (
                             <span 
                               key={idx}
-                              className="text-xs bg-gray-100 dark:bg-gray-800 px-2 py-1 rounded"
+                              className="text-xs bg-s-raised px-2 py-1 rounded"
                             >
                               {attr.trait_type}: {attr.value}
                             </span>
@@ -377,7 +377,7 @@ export default function NFTMinterExample() {
                         href={`https://sepolia.etherscan.io/tx/${nft.transactionHash}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-xs text-primary-600 hover:text-primary-700 flex items-center"
+                        className="text-xs text-s-accent hover:text-s-accent flex items-center"
                       >
                         View on Etherscan
                         <ExternalLink className="w-3 h-3 ml-1" />
@@ -394,11 +394,11 @@ export default function NFTMinterExample() {
             <h3 className="font-semibold mb-3">Minting Stats</h3>
             <div className="space-y-2 text-sm">
               <div className="flex justify-between">
-                <span className="text-gray-600 dark:text-gray-400">Total Minted:</span>
+                <span className="text-s-muted">Total Minted:</span>
                 <span className="font-semibold">{mintedNFTs.length}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-gray-600 dark:text-gray-400">Your Address:</span>
+                <span className="text-s-muted">Your Address:</span>
                 <span className="font-mono text-xs">{address?.slice(0, 6)}...{address?.slice(-4)}</span>
               </div>
             </div>

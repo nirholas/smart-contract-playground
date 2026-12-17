@@ -100,29 +100,29 @@ export default function CodeSnippetManager({
 
   const getLanguageColor = (language: string): string => {
     const colors: Record<string, string> = {
-      javascript: 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-200',
-      typescript: 'bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200',
-      solidity: 'bg-purple-100 text-purple-800 dark:bg-purple-900 dark:text-purple-200',
-      react: 'bg-cyan-100 text-cyan-800 dark:bg-cyan-900 dark:text-cyan-200',
-      vue: 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200',
-      python: 'bg-indigo-100 text-indigo-800 dark:bg-indigo-900 dark:text-indigo-200',
-      rust: 'bg-orange-100 text-orange-800 dark:bg-orange-900 dark:text-orange-200'
+      javascript: 'bg-s-warn/10 text-s-warn',
+      typescript: 'bg-s-accent-soft text-s-accent',
+      solidity: 'bg-s-accent-soft text-s-accent',
+      react: 'bg-s-accent-soft text-s-accent',
+      vue: 'bg-s-ok/10 text-s-ok',
+      python: 'bg-s-accent-soft text-s-accent',
+      rust: 'bg-s-warn/10 text-s-warn'
     };
-    return colors[language] || 'bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-200';
+    return colors[language] || 'bg-s-raised text-s-text';
   };
 
   return (
-    <div className="flex flex-col h-full bg-white dark:bg-gray-900">
+    <div className="flex flex-col h-full bg-s-panel">
       {/* Header */}
-      <div className="border-b border-gray-200 dark:border-gray-700 px-6 py-4">
+      <div className="border-b border-s-line px-6 py-4">
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center space-x-2">
-            <BookOpen className="w-5 h-5 text-primary-600" />
-            <h2 className="text-lg font-semibold text-gray-900 dark:text-white">
+            <BookOpen className="w-5 h-5 text-s-accent" />
+            <h2 className="text-[15px] font-semibold text-s-text">
               Code Snippets Library
             </h2>
           </div>
-          <span className="text-sm text-gray-600 dark:text-gray-400">
+          <span className="text-sm text-s-muted">
             {filteredSnippets.length} snippets
           </span>
         </div>
@@ -133,7 +133,7 @@ export default function CodeSnippetManager({
           placeholder="Search snippets by name, description, or tags..."
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
-          className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent dark:bg-gray-800 dark:text-white"
+          className="w-full px-4 py-2 border border-s-line rounded-lg focus:ring-2 focus:ring-s-accent/25 focus:border-transparent bg-s-panel text-s-text"
         />
 
         {/* Category Filter */}
@@ -144,8 +144,8 @@ export default function CodeSnippetManager({
               onClick={() => setSelectedCategory(category)}
               className={`px-3 py-1 rounded-full text-sm font-medium whitespace-nowrap transition-colors ${
                 selectedCategory === category
-                  ? 'bg-primary-600 text-white'
-                  : 'bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600'
+                  ? 'bg-s-accent text-s-accent-ink'
+                  : 'bg-s-raised text-s-muted hover:bg-s-line'
               }`}
             >
               {category.charAt(0).toUpperCase() + category.slice(1)}
@@ -157,7 +157,7 @@ export default function CodeSnippetManager({
       {/* Snippets List */}
       <div className="flex-1 overflow-y-auto p-6">
         {filteredSnippets.length === 0 ? (
-          <div className="flex flex-col items-center justify-center h-full text-gray-400 dark:text-gray-600">
+          <div className="flex flex-col items-center justify-center h-full text-s-muted">
             <Code2 className="w-16 h-16 mb-4 opacity-50" />
             <p className="text-lg">No snippets found</p>
             <p className="text-sm mt-2">Try adjusting your search or filter</p>
@@ -167,23 +167,23 @@ export default function CodeSnippetManager({
             {filteredSnippets.map((snippet) => (
               <div
                 key={snippet.id}
-                className="border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden hover:border-primary-300 dark:hover:border-primary-700 transition-colors"
+                className="border border-s-line rounded-lg overflow-hidden hover:border-s-accent/30 transition-colors"
               >
                 {/* Snippet Header */}
-                <div className="bg-gray-50 dark:bg-gray-800 px-4 py-3 border-b border-gray-200 dark:border-gray-700">
+                <div className="bg-s-raised px-4 py-3 border-b border-s-line">
                   <div className="flex items-start justify-between">
                     <div className="flex-1">
                       <div className="flex items-center space-x-2 mb-1">
-                        <h3 className="font-semibold text-gray-900 dark:text-white">
+                        <h3 className="font-semibold text-s-text">
                           {snippet.title}
                         </h3>
                         {snippet.productionReady && (
-                          <span className="px-2 py-0.5 text-xs font-medium bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200 rounded-full">
+                          <span className="px-2 py-0.5 text-xs font-medium bg-s-ok/10 text-s-ok rounded-full">
                             Production Ready
                           </span>
                         )}
                       </div>
-                      <p className="text-sm text-gray-600 dark:text-gray-400">
+                      <p className="text-sm text-s-muted">
                         {snippet.description}
                       </p>
                       <div className="flex items-center space-x-2 mt-2">
@@ -193,7 +193,7 @@ export default function CodeSnippetManager({
                         {snippet.tags.map((tag, index) => (
                           <span
                             key={index}
-                            className="px-2 py-1 text-xs bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 rounded"
+                            className="px-2 py-1 text-xs bg-s-raised text-s-muted rounded"
                           >
                             #{tag}
                           </span>
@@ -204,22 +204,22 @@ export default function CodeSnippetManager({
                 </div>
 
                 {/* Code Preview */}
-                <div className="bg-gray-900 p-4 overflow-x-auto">
-                  <pre className="text-sm text-gray-100 font-mono">
+                <div className="bg-s-sunken p-4 overflow-x-auto">
+                  <pre className="text-sm text-s-text font-mono">
                     <code>{snippet.code}</code>
                   </pre>
                 </div>
 
                 {/* Actions */}
-                <div className="bg-gray-50 dark:bg-gray-800 px-4 py-3 flex items-center justify-between">
+                <div className="bg-s-raised px-4 py-3 flex items-center justify-between">
                   <div className="flex items-center space-x-2">
                     <button
                       onClick={() => handleCopy(snippet)}
-                      className="flex items-center space-x-2 px-3 py-1.5 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 rounded transition-colors"
+                      className="flex items-center space-x-2 px-3 py-1.5 text-sm font-medium text-s-muted hover:bg-s-raised rounded transition-colors"
                     >
                       {copied === snippet.id ? (
                         <>
-                          <Check className="w-4 h-4 text-green-500" />
+                          <Check className="w-4 h-4 text-s-ok" />
                           <span>Copied!</span>
                         </>
                       ) : (
@@ -232,7 +232,7 @@ export default function CodeSnippetManager({
                     
                     <button
                       onClick={() => handleDownload(snippet)}
-                      className="flex items-center space-x-2 px-3 py-1.5 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 rounded transition-colors"
+                      className="flex items-center space-x-2 px-3 py-1.5 text-sm font-medium text-s-muted hover:bg-s-raised rounded transition-colors"
                     >
                       <Download className="w-4 h-4" />
                       <span>Download</span>
@@ -240,7 +240,7 @@ export default function CodeSnippetManager({
                     
                     <button
                       onClick={() => handleShare(snippet)}
-                      className="flex items-center space-x-2 px-3 py-1.5 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 rounded transition-colors"
+                      className="flex items-center space-x-2 px-3 py-1.5 text-sm font-medium text-s-muted hover:bg-s-raised rounded transition-colors"
                     >
                       <Share2 className="w-4 h-4" />
                       <span>Share</span>

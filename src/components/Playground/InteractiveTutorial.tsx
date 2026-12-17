@@ -97,10 +97,10 @@ export default function InteractiveTutorial({
     : true;
 
   return (
-    <div className="flex flex-col h-full bg-white dark:bg-gray-800 border-l border-gray-200 dark:border-gray-700">
+    <div className="flex flex-col h-full bg-s-panel border-l border-s-line">
       {/* Header */}
-      <div className="flex-none px-6 py-4 border-b border-gray-200 dark:border-gray-700">
-        <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-2">
+      <div className="flex-none px-6 py-4 border-b border-s-line">
+        <h2 className="text-[17px] font-semibold text-s-text mb-2">
           Interactive Tutorial
         </h2>
         <div className="flex items-center gap-2">
@@ -119,10 +119,10 @@ export default function InteractiveTutorial({
                 flex items-center justify-center w-8 h-8 rounded-full text-xs font-medium
                 transition-all
                 ${idx === currentStepIndex 
-                  ? 'bg-primary-600 text-white ring-2 ring-primary-300 dark:ring-primary-700' 
+                  ? 'bg-s-accent text-s-accent-ink ring-2 ring-s-accent' 
                   : completedSteps.has(idx)
-                    ? 'bg-green-600 text-white hover:bg-green-700'
-                    : 'bg-gray-200 dark:bg-gray-700 text-gray-500 dark:text-gray-400 cursor-not-allowed'
+                    ? 'bg-s-ok/10 text-s-ok hover:bg-s-ok/20'
+                    : 'bg-s-raised text-s-muted cursor-not-allowed'
                 }
               `}
             >
@@ -136,10 +136,10 @@ export default function InteractiveTutorial({
       <div className="flex-1 overflow-y-auto px-6 py-4 space-y-6">
         {/* Step Title & Description */}
         <div>
-          <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">
+          <h3 className="text-[15px] font-semibold text-s-text mb-2">
             Step {currentStepIndex + 1}: {currentStep.title}
           </h3>
-          <p className="text-gray-600 dark:text-gray-400">
+          <p className="text-s-muted">
             {currentStep.description}
           </p>
         </div>
@@ -147,7 +147,7 @@ export default function InteractiveTutorial({
         {/* Checkpoints */}
         {currentStep.checkpoints && currentStep.checkpoints.length > 0 && (
           <div className="space-y-2">
-            <div className="flex items-center gap-2 text-sm font-medium text-gray-700 dark:text-gray-300">
+            <div className="flex items-center gap-2 text-sm font-medium text-s-muted">
               <Target className="w-4 h-4" />
               <span>Learning Objectives</span>
             </div>
@@ -158,21 +158,21 @@ export default function InteractiveTutorial({
                   className={`
                     flex items-start gap-3 p-3 rounded-lg border
                     ${checkpointsPassed.has(checkpoint.label)
-                      ? 'bg-green-50 dark:bg-green-900/20 border-green-200 dark:border-green-800'
-                      : 'bg-gray-50 dark:bg-gray-900/50 border-gray-200 dark:border-gray-700'
+                      ? 'bg-s-ok/10 border-s-ok/30'
+                      : 'bg-s-raised border-s-line'
                     }
                   `}
                 >
                   {checkpointsPassed.has(checkpoint.label) ? (
-                    <CheckCircle className="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5" />
+                    <CheckCircle className="w-5 h-5 text-s-ok flex-shrink-0 mt-0.5" />
                   ) : (
-                    <Circle className="w-5 h-5 text-gray-400 flex-shrink-0 mt-0.5" />
+                    <Circle className="w-5 h-5 text-s-faint flex-shrink-0 mt-0.5" />
                   )}
                   <span className={`
                     text-sm
                     ${checkpointsPassed.has(checkpoint.label)
-                      ? 'text-green-700 dark:text-green-300'
-                      : 'text-gray-600 dark:text-gray-400'
+                      ? 'text-s-ok'
+                      : 'text-s-muted'
                     }
                   `}>
                     {checkpoint.label}
@@ -185,14 +185,14 @@ export default function InteractiveTutorial({
 
         {/* Explanation */}
         {showExplanation && (
-          <div className="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg p-4">
+          <div className="bg-s-accent-soft border border-s-accent/30 rounded-lg p-4">
             <div className="flex items-start gap-3">
-              <Lightbulb className="w-5 h-5 text-blue-600 dark:text-blue-400 flex-shrink-0 mt-0.5" />
+              <Lightbulb className="w-5 h-5 text-s-accent flex-shrink-0 mt-0.5" />
               <div>
-                <h4 className="font-medium text-blue-900 dark:text-blue-100 mb-2">
+                <h4 className="font-medium text-s-text mb-2">
                   What's Happening?
                 </h4>
-                <div className="text-sm text-blue-800 dark:text-blue-200 prose prose-sm dark:prose-invert">
+                <div className="text-sm text-s-text prose prose-sm prose-invert">
                   {currentStep.explanation}
                 </div>
               </div>
@@ -202,23 +202,23 @@ export default function InteractiveTutorial({
 
         {/* Challenge */}
         {currentStep.challenge && (
-          <div className="bg-purple-50 dark:bg-purple-900/20 border border-purple-200 dark:border-purple-800 rounded-lg p-4">
+          <div className="bg-s-accent-soft border border-s-accent/30 rounded-lg p-4">
             <div className="flex items-start gap-3">
-              <Code2 className="w-5 h-5 text-purple-600 dark:text-purple-400 flex-shrink-0 mt-0.5" />
+              <Code2 className="w-5 h-5 text-s-accent flex-shrink-0 mt-0.5" />
               <div className="flex-1">
-                <h4 className="font-medium text-purple-900 dark:text-purple-100 mb-2">
+                <h4 className="font-medium text-s-text mb-2">
                   Challenge: Now You Try!
                 </h4>
-                <p className="text-sm text-purple-800 dark:text-purple-200 mb-3">
+                <p className="text-sm text-s-text mb-3">
                   {currentStep.challenge.task}
                 </p>
                 {showHints && currentStep.hints && (
                   <div className="mt-3 space-y-2">
-                    <p className="text-xs font-medium text-purple-700 dark:text-purple-300">
+                    <p className="text-xs font-medium text-s-muted">
                       Hints:
                     </p>
                     {currentStep.hints.map((hint, idx) => (
-                      <p key={idx} className="text-sm text-purple-700 dark:text-purple-300 pl-4 border-l-2 border-purple-300">
+                      <p key={idx} className="text-sm text-s-muted pl-4 border-l-2 border-s-accent/30">
                         {hint}
                       </p>
                     ))}
@@ -226,7 +226,7 @@ export default function InteractiveTutorial({
                 )}
                 <button
                   onClick={() => setShowHints(!showHints)}
-                  className="mt-3 text-sm text-purple-600 dark:text-purple-400 hover:text-purple-700 dark:hover:text-purple-300"
+                  className="mt-3 text-sm text-s-accent hover:text-s-accent"
                 >
                   {showHints ? 'Hide' : 'Show'} Hints
                 </button>
@@ -238,32 +238,32 @@ export default function InteractiveTutorial({
         {/* Load Code Button */}
         <button
           onClick={handleLoadStepCode}
-          className="w-full py-2 px-4 bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-300 rounded-lg text-sm font-medium transition-colors"
+          className="w-full py-2 px-4 bg-s-raised hover:bg-s-line text-s-muted rounded-lg text-sm font-medium transition-colors"
         >
           Load Step Code
         </button>
       </div>
 
       {/* Footer Navigation */}
-      <div className="flex-none px-6 py-4 border-t border-gray-200 dark:border-gray-700">
+      <div className="flex-none px-6 py-4 border-t border-s-line">
         <div className="flex items-center justify-between">
           <button
             onClick={handlePrevStep}
             disabled={isFirstStep}
-            className="flex items-center gap-2 px-4 py-2 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+            className="flex items-center gap-2 px-4 py-2 text-sm font-medium text-s-muted hover:bg-s-raised rounded-lg disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
           >
             <ChevronLeft className="w-4 h-4" />
             Previous
           </button>
 
-          <div className="text-sm text-gray-500 dark:text-gray-400">
+          <div className="text-sm text-s-muted">
             {currentStepIndex + 1} / {steps.length}
           </div>
 
           <button
             onClick={handleNextStep}
             disabled={!allCheckpointsPassed}
-            className="flex items-center gap-2 px-4 py-2 text-sm font-medium bg-primary-600 text-white hover:bg-primary-700 rounded-lg disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+            className="bg-s-accent text-s-accent-ink flex items-center gap-2 px-4 py-2 text-sm font-medium hover:bg-s-accent/90 rounded-lg disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
           >
             {isLastStep ? 'Complete' : 'Next'}
             <ChevronRight className="w-4 h-4" />

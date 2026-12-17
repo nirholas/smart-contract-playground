@@ -38,7 +38,7 @@ export default function SkipLinks({ links = defaultLinks }: SkipLinksProps) {
   return (
     <nav 
       aria-label="Skip links"
-      className="sr-only focus-within:not-sr-only focus-within:fixed focus-within:top-0 focus-within:left-0 focus-within:right-0 focus-within:z-[10001] focus-within:bg-white focus-within:dark:bg-gray-900 focus-within:shadow-lg"
+      className="sr-only focus-within:not-sr-only focus-within:fixed focus-within:top-0 focus-within:left-0 focus-within:right-0 focus-within:z-[10001] focus-within:bg-s-panel"
     >
       <ul className="flex gap-2 p-2">
         {links.map((link, index) => (
@@ -52,11 +52,7 @@ export default function SkipLinks({ links = defaultLinks }: SkipLinksProps) {
               onFocus={() => setFocusedIndex(index)}
               onBlur={() => setFocusedIndex(-1)}
               className={`
-                inline-block px-4 py-2 font-medium rounded-lg
-                bg-primary-600 text-white
-                focus:ring-4 focus:ring-primary-300 focus:outline-none
-                hover:bg-primary-700
-                transform transition-all
+                bg-s-accent text-s-accent-ink inline-block px-4 py-2 font-medium rounded-lg focus:ring-4 focus:ring-s-accent/25 focus:outline-none hover:bg-s-accent/90 transition-all
                 ${focusedIndex === index ? 'scale-100 opacity-100' : 'scale-95 opacity-0 focus:scale-100 focus:opacity-100'}
               `}
             >

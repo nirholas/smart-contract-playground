@@ -277,11 +277,11 @@ export default function CollaborativeArena({
 
   const getDifficultyColor = (diff: string) => {
     switch (diff) {
-      case 'easy': return 'text-green-600 bg-green-100';
-      case 'medium': return 'text-yellow-600 bg-yellow-100';
-      case 'hard': return 'text-orange-600 bg-orange-100';
-      case 'insane': return 'text-red-600 bg-red-100';
-      default: return 'text-gray-600 bg-gray-100';
+      case 'easy': return 'text-s-ok bg-s-ok/10';
+      case 'medium': return 'text-s-warn bg-s-warn/10';
+      case 'hard': return 'text-s-warn bg-s-warn/10';
+      case 'insane': return 'text-s-err bg-s-err/10';
+      default: return 'text-s-muted bg-s-raised';
     }
   };
 
@@ -296,19 +296,19 @@ export default function CollaborativeArena({
   };
 
   return (
-    <div className="h-full flex flex-col bg-gradient-to-br from-violet-50 to-fuchsia-50 dark:from-gray-900 dark:to-violet-900/20">
+    <div className="bg-s-panel h-full flex flex-col">
       {/* Header */}
-      <div className="p-4 bg-gradient-to-r from-violet-600 to-fuchsia-600 text-white">
+      <div className="bg-s-panel p-4 text-s-text">
         <div className="flex items-center justify-between mb-3">
           <div className="flex items-center space-x-2">
             <Users className="w-6 h-6" />
-            <h3 className="font-bold text-lg">Collaborative Arena</h3>
-            <span className="px-2 py-0.5 text-xs bg-amber-400/20 text-amber-200 rounded border border-amber-400/30">
+            <h3 className="font-semibold text-[15px]">Collaborative Arena</h3>
+            <span className="px-2 py-0.5 text-xs bg-s-warn/10 text-s-warn rounded border border-s-warn/30">
               Concept Demo
             </span>
           </div>
           <div className="flex items-center space-x-2">
-            <div className="px-3 py-1 bg-white/20 rounded-full text-sm">
+            <div className="px-3 py-1 bg-s-raised rounded-full text-sm">
               <Trophy className="w-4 h-4 inline mr-1" />
               {collaborationScore} pts
             </div>
@@ -340,25 +340,25 @@ export default function CollaborativeArena({
 
       {/* Active Challenge Banner */}
       {challenge && (
-        <div className="p-4 bg-gradient-to-r from-amber-100 to-orange-100 dark:from-amber-900/30 dark:to-orange-900/30 border-b border-amber-300 dark:border-amber-800">
+        <div className="bg-s-panel p-4 border-b border-s-warn/30">
           <div className="flex items-center justify-between">
             <div>
-              <h4 className="font-bold text-amber-900 dark:text-amber-100">{challenge.title}</h4>
-              <p className="text-xs text-amber-700 dark:text-amber-300">{challenge.description}</p>
+              <h4 className="font-semibold text-s-text">{challenge.title}</h4>
+              <p className="text-xs text-s-warn">{challenge.description}</p>
             </div>
             <div className="text-center">
-              <div className="text-2xl font-bold text-amber-900 dark:text-amber-100">
+              <div className="text-2xl font-semibold text-s-text">
                 <Timer className="w-5 h-5 inline mr-1" />
                 {Math.floor((timeRemaining || 0) / 60)}:{String((timeRemaining || 0) % 60).padStart(2, '0')}
               </div>
-              <div className="text-xs text-amber-700 dark:text-amber-300">
+              <div className="text-xs text-s-warn">
                 🏆 {challenge.bounty} points
               </div>
             </div>
           </div>
           <button
             onClick={submitSolution}
-            className="mt-3 w-full px-4 py-2 bg-gradient-to-r from-green-600 to-emerald-600 text-white rounded-lg font-medium hover:from-green-700 hover:to-emerald-700 transition-all"
+            className="bg-s-accent text-s-accent-ink mt-3 w-full px-4 py-2 rounded-lg font-medium transition-all"
           >
             <Rocket className="w-4 h-4 inline mr-2" />
             Submit Solution
@@ -368,9 +368,9 @@ export default function CollaborativeArena({
 
       <div className="flex-1 flex overflow-hidden">
         {/* Participants Panel */}
-        <div className="w-64 border-r border-violet-200 dark:border-violet-800 bg-white/50 dark:bg-gray-800/50 overflow-y-auto">
+        <div className="w-64 border-r border-s-accent/30 bg-s-raised overflow-y-auto">
           <div className="p-4">
-            <h4 className="text-sm font-bold mb-3 flex items-center">
+            <h4 className="text-[14px] font-semibold mb-3 flex items-center">
               <Users className="w-4 h-4 mr-2" />
               Active Coders ({participants.length})
             </h4>
@@ -379,7 +379,7 @@ export default function CollaborativeArena({
               {participants.map((participant) => (
                 <div
                   key={participant.id}
-                  className="p-3 rounded-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700"
+                  className="p-3 rounded-lg bg-s-panel border border-s-line"
                   style={{ borderLeft: `4px solid ${participant.color}` }}
                 >
                   <div className="flex items-center justify-between mb-2">
@@ -387,7 +387,7 @@ export default function CollaborativeArena({
                       <span className="text-2xl">{participant.avatar}</span>
                       <div>
                         <div className="font-semibold text-sm">{participant.name}</div>
-                        <div className="text-xs text-gray-500 flex items-center space-x-1">
+                        <div className="text-xs text-s-muted flex items-center space-x-1">
                           <span>{getRankBadge(participant.rank)}</span>
                           <span>{participant.rank}</span>
                         </div>
@@ -396,11 +396,11 @@ export default function CollaborativeArena({
                   </div>
 
                   <div className="flex items-center justify-between text-xs">
-                    <span className="text-gray-600 dark:text-gray-400">
+                    <span className="text-s-muted">
                       {participant.status === 'typing' ? '✍️ typing...' : 
                        participant.status === 'thinking' ? '🤔 thinking...' : '💤 idle'}
                     </span>
-                    <span className="font-bold text-violet-600">
+                    <span className="font-semibold text-s-accent">
                       <Star className="w-3 h-3 inline" /> {participant.score}
                     </span>
                   </div>
@@ -410,27 +410,27 @@ export default function CollaborativeArena({
 
             {/* Spawn AI Helpers */}
             <div className="space-y-2">
-              <h5 className="text-xs font-bold text-gray-600 dark:text-gray-400 mb-2">
+              <h5 className="text-[14px] font-semibold text-s-muted mb-2">
                 ✨ Summon AI Helpers
               </h5>
               <button
                 onClick={() => spawnAIAssistant('copilot')}
                 disabled={aiAssistants.some(ai => ai.name.includes('CodePilot'))}
-                className="w-full px-3 py-2 bg-violet-100 dark:bg-violet-900/30 text-violet-700 dark:text-violet-300 rounded-lg text-xs font-medium hover:bg-violet-200 dark:hover:bg-violet-900/50 transition-all disabled:opacity-50"
+                className="w-full px-3 py-2 bg-s-accent-soft text-s-accent rounded-lg text-xs font-medium hover:bg-s-raised transition-all disabled:opacity-50"
               >
                 🤖 Code Copilot
               </button>
               <button
                 onClick={() => spawnAIAssistant('mentor')}
                 disabled={aiAssistants.some(ai => ai.name.includes('Professor'))}
-                className="w-full px-3 py-2 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-300 rounded-lg text-xs font-medium hover:bg-green-200 dark:hover:bg-green-900/50 transition-all disabled:opacity-50"
+                className="w-full px-3 py-2 bg-s-ok/10 text-s-ok rounded-lg text-xs font-medium hover:bg-s-ok/20 transition-all disabled:opacity-50"
               >
                 👨‍🏫 AI Mentor
               </button>
               <button
                 onClick={() => spawnAIAssistant('critic')}
                 disabled={aiAssistants.some(ai => ai.name.includes('Auditor'))}
-                className="w-full px-3 py-2 bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-300 rounded-lg text-xs font-medium hover:bg-red-200 dark:hover:bg-red-900/50 transition-all disabled:opacity-50"
+                className="w-full px-3 py-2 bg-s-err/10 text-s-err rounded-lg text-xs font-medium hover:bg-s-err/20 transition-all disabled:opacity-50"
               >
                 🔍 Security Critic
               </button>
@@ -443,8 +443,8 @@ export default function CollaborativeArena({
           <div className="flex-1 flex flex-col">
             {/* Challenges */}
             {!challenge && (
-              <div className="p-4 bg-gradient-to-r from-violet-100 to-fuchsia-100 dark:from-violet-900/20 dark:to-fuchsia-900/20 border-b border-violet-200 dark:border-violet-800">
-                <h4 className="text-sm font-bold mb-3 flex items-center">
+              <div className="bg-s-panel p-4 border-b border-s-accent/30">
+                <h4 className="text-[14px] font-semibold mb-3 flex items-center">
                   <Target className="w-4 h-4 mr-2" />
                   Available Challenges
                 </h4>
@@ -453,7 +453,7 @@ export default function CollaborativeArena({
                     <button
                       key={ch.id}
                       onClick={() => startChallenge(ch.id)}
-                      className="w-full p-3 bg-white dark:bg-gray-800 rounded-lg text-left hover:shadow-lg transition-all border border-violet-200 dark:border-violet-700"
+                      className="w-full p-3 bg-s-panel rounded-lg text-left transition-all border border-s-accent/30"
                     >
                       <div className="flex items-center justify-between mb-2">
                         <span className="font-semibold text-sm">{ch.title}</span>
@@ -461,12 +461,12 @@ export default function CollaborativeArena({
                           {ch.difficulty}
                         </span>
                       </div>
-                      <p className="text-xs text-gray-600 dark:text-gray-400 mb-2">{ch.description}</p>
+                      <p className="text-xs text-s-muted mb-2">{ch.description}</p>
                       <div className="flex items-center justify-between text-xs">
-                        <span className="text-gray-500">
+                        <span className="text-s-muted">
                           <Timer className="w-3 h-3 inline" /> {ch.timeLimit}s
                         </span>
-                        <span className="text-amber-600 font-bold">
+                        <span className="text-s-warn font-semibold">
                           <Trophy className="w-3 h-3 inline" /> {ch.bounty} pts
                         </span>
                       </div>
@@ -483,19 +483,19 @@ export default function CollaborativeArena({
                   key={msg.id}
                   className={`p-3 rounded-lg ${
                     msg.type === 'system'
-                      ? 'bg-blue-100 dark:bg-blue-900/30 text-blue-800 dark:text-blue-200'
+                      ? 'bg-s-accent-soft text-s-accent'
                       : msg.type === 'achievement'
-                      ? 'bg-green-100 dark:bg-green-900/30 text-green-800 dark:text-green-200'
+                      ? 'bg-s-ok/10 text-s-ok'
                       : msg.type === 'hint'
-                      ? 'bg-amber-100 dark:bg-amber-900/30 text-amber-800 dark:text-amber-200'
-                      : 'bg-white dark:bg-gray-800 text-gray-800 dark:text-gray-200'
+                      ? 'bg-s-warn/10 text-s-warn'
+                      : 'bg-s-panel text-s-text'
                   }`}
                 >
                   <div className="flex items-start space-x-2">
                     <span className="font-semibold text-sm">{msg.sender}:</span>
                     <span className="text-sm flex-1">{msg.message}</span>
                   </div>
-                  <div className="text-xs text-gray-500 mt-1">
+                  <div className="text-xs text-s-muted mt-1">
                     {new Date(msg.timestamp).toLocaleTimeString()}
                   </div>
                 </div>
@@ -503,12 +503,12 @@ export default function CollaborativeArena({
             </div>
 
             {/* Input */}
-            <div className="p-4 border-t border-violet-200 dark:border-violet-800 bg-white dark:bg-gray-800">
+            <div className="p-4 border-t border-s-accent/30 bg-s-panel">
               <div className="flex space-x-2">
                 <input
                   type="text"
                   placeholder="Send a message..."
-                  className="flex-1 px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100"
+                  className="flex-1 px-4 py-2 border border-s-line rounded-lg bg-s-panel text-s-text"
                   onKeyPress={(e) => {
                     if (e.key === 'Enter' && e.currentTarget.value) {
                       addMessage('You', e.currentTarget.value, 'chat');
@@ -516,7 +516,7 @@ export default function CollaborativeArena({
                     }
                   }}
                 />
-                <button className="px-4 py-2 bg-violet-600 text-white rounded-lg hover:bg-violet-700 transition-all">
+                <button className="bg-s-accent text-s-accent-ink px-4 py-2 rounded-lg hover:bg-s-accent/90 transition-all">
                   <MessageSquare className="w-5 h-5" />
                 </button>
               </div>
@@ -526,12 +526,12 @@ export default function CollaborativeArena({
       </div>
 
       {/* Leaderboard Footer */}
-      <div className="p-3 bg-gradient-to-r from-violet-100 to-fuchsia-100 dark:from-violet-900/30 dark:to-fuchsia-900/30 border-t border-violet-200 dark:border-violet-800">
+      <div className="bg-s-panel p-3 border-t border-s-accent/30">
         <div className="flex items-center justify-between text-xs">
-          <span className="text-gray-600 dark:text-gray-400">
+          <span className="text-s-muted">
             🎯 {participants.length} active • {messages.filter(m => m.type === 'chat').length} messages
           </span>
-          <span className="text-gray-600 dark:text-gray-400 flex items-center space-x-1">
+          <span className="text-s-muted flex items-center space-x-1">
             <TrendingUp className="w-3 h-3" />
             <span>Collaboration Score: {collaborationScore}</span>
           </span>

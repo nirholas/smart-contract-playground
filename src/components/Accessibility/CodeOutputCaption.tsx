@@ -30,50 +30,50 @@ interface CodeOutputCaptionProps {
 const typeConfig = {
   success: {
     icon: CheckCircle,
-    bgColor: 'bg-green-50 dark:bg-green-900/20',
-    borderColor: 'border-green-200 dark:border-green-800',
-    textColor: 'text-green-700 dark:text-green-300',
-    iconColor: 'text-green-500',
+    bgColor: 'bg-s-ok/10',
+    borderColor: 'border-s-ok/30',
+    textColor: 'text-s-ok',
+    iconColor: 'text-s-ok',
     label: 'Success',
   },
   error: {
     icon: XCircle,
-    bgColor: 'bg-red-50 dark:bg-red-900/20',
-    borderColor: 'border-red-200 dark:border-red-800',
-    textColor: 'text-red-700 dark:text-red-300',
-    iconColor: 'text-red-500',
+    bgColor: 'bg-s-err/10',
+    borderColor: 'border-s-err/30',
+    textColor: 'text-s-err',
+    iconColor: 'text-s-err',
     label: 'Error',
   },
   warning: {
     icon: AlertTriangle,
-    bgColor: 'bg-yellow-50 dark:bg-yellow-900/20',
-    borderColor: 'border-yellow-200 dark:border-yellow-800',
-    textColor: 'text-yellow-700 dark:text-yellow-300',
-    iconColor: 'text-yellow-500',
+    bgColor: 'bg-s-warn/10',
+    borderColor: 'border-s-warn/30',
+    textColor: 'text-s-warn',
+    iconColor: 'text-s-warn',
     label: 'Warning',
   },
   info: {
     icon: Info,
-    bgColor: 'bg-blue-50 dark:bg-blue-900/20',
-    borderColor: 'border-blue-200 dark:border-blue-800',
-    textColor: 'text-blue-700 dark:text-blue-300',
-    iconColor: 'text-blue-500',
+    bgColor: 'bg-s-accent-soft',
+    borderColor: 'border-s-accent/30',
+    textColor: 'text-s-muted',
+    iconColor: 'text-s-accent',
     label: 'Info',
   },
   pending: {
     icon: Clock,
-    bgColor: 'bg-gray-50 dark:bg-gray-800',
-    borderColor: 'border-gray-200 dark:border-gray-700',
-    textColor: 'text-gray-700 dark:text-gray-300',
-    iconColor: 'text-gray-500',
+    bgColor: 'bg-s-raised',
+    borderColor: 'border-s-line',
+    textColor: 'text-s-muted',
+    iconColor: 'text-s-muted',
     label: 'Pending',
   },
   output: {
     icon: Terminal,
-    bgColor: 'bg-gray-900 dark:bg-gray-950',
-    borderColor: 'border-gray-700 dark:border-gray-600',
-    textColor: 'text-gray-100',
-    iconColor: 'text-gray-400',
+    bgColor: 'bg-s-sunken',
+    borderColor: 'border-s-line',
+    textColor: 'text-s-text',
+    iconColor: 'text-s-muted',
     label: 'Output',
   },
 };
@@ -190,7 +190,7 @@ export function ExecutionLog({ entries, title = 'Execution Log', className }: Ex
       aria-live="polite"
       className={cn('space-y-2', className)}
     >
-      <h3 className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">
+      <h3 className="text-[14px] font-medium text-s-muted mb-3">
         {title}
       </h3>
       
@@ -229,7 +229,7 @@ export function ExecutionLog({ entries, title = 'Execution Log', className }: Ex
       })}
 
       {entries.length === 0 && (
-        <p className="text-sm text-gray-500 italic">No execution output yet</p>
+        <p className="text-sm text-s-muted italic">No execution output yet</p>
       )}
     </div>
   );
@@ -263,15 +263,15 @@ export function ConsoleOutput({
       role="region"
       aria-label={`Console output, ${lines.length} lines`}
       className={cn(
-        'bg-gray-900 rounded-lg overflow-hidden',
+        'bg-s-sunken rounded-lg overflow-hidden',
         className
       )}
     >
-      <div className="flex items-center justify-between px-4 py-2 bg-gray-800 border-b border-gray-700">
-        <span className="text-xs text-gray-400 uppercase tracking-wide">
+      <div className="flex items-center justify-between px-4 py-2 bg-s-panel border-b border-s-line">
+        <span className="text-xs text-s-muted uppercase tracking-wide">
           {language} Output
         </span>
-        <span className="text-xs text-gray-500">
+        <span className="text-xs text-s-muted">
           {lines.length} line{lines.length !== 1 ? 's' : ''}
         </span>
       </div>
@@ -282,12 +282,12 @@ export function ConsoleOutput({
         tabIndex={0}
         aria-label="Console output content"
       >
-        <code className="text-gray-100">
+        <code className="text-s-text">
           {lineNumbers ? (
             lines.map((line, i) => (
               <div key={i} className="flex">
                 <span 
-                  className="select-none text-gray-600 text-right pr-4 w-12"
+                  className="select-none text-s-muted text-right pr-4 w-12"
                   aria-hidden="true"
                 >
                   {i + 1}

@@ -4,6 +4,7 @@
  * 💫 Small steps lead to big achievements 🏔️
  */
 
+import { defineStudioThemes, studioTheme } from '@/studio/monacoTheme';
 import { useState, useEffect, useRef, useEffectEvent } from 'react';
 import Editor from '@monaco-editor/react';
 import {
@@ -87,9 +88,9 @@ export default function FullStackPlayground({
   };
 
   const difficultyColors = {
-    Beginner: 'bg-green-100 dark:bg-green-900 text-green-700 dark:text-green-300',
-    Intermediate: 'bg-yellow-100 dark:bg-yellow-900 text-yellow-700 dark:text-yellow-300',
-    Advanced: 'bg-red-100 dark:bg-red-900 text-red-700 dark:text-red-300'
+    Beginner: 'bg-s-ok/10 text-s-ok',
+    Intermediate: 'bg-s-warn/10 text-s-warn',
+    Advanced: 'bg-s-err/10 text-s-err'
   };
 
   // Log to console
@@ -266,12 +267,12 @@ export default function FullStackPlayground({
   }, []);
 
   return (
-    <div className="h-screen flex flex-col bg-gray-900">
+    <div className="h-screen flex flex-col bg-s-sunken">
       {/* Header */}
-      <header className="flex-none bg-gray-800 border-b border-gray-700 px-4 py-3">
+      <header className="flex-none bg-s-panel border-b border-s-line px-4 py-3">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-4">
-            <h1 className="text-lg font-bold text-white">{title}</h1>
+            <h1 className="text-[28px] tracking-tight font-semibold text-s-text">{title}</h1>
             <span className={`px-2 py-0.5 text-xs font-medium rounded-full ${difficultyColors[difficulty]}`}>
               {difficulty}
             </span>
@@ -280,7 +281,7 @@ export default function FullStackPlayground({
             <button
               onClick={handleDeploy}
               disabled={isDeploying}
-              className="flex items-center gap-2 px-4 py-2 bg-green-600 hover:bg-green-700 disabled:bg-green-800 text-white rounded-lg font-medium transition-colors"
+              className="bg-s-accent text-s-accent-ink flex items-center gap-2 px-4 py-2 hover:bg-s-accent/90 disabled:bg-s-raised disabled:text-s-faint rounded-lg font-medium transition-colors"
             >
               {isDeploying ? (
                 <>
@@ -296,23 +297,23 @@ export default function FullStackPlayground({
             </button>
           </div>
         </div>
-        <p className="text-sm text-gray-400 mt-1">{description}</p>
+        <p className="text-sm text-s-muted mt-1">{description}</p>
       </header>
 
       {/* Main Content */}
       <div className="flex-1 flex overflow-hidden">
         {/* Left: Code Editor */}
-        <div className="w-1/2 flex flex-col border-r border-gray-700">
+        <div className="w-1/2 flex flex-col border-r border-s-line">
           {/* File Tabs */}
-          <div className="flex-none flex items-center bg-gray-800 border-b border-gray-700 overflow-x-auto">
+          <div className="flex-none flex items-center bg-s-panel border-b border-s-line overflow-x-auto">
             {files.map(file => (
               <button
                 key={file.id}
                 onClick={() => setActiveFileId(file.id)}
-                className={`flex items-center gap-2 px-4 py-2 text-sm font-medium border-r border-gray-700 transition-colors ${
+                className={`flex items-center gap-2 px-4 py-2 text-sm font-medium border-r border-s-line transition-colors ${
                   activeFileId === file.id
-                    ? 'bg-gray-900 text-white'
-                    : 'text-gray-400 hover:text-white hover:bg-gray-700'
+                    ? 'bg-s-sunken text-s-text'
+                    : 'text-s-muted hover:text-s-text hover:bg-s-raised'
                 }`}
               >
                 <FileCode className="w-4 h-4" />
@@ -322,10 +323,10 @@ export default function FullStackPlayground({
             <div className="flex-1" />
             <button
               onClick={() => handleCopy(activeFile.code, activeFile.id)}
-              className="flex items-center gap-2 px-3 py-2 text-sm text-gray-400 hover:text-white transition-colors"
+              className="flex items-center gap-2 px-3 py-2 text-sm text-s-muted hover:text-s-text transition-colors"
             >
               {copied === activeFile.id ? (
-                <CheckCircle className="w-4 h-4 text-green-500" />
+                <CheckCircle className="w-4 h-4 text-s-ok" />
               ) : (
                 <Copy className="w-4 h-4" />
               )}
@@ -339,7 +340,8 @@ export default function FullStackPlayground({
               language={activeFile.language}
               value={activeFile.code}
               onChange={(value) => handleCodeChange(activeFile.id, value || '')}
-              theme="vs-dark"
+              theme={studioTheme('dark')}
+              beforeMount={defineStudioThemes}
               options={{
                 minimap: { enabled: false },
                 fontSize: 13,
@@ -357,26 +359,26 @@ export default function FullStackPlayground({
         {/* Right: Preview + Contract Interaction */}
         <div className="w-1/2 flex flex-col">
           {/* Preview Header */}
-          <div className="flex-none flex items-center justify-between bg-gray-800 border-b border-gray-700 px-4 py-2">
+          <div className="flex-none flex items-center justify-between bg-s-panel border-b border-s-line px-4 py-2">
             <div className="flex items-center gap-3">
-              <Globe className="w-4 h-4 text-gray-400" />
-              <span className="text-sm font-medium text-white">Live Preview</span>
+              <Globe className="w-4 h-4 text-s-faint" />
+              <span className="text-sm font-medium text-s-text">Live Preview</span>
               {contractAddress && (
-                <span className="flex items-center gap-1 px-2 py-0.5 bg-green-900 text-green-300 text-xs rounded-full">
+                <span className="flex items-center gap-1 px-2 py-0.5 bg-s-ok/10 text-s-ok text-xs rounded-full">
                   <CheckCircle2 className="w-3 h-3" />
                   Deployed
                 </span>
               )}
             </div>
-            <div className="flex items-center gap-1 bg-gray-900 rounded-lg p-1">
+            <div className="flex items-center gap-1 bg-s-sunken rounded-lg p-1">
               {(Object.keys(viewportSizes) as ViewportSize[]).map(size => (
                 <button
                   key={size}
                   onClick={() => setViewport(size)}
                   className={`p-1.5 rounded transition-colors ${
                     viewport === size
-                      ? 'bg-gray-700 text-white'
-                      : 'text-gray-500 hover:text-white'
+                      ? 'bg-s-raised text-s-text'
+                      : 'text-s-muted hover:text-s-text'
                   }`}
                   title={viewportSizes[size].label}
                 >
@@ -389,9 +391,9 @@ export default function FullStackPlayground({
           {/* Preview + Contract Panel */}
           <div className="flex-1 flex flex-col overflow-hidden">
             {/* Live Preview */}
-            <div className="flex-1 bg-gray-950 flex items-center justify-center overflow-auto p-4">
+            <div className="flex-1 bg-s-sunken flex items-center justify-center overflow-auto p-4">
               <div
-                className="bg-white h-full shadow-2xl rounded-lg overflow-hidden"
+                className="bg-s-panel h-full rounded-lg overflow-hidden"
                 style={{ width: viewportSizes[viewport].width, maxWidth: '100%' }}
               >
                 <iframe
@@ -405,8 +407,8 @@ export default function FullStackPlayground({
 
             {/* Contract Interaction Panel */}
             {contractAddress && contractFunctions.length > 0 && (
-              <div className="flex-none bg-gray-800 border-t border-gray-700 p-4 max-h-48 overflow-auto">
-                <h3 className="text-sm font-semibold text-white mb-3 flex items-center gap-2">
+              <div className="flex-none bg-s-panel border-t border-s-line p-4 max-h-48 overflow-auto">
+                <h3 className="text-[14px] font-semibold text-s-text mb-3 flex items-center gap-2">
                   <Terminal className="w-4 h-4" />
                   Contract Functions
                 </h3>
@@ -414,14 +416,14 @@ export default function FullStackPlayground({
                   {contractFunctions.map(fn => (
                     <div
                       key={fn.name}
-                      className="bg-gray-900 rounded-lg p-3"
+                      className="bg-s-sunken rounded-lg p-3"
                     >
                       <div className="flex items-center justify-between mb-2">
-                        <span className="text-sm font-mono text-white">{fn.name}()</span>
+                        <span className="text-sm font-mono text-s-text">{fn.name}()</span>
                         <span className={`text-xs px-2 py-0.5 rounded ${
                           fn.type === 'read' 
-                            ? 'bg-blue-900 text-blue-300' 
-                            : 'bg-orange-900 text-orange-300'
+                            ? 'bg-s-accent-soft text-s-accent' 
+                            : 'bg-s-warn/10 text-s-warn'
                         }`}>
                           {fn.type}
                         </span>
@@ -431,7 +433,7 @@ export default function FullStackPlayground({
                           key={input.name}
                           type="text"
                           placeholder={`${input.name} (${input.type})`}
-                          className="w-full px-2 py-1 text-xs bg-gray-800 border border-gray-700 rounded text-white mb-2"
+                          className="w-full px-2 py-1 text-xs bg-s-panel border border-s-line rounded text-s-text mb-2"
                           onChange={e => setFunctionInputs(prev => ({
                             ...prev,
                             [fn.name]: { ...prev[fn.name], [input.name]: e.target.value }
@@ -442,8 +444,8 @@ export default function FullStackPlayground({
                         onClick={() => handleFunctionCall(fn)}
                         className={`w-full py-1 text-xs font-medium rounded ${
                           fn.type === 'read'
-                            ? 'bg-blue-600 hover:bg-blue-700 text-white'
-                            : 'bg-orange-600 hover:bg-orange-700 text-white'
+                            ? 'bg-s-accent text-s-accent-ink hover:bg-s-accent/90'
+                            : 'bg-s-warn/10 text-s-warn hover:bg-s-warn/20'
                         }`}
                       >
                         {fn.type === 'read' ? 'Query' : 'Execute'}
@@ -456,16 +458,16 @@ export default function FullStackPlayground({
           </div>
 
           {/* Console */}
-          <div className={`flex-none bg-gray-900 border-t border-gray-700 transition-all ${showConsole ? 'h-32' : 'h-8'}`}>
+          <div className={`flex-none bg-s-sunken border-t border-s-line transition-all ${showConsole ? 'h-32' : 'h-8'}`}>
             <button
               onClick={() => setShowConsole(!showConsole)}
-              className="w-full flex items-center justify-between px-4 py-1 text-sm text-gray-400 hover:text-white"
+              className="w-full flex items-center justify-between px-4 py-1 text-sm text-s-muted hover:text-s-text"
             >
               <div className="flex items-center gap-2">
                 <Terminal className="w-4 h-4" />
                 Console
                 {consoleMessages.length > 0 && (
-                  <span className="px-1.5 py-0.5 bg-gray-700 rounded text-xs">
+                  <span className="px-1.5 py-0.5 bg-s-raised rounded text-xs">
                     {consoleMessages.length}
                   </span>
                 )}
@@ -475,20 +477,20 @@ export default function FullStackPlayground({
             {showConsole && (
               <div className="h-24 overflow-auto px-4 py-2 font-mono text-xs space-y-1">
                 {consoleMessages.length === 0 ? (
-                  <div className="text-gray-500">No messages yet. Deploy the contract to get started.</div>
+                  <div className="text-s-muted">No messages yet. Deploy the contract to get started.</div>
                 ) : (
                   consoleMessages.map((msg, i) => (
                     <div
                       key={i}
                       className={`flex items-start gap-2 ${
-                        msg.type === 'error' ? 'text-red-400' :
-                        msg.type === 'warn' ? 'text-yellow-400' :
-                        msg.type === 'success' ? 'text-green-400' :
-                        msg.type === 'info' ? 'text-blue-400' :
-                        'text-gray-300'
+                        msg.type === 'error' ? 'text-s-err' :
+                        msg.type === 'warn' ? 'text-s-warn' :
+                        msg.type === 'success' ? 'text-s-ok' :
+                        msg.type === 'info' ? 'text-s-accent' :
+                        'text-s-muted'
                       }`}
                     >
-                      <span className="text-gray-600">
+                      <span className="text-s-muted">
                         {new Date(msg.timestamp).toLocaleTimeString()}
                       </span>
                       <span>{msg.message}</span>

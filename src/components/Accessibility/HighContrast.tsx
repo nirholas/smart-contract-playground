@@ -135,9 +135,9 @@ interface FocusVisibleProps {
 
 export function FocusVisible({ children, ringColor = 'primary' }: FocusVisibleProps) {
   const ringClasses = {
-    primary: 'focus-visible:ring-primary-500',
-    white: 'focus-visible:ring-white',
-    black: 'focus-visible:ring-black',
+    primary: 'focus-visible:ring-s-accent',
+    white: 'focus-visible:ring-s-accent',
+    black: 'focus-visible:ring-s-accent',
   };
 
   return (

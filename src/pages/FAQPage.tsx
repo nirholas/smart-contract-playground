@@ -199,27 +199,27 @@ export default function FAQPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
+    <div className="min-h-screen bg-s-bg">
       {/* Hero */}
-      <div className="bg-gradient-to-r from-blue-600 to-purple-600 text-white py-16">
+      <div className="bg-s-panel text-s-text py-16">
         <div className="container mx-auto px-4 text-center">
           <HelpCircle className="w-16 h-16 mx-auto mb-6 opacity-80" />
-          <h1 className="text-4xl md:text-5xl font-black mb-4">
+          <h1 className="text-[28px] tracking-tight font-semibold mb-4">
             Frequently Asked Questions
           </h1>
-          <p className="text-xl text-blue-100 mb-8">
+          <p className="text-xl text-s-muted mb-8">
             Find answers to common questions about Web3 development
           </p>
           
           {/* Search */}
           <div className="relative max-w-2xl mx-auto">
-            <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
+            <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-s-faint w-5 h-5" />
             <input
               type="text"
               placeholder="Search questions..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-12 pr-4 py-4 rounded-xl text-gray-900 dark:text-white bg-white dark:bg-gray-800 shadow-lg focus:outline-none focus:ring-2 focus:ring-white/50"
+              className="w-full pl-12 pr-4 py-4 rounded-xl text-s-text bg-s-panel focus:outline-none focus:ring-2 focus:ring-s-accent/25"
             />
           </div>
         </div>
@@ -233,8 +233,8 @@ export default function FAQPage() {
               onClick={() => setSelectedCategory(null)}
               className={`px-4 py-2 rounded-full text-sm font-medium transition-all ${
                 !selectedCategory
-                  ? 'bg-blue-600 text-white'
-                  : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700'
+                  ? 'bg-s-accent text-s-accent-ink'
+                  : 'bg-s-raised text-s-muted hover:bg-s-line'
               }`}
             >
               All Questions
@@ -245,8 +245,8 @@ export default function FAQPage() {
                 onClick={() => setSelectedCategory(category.id)}
                 className={`px-4 py-2 rounded-full text-sm font-medium transition-all flex items-center space-x-2 ${
                   selectedCategory === category.id
-                    ? 'bg-blue-600 text-white'
-                    : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700'
+                    ? 'bg-s-accent text-s-accent-ink'
+                    : 'bg-s-raised text-s-muted hover:bg-s-line'
                 }`}
               >
                 {category.icon}
@@ -260,35 +260,35 @@ export default function FAQPage() {
             {filteredFaqs.map(faq => (
               <div
                 key={faq.id}
-                className="bg-white dark:bg-gray-800 rounded-xl shadow-lg overflow-hidden"
+                className="bg-s-panel rounded-xl overflow-hidden"
               >
                 <button
                   onClick={() => toggleItem(faq.id)}
-                  className="w-full px-6 py-4 flex items-center justify-between text-left hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
+                  className="w-full px-6 py-4 flex items-center justify-between text-left hover:bg-s-raised transition-colors"
                 >
                   <span className="font-semibold text-lg pr-4">{faq.question}</span>
                   {expandedItems.includes(faq.id) ? (
-                    <ChevronUp className="w-5 h-5 text-gray-400 flex-shrink-0" />
+                    <ChevronUp className="w-5 h-5 text-s-faint flex-shrink-0" />
                   ) : (
-                    <ChevronDown className="w-5 h-5 text-gray-400 flex-shrink-0" />
+                    <ChevronDown className="w-5 h-5 text-s-faint flex-shrink-0" />
                   )}
                 </button>
                 
                 {expandedItems.includes(faq.id) && (
                   <div className="px-6 pb-4">
-                    <p className="text-gray-600 dark:text-gray-400 mb-4">
+                    <p className="text-s-muted mb-4">
                       {faq.answer}
                     </p>
                     
-                    <div className="flex items-center justify-between pt-4 border-t border-gray-100 dark:border-gray-700">
+                    <div className="flex items-center justify-between pt-4 border-t border-s-line">
                       <div className="flex items-center space-x-4">
-                        <span className="text-sm text-gray-500">Was this helpful?</span>
+                        <span className="text-sm text-s-muted">Was this helpful?</span>
                         <button
                           onClick={() => voteHelpful(faq.id, 'up')}
                           className={`p-2 rounded-lg transition-colors ${
                             helpfulVotes[faq.id] === 'up'
-                              ? 'bg-green-100 text-green-600 dark:bg-green-900/30 dark:text-green-400'
-                              : 'hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-500'
+                              ? 'bg-s-ok/10 text-s-ok'
+                              : 'hover:bg-s-raised text-s-muted'
                           }`}
                         >
                           <ThumbsUp className="w-4 h-4" />
@@ -297,18 +297,18 @@ export default function FAQPage() {
                           onClick={() => voteHelpful(faq.id, 'down')}
                           className={`p-2 rounded-lg transition-colors ${
                             helpfulVotes[faq.id] === 'down'
-                              ? 'bg-red-100 text-red-600 dark:bg-red-900/30 dark:text-red-400'
-                              : 'hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-500'
+                              ? 'bg-s-err/10 text-s-err'
+                              : 'hover:bg-s-raised text-s-muted'
                           }`}
                         >
                           <ThumbsDown className="w-4 h-4" />
                         </button>
-                        <span className="text-sm text-gray-400">
+                        <span className="text-sm text-s-muted">
                           {faq.helpful} found this helpful
                         </span>
                       </div>
                       
-                      <span className="px-3 py-1 bg-gray-100 dark:bg-gray-700 rounded-full text-xs text-gray-600 dark:text-gray-400">
+                      <span className="px-3 py-1 bg-s-raised rounded-full text-xs text-s-muted">
                         {faqCategories.find(c => c.id === faq.category)?.name}
                       </span>
                     </div>
@@ -320,19 +320,19 @@ export default function FAQPage() {
 
           {filteredFaqs.length === 0 && (
             <div className="text-center py-12">
-              <HelpCircle className="w-16 h-16 mx-auto mb-4 text-gray-300 dark:text-gray-600" />
-              <h3 className="text-xl font-bold mb-2">No questions found</h3>
-              <p className="text-gray-600 dark:text-gray-400">
+              <HelpCircle className="w-16 h-16 mx-auto mb-4 text-s-muted" />
+              <h3 className="text-[16px] font-semibold mb-2">No questions found</h3>
+              <p className="text-s-muted">
                 Try adjusting your search or filter
               </p>
             </div>
           )}
 
           {/* Still Need Help */}
-          <div className="mt-12 p-8 bg-gradient-to-r from-blue-100 to-purple-100 dark:from-blue-900/20 dark:to-purple-900/20 rounded-2xl text-center">
-            <MessageSquare className="w-12 h-12 mx-auto mb-4 text-blue-600 dark:text-blue-400" />
-            <h2 className="text-2xl font-bold mb-4">Still have questions?</h2>
-            <p className="text-gray-600 dark:text-gray-400 mb-6">
+          <div className="bg-s-panel border-s-line border mt-12 p-8 rounded-xl text-center">
+            <MessageSquare className="w-12 h-12 mx-auto mb-4 text-s-accent" />
+            <h2 className="text-[20px] tracking-tight font-semibold mb-4">Still have questions?</h2>
+            <p className="text-s-muted mb-6">
               Our community is here to help you succeed
             </p>
             <div className="flex items-center justify-center space-x-4">
@@ -340,14 +340,14 @@ export default function FAQPage() {
                 href="https://github.com/nirholas/smart-contract-playground/discussions"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-6 py-3 bg-blue-600 text-white rounded-lg font-bold hover:bg-blue-700 transition-all flex items-center space-x-2"
+                className="bg-s-accent text-s-accent-ink px-6 py-3 rounded-lg font-semibold hover:bg-s-accent/90 transition-all flex items-center space-x-2"
               >
                 <span>Ask on GitHub</span>
                 <ExternalLink className="w-4 h-4" />
               </a>
               <Link
                 to="/docs"
-                className="px-6 py-3 border-2 border-gray-300 dark:border-gray-600 rounded-lg font-bold hover:bg-gray-100 dark:hover:bg-gray-800 transition-all flex items-center space-x-2"
+                className="px-6 py-3 border-2 border-s-line rounded-lg font-semibold hover:bg-s-raised transition-all flex items-center space-x-2"
               >
                 <Book className="w-4 h-4" />
                 <span>Read Documentation</span>

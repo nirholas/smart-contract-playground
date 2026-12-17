@@ -103,7 +103,7 @@ export default function AccessibilityPanel({ isOpen, onClose }: AccessibilityPan
 
   return (
     <div 
-      className="fixed inset-0 z-[100] bg-black/60 backdrop-blur-sm flex items-center justify-center p-4"
+      className="fixed inset-0 z-[100] bg-black/60 flex items-center justify-center p-4"
       onClick={(e) => e.target === e.currentTarget && onClose()}
       role="dialog"
       aria-modal="true"
@@ -111,7 +111,7 @@ export default function AccessibilityPanel({ isOpen, onClose }: AccessibilityPan
     >
       <div 
         ref={panelRef}
-        className="bg-white dark:bg-gray-900 rounded-2xl shadow-2xl w-full max-w-4xl max-h-[90vh] overflow-hidden flex flex-col"
+        className="bg-s-panel rounded-xl w-full max-w-4xl max-h-[90vh] overflow-hidden flex flex-col"
         style={{
           fontSize: 'var(--a11y-font-size, 16px)',
           lineHeight: 'var(--a11y-line-height, 1.5)',
@@ -120,21 +120,21 @@ export default function AccessibilityPanel({ isOpen, onClose }: AccessibilityPan
         }}
       >
         {/* Header */}
-        <div className="flex items-center justify-between p-6 border-b border-gray-200 dark:border-gray-700 bg-gradient-to-r from-primary-600 to-secondary-600 text-white">
+        <div className="bg-s-panel flex items-center justify-between p-6 border-b border-s-line text-s-text">
           <div className="flex items-center gap-3">
             <Accessibility className="w-8 h-8" aria-hidden="true" />
             <div>
-              <h2 id="a11y-panel-title" className="text-2xl font-bold">
+              <h2 id="a11y-panel-title" className="text-[20px] tracking-tight font-semibold">
                 Accessibility Settings
               </h2>
-              <p className="text-sm text-white/80">
+              <p className="text-sm text-s-muted">
                 Customize your experience for your needs
               </p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="p-2 hover:bg-white/20 rounded-lg transition-colors"
+            className="p-2 hover:bg-s-line rounded-lg transition-colors"
             aria-label="Close accessibility settings"
           >
             <X className="w-6 h-6" />
@@ -142,7 +142,7 @@ export default function AccessibilityPanel({ isOpen, onClose }: AccessibilityPan
         </div>
 
         {/* Tabs */}
-        <div className="flex border-b border-gray-200 dark:border-gray-700 overflow-x-auto" role="tablist">
+        <div className="flex border-b border-s-line overflow-x-auto" role="tablist">
           {tabs.map((tab) => (
             <button
               key={tab.id}
@@ -155,8 +155,8 @@ export default function AccessibilityPanel({ isOpen, onClose }: AccessibilityPan
               }}
               className={`flex items-center gap-2 px-4 py-3 text-sm font-medium whitespace-nowrap border-b-2 transition-colors ${
                 activeTab === tab.id
-                  ? 'border-primary-600 text-primary-600 dark:text-primary-400'
-                  : 'border-transparent text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white'
+                  ? 'border-s-accent text-s-accent'
+                  : 'border-transparent text-s-muted hover:text-s-text'
               }`}
             >
               <tab.icon className="w-4 h-4" aria-hidden="true" />
@@ -170,7 +170,7 @@ export default function AccessibilityPanel({ isOpen, onClose }: AccessibilityPan
           {/* Profiles Tab */}
           {activeTab === 'profiles' && (
             <div className="space-y-6">
-              <p className="text-gray-600 dark:text-gray-400 mb-4">
+              <p className="text-s-muted mb-4">
                 Quick profiles optimize multiple settings at once. Choose the profile that best matches your needs:
               </p>
               
@@ -183,7 +183,6 @@ export default function AccessibilityPanel({ isOpen, onClose }: AccessibilityPan
                     applyProfile('vision');
                     speak('Low vision profile applied');
                   }}
-                  color="blue"
                 />
                 <ProfileCard
                   icon={EyeOff}
@@ -193,7 +192,6 @@ export default function AccessibilityPanel({ isOpen, onClose }: AccessibilityPan
                     applyProfile('blind');
                     speak('Screen reader profile applied');
                   }}
-                  color="purple"
                 />
                 <ProfileCard
                   icon={Ear}
@@ -203,7 +201,6 @@ export default function AccessibilityPanel({ isOpen, onClose }: AccessibilityPan
                     applyProfile('deaf');
                     speak('Deaf and hard of hearing profile applied');
                   }}
-                  color="green"
                 />
                 <ProfileCard
                   icon={Hand}
@@ -213,7 +210,6 @@ export default function AccessibilityPanel({ isOpen, onClose }: AccessibilityPan
                     applyProfile('motor');
                     speak('Motor impairment profile applied');
                   }}
-                  color="orange"
                 />
                 <ProfileCard
                   icon={Brain}
@@ -223,7 +219,6 @@ export default function AccessibilityPanel({ isOpen, onClose }: AccessibilityPan
                     applyProfile('cognitive');
                     speak('Cognitive accessibility profile applied');
                   }}
-                  color="pink"
                 />
                 <ProfileCard
                   icon={RotateCcw}
@@ -233,7 +228,6 @@ export default function AccessibilityPanel({ isOpen, onClose }: AccessibilityPan
                     resetSettings();
                     speak('Settings reset to default');
                   }}
-                  color="gray"
                 />
               </div>
             </div>
@@ -533,7 +527,7 @@ export default function AccessibilityPanel({ isOpen, onClose }: AccessibilityPan
                   onChange={(v) => updateSetting('readingGuide', v)}
                 />
                 <div className="flex items-center gap-4">
-                  <label className="text-sm text-gray-700 dark:text-gray-300">Guide Color:</label>
+                  <label className="text-sm text-s-muted">Guide Color:</label>
                   <input
                     type="color"
                     value={settings.readingGuideColor}
@@ -588,7 +582,7 @@ export default function AccessibilityPanel({ isOpen, onClose }: AccessibilityPan
               </SettingGroup>
 
               <SettingGroup title="Custom CSS" icon={Palette}>
-                <p className="text-sm text-gray-600 dark:text-gray-400 mb-2">
+                <p className="text-sm text-s-muted mb-2">
                   Add your own CSS to further customize the experience:
                 </p>
                 <textarea
@@ -597,7 +591,7 @@ export default function AccessibilityPanel({ isOpen, onClose }: AccessibilityPan
                   placeholder="/* Your custom CSS here */
 body { }
 .btn { }"
-                  className="w-full h-32 p-3 font-mono text-sm bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg resize-none"
+                  className="w-full h-32 p-3 font-mono text-sm bg-s-raised border border-s-line rounded-lg resize-none"
                 />
               </SettingGroup>
 
@@ -626,10 +620,10 @@ body { }
         </div>
 
         {/* Footer */}
-        <div className="flex items-center justify-between p-4 border-t border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800">
-          <p className="text-sm text-gray-500">
+        <div className="flex items-center justify-between p-4 border-t border-s-line bg-s-raised">
+          <p className="text-sm text-s-muted">
             <Keyboard className="w-4 h-4 inline mr-1" />
-            Press <kbd className="px-1 py-0.5 bg-gray-200 dark:bg-gray-700 rounded">Esc</kbd> to close
+            Press <kbd className="px-1 py-0.5 bg-s-raised rounded">Esc</kbd> to close
           </p>
           <button
             onClick={onClose}
@@ -646,30 +640,20 @@ body { }
 
 // Sub-components
 
-function ProfileCard({ icon: Icon, title, description, onClick, color }: {
+function ProfileCard({ icon: Icon, title, description, onClick }: {
   icon: typeof Eye;
   title: string;
   description: string;
   onClick: () => void;
-  color: string;
 }) {
-  const colors: Record<string, string> = {
-    blue: 'from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700',
-    purple: 'from-purple-500 to-purple-600 hover:from-purple-600 hover:to-purple-700',
-    green: 'from-green-500 to-green-600 hover:from-green-600 hover:to-green-700',
-    orange: 'from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700',
-    pink: 'from-pink-500 to-pink-600 hover:from-pink-600 hover:to-pink-700',
-    gray: 'from-gray-500 to-gray-600 hover:from-gray-600 hover:to-gray-700',
-  };
-
   return (
     <button
       onClick={onClick}
-      className={`p-6 rounded-xl bg-gradient-to-br ${colors[color]} text-white text-left transition-all hover:scale-105 hover:shadow-lg focus:outline-none focus:ring-4 focus:ring-offset-2 focus:ring-${color}-500`}
+      className={"rounded-xl border border-s-line bg-s-panel p-6 text-left text-s-text transition-colors hover:border-s-line-strong hover:bg-s-raised/60"}
     >
-      <Icon className="w-8 h-8 mb-3" aria-hidden="true" />
-      <h3 className="font-bold text-lg mb-1">{title}</h3>
-      <p className="text-sm text-white/80">{description}</p>
+      <Icon className="mb-3 h-5 w-5 text-s-accent" aria-hidden="true" />
+      <h3 className="font-semibold text-[15px] mb-1">{title}</h3>
+      <p className="text-sm text-s-muted">{description}</p>
     </button>
   );
 }
@@ -680,9 +664,9 @@ function SettingGroup({ title, icon: Icon, children }: {
   children: React.ReactNode;
 }) {
   return (
-    <div className="border border-gray-200 dark:border-gray-700 rounded-xl overflow-hidden">
-      <div className="flex items-center gap-3 p-4 bg-gray-50 dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700">
-        <Icon className="w-5 h-5 text-primary-600" aria-hidden="true" />
+    <div className="border border-s-line rounded-xl overflow-hidden">
+      <div className="flex items-center gap-3 p-4 bg-s-raised border-b border-s-line">
+        <Icon className="w-5 h-5 text-s-accent" aria-hidden="true" />
         <h3 className="font-semibold">{title}</h3>
       </div>
       <div className="p-4 space-y-4">
@@ -704,11 +688,11 @@ function ToggleSetting({ label, description, checked, onChange, disabled }: {
   return (
     <div className={`flex items-center justify-between ${disabled ? 'opacity-50' : ''}`}>
       <div>
-        <label htmlFor={id} className="font-medium text-gray-900 dark:text-white cursor-pointer">
+        <label htmlFor={id} className="font-medium text-s-text cursor-pointer">
           {label}
         </label>
         {description && (
-          <p className="text-sm text-gray-500 dark:text-gray-400">{description}</p>
+          <p className="text-sm text-s-muted">{description}</p>
         )}
       </div>
       <button
@@ -718,11 +702,11 @@ function ToggleSetting({ label, description, checked, onChange, disabled }: {
         disabled={disabled}
         onClick={() => onChange(!checked)}
         className={`relative w-12 h-7 rounded-full transition-colors ${
-          checked ? 'bg-primary-600' : 'bg-gray-300 dark:bg-gray-600'
+          checked ? 'bg-s-accent' : 'bg-s-line-strong'
         } ${disabled ? 'cursor-not-allowed' : 'cursor-pointer'}`}
       >
         <span
-          className={`absolute top-1 left-1 w-5 h-5 bg-white rounded-full shadow transition-transform ${
+          className={`absolute top-1 left-1 w-5 h-5 bg-s-panel rounded-full shadow transition-transform ${
             checked ? 'translate-x-5' : ''
           }`}
         />
@@ -740,7 +724,7 @@ function SelectSetting<T extends string>({ label, value, options, onChange, disa
 }) {
   return (
     <div className={`flex items-center justify-between ${disabled ? 'opacity-50' : ''}`}>
-      <label className="font-medium text-gray-900 dark:text-white">{label}</label>
+      <label className="font-medium text-s-text">{label}</label>
       <select
         value={value}
         onChange={(e) => {
@@ -748,7 +732,7 @@ function SelectSetting<T extends string>({ label, value, options, onChange, disa
           if (selected) onChange(selected.value);
         }}
         disabled={disabled}
-        className="px-3 py-2 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg text-sm focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+        className="px-3 py-2 bg-s-panel border border-s-line rounded-lg text-sm focus:ring-2 focus:ring-s-accent/25 focus:border-transparent"
       >
         {options.map((opt) => (
           <option key={opt.value} value={opt.value}>{opt.label}</option>
@@ -770,8 +754,8 @@ function RangeSetting({ label, value, min, max, step, onChange, disabled }: {
   return (
     <div className={`${disabled ? 'opacity-50' : ''}`}>
       <div className="flex items-center justify-between mb-2">
-        <label className="font-medium text-gray-900 dark:text-white">{label}</label>
-        <span className="text-sm text-gray-500">{value}</span>
+        <label className="font-medium text-s-text">{label}</label>
+        <span className="text-sm text-s-muted">{value}</span>
       </div>
       <input
         type="range"
@@ -781,7 +765,7 @@ function RangeSetting({ label, value, min, max, step, onChange, disabled }: {
         value={value}
         onChange={(e) => onChange(parseFloat(e.target.value))}
         disabled={disabled}
-        className="w-full h-2 bg-gray-200 dark:bg-gray-700 rounded-lg appearance-none cursor-pointer"
+        className="w-full h-2 bg-s-raised rounded-lg appearance-none cursor-pointer"
       />
     </div>
   );

@@ -257,40 +257,40 @@ export default function ApiReferencePage() {
 
   const getMethodColor = (method: string) => {
     switch (method) {
-      case 'GET': return 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-300';
-      case 'POST': return 'bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300';
-      case 'PUT': return 'bg-yellow-100 text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-300';
-      case 'DELETE': return 'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-300';
-      default: return 'bg-gray-100 text-gray-700';
+      case 'GET': return 'bg-s-ok/10 text-s-ok';
+      case 'POST': return 'bg-s-accent-soft text-s-accent';
+      case 'PUT': return 'bg-s-warn/10 text-s-warn';
+      case 'DELETE': return 'bg-s-err/10 text-s-err';
+      default: return 'bg-s-raised text-s-muted';
     }
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
+    <div className="min-h-screen bg-s-bg">
       {/* Breadcrumb */}
-      <div className="bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700">
+      <div className="bg-s-panel border-b border-s-line">
         <div className="container mx-auto px-4 py-4">
           <nav className="flex items-center space-x-2 text-sm">
-            <Link to="/docs" className="text-gray-500 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+            <Link to="/docs" className="text-s-muted hover:text-s-accent transition-colors">
               Documentation
             </Link>
-            <ChevronRight className="w-4 h-4 text-gray-400" />
-            <span className="text-gray-900 dark:text-white font-medium">API Reference</span>
+            <ChevronRight className="w-4 h-4 text-s-faint" />
+            <span className="text-s-text font-medium">API Reference</span>
           </nav>
         </div>
       </div>
 
       {/* Hero */}
-      <div className="bg-gradient-to-r from-blue-600 to-purple-600 text-white py-12">
+      <div className="bg-s-panel text-s-text py-12">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto">
             <div className="flex items-center space-x-4 mb-4">
-              <div className="p-3 bg-white/20 rounded-xl">
+              <div className="p-3 bg-s-raised rounded-xl">
                 <FileCode className="w-8 h-8" />
               </div>
-              <h1 className="text-3xl md:text-4xl font-black">API Reference</h1>
+              <h1 className="text-[28px] tracking-tight font-semibold">API Reference</h1>
             </div>
-            <p className="text-xl text-blue-100">
+            <p className="text-xl text-s-muted">
               Complete reference for the Smart Contract Playground REST API
             </p>
           </div>
@@ -300,24 +300,24 @@ export default function ApiReferencePage() {
       <div className="container mx-auto px-4 py-12">
         <div className="max-w-5xl mx-auto">
           {/* Base URL */}
-          <div className="mb-12 p-6 bg-white dark:bg-gray-800 rounded-xl shadow-lg">
-            <h2 className="text-lg font-bold mb-3 flex items-center">
-              <Server className="w-5 h-5 mr-2 text-blue-600" />
+          <div className="mb-12 p-6 bg-s-panel rounded-xl">
+            <h2 className="text-[15px] font-semibold mb-3 flex items-center">
+              <Server className="w-5 h-5 mr-2 text-s-accent" />
               Base URL
             </h2>
-            <p className="mb-3 text-sm text-gray-600 dark:text-gray-400">
+            <p className="mb-3 text-sm text-s-muted">
               These endpoints are served by the backend in the <code>server/</code> directory of the repository. Run it with <code>npm run dev</code> inside <code>server/</code>; the hosted site compiles contracts in your browser and does not need it.
             </p>
             <div className="flex items-center space-x-3">
-              <code className="flex-1 px-4 py-2 bg-gray-100 dark:bg-gray-700 rounded-lg font-mono text-sm">
+              <code className="flex-1 px-4 py-2 bg-s-raised rounded-lg font-mono text-sm">
                 http://localhost:3001/api
               </code>
               <button
                 onClick={() => copyCode('http://localhost:3001/api')}
-                className="p-2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
+                className="p-2 text-s-muted hover:text-s-text"
               >
                 {copiedCode === 'http://localhost:3001/api' ? (
-                  <CheckCircle className="w-5 h-5 text-green-500" />
+                  <CheckCircle className="w-5 h-5 text-s-ok" />
                 ) : (
                   <Copy className="w-5 h-5" />
                 )}
@@ -326,20 +326,20 @@ export default function ApiReferencePage() {
           </div>
 
           {/* Authentication */}
-          <div className="mb-12 p-6 bg-white dark:bg-gray-800 rounded-xl shadow-lg">
-            <h2 className="text-lg font-bold mb-3 flex items-center">
-              <Shield className="w-5 h-5 mr-2 text-blue-600" />
+          <div className="mb-12 p-6 bg-s-panel rounded-xl">
+            <h2 className="text-[15px] font-semibold mb-3 flex items-center">
+              <Shield className="w-5 h-5 mr-2 text-s-accent" />
               Authentication
             </h2>
-            <p className="text-gray-600 dark:text-gray-400 mb-4">
+            <p className="text-s-muted mb-4">
               Most endpoints require an API key. Include it in the request headers:
             </p>
-            <pre className="p-4 bg-gray-900 text-gray-300 rounded-lg overflow-x-auto text-sm">
+            <pre className="p-4 bg-s-sunken text-s-muted rounded-lg overflow-x-auto text-sm">
               <code>{`Authorization: Bearer YOUR_API_KEY`}</code>
             </pre>
-            <p className="text-sm text-gray-500 dark:text-gray-400 mt-4">
+            <p className="text-sm text-s-muted mt-4">
               API keys are available for registered developers. Contact us on{' '}
-              <a href="https://github.com/nirholas/smart-contract-playground/discussions" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">
+              <a href="https://github.com/nirholas/smart-contract-playground/discussions" target="_blank" rel="noopener noreferrer" className="text-s-accent hover:underline">
                 GitHub Discussions
               </a>{' '}
               to request access.
@@ -347,15 +347,15 @@ export default function ApiReferencePage() {
           </div>
 
           {/* Rate Limiting */}
-          <div className="mb-12 p-6 bg-white dark:bg-gray-800 rounded-xl shadow-lg">
-            <h2 className="text-lg font-bold mb-3 flex items-center">
-              <Zap className="w-5 h-5 mr-2 text-blue-600" />
+          <div className="mb-12 p-6 bg-s-panel rounded-xl">
+            <h2 className="text-[15px] font-semibold mb-3 flex items-center">
+              <Zap className="w-5 h-5 mr-2 text-s-accent" />
               Rate Limiting
             </h2>
-            <p className="text-gray-600 dark:text-gray-400">
+            <p className="text-s-muted">
               API requests are rate limited to ensure fair usage:
             </p>
-            <ul className="mt-4 space-y-2 text-gray-600 dark:text-gray-400">
+            <ul className="mt-4 space-y-2 text-s-muted">
               <li>• <strong>Free tier:</strong> 100 requests per hour</li>
               <li>• <strong>Pro tier:</strong> 1,000 requests per hour</li>
               <li>• <strong>Compile endpoint:</strong> 50 requests per hour</li>
@@ -365,35 +365,35 @@ export default function ApiReferencePage() {
           {/* API Sections */}
           {apiSections.map((section) => (
             <div key={section.id} id={section.id} className="mb-12">
-              <h2 className="text-2xl font-bold mb-2">{section.title}</h2>
-              <p className="text-gray-600 dark:text-gray-400 mb-6">{section.description}</p>
+              <h2 className="text-[20px] tracking-tight font-semibold mb-2">{section.title}</h2>
+              <p className="text-s-muted mb-6">{section.description}</p>
 
               {section.endpoints.map((endpoint, idx) => (
                 <div
                   key={idx}
-                  className="mb-6 bg-white dark:bg-gray-800 rounded-xl shadow-lg overflow-hidden"
+                  className="mb-6 bg-s-panel rounded-xl overflow-hidden"
                 >
                   {/* Endpoint Header */}
-                  <div className="p-4 border-b border-gray-200 dark:border-gray-700 flex items-center space-x-3">
-                    <span className={`px-3 py-1 rounded-lg text-sm font-bold ${getMethodColor(endpoint.method)}`}>
+                  <div className="p-4 border-b border-s-line flex items-center space-x-3">
+                    <span className={`px-3 py-1 rounded-lg text-sm font-semibold ${getMethodColor(endpoint.method)}`}>
                       {endpoint.method}
                     </span>
                     <code className="font-mono text-sm">{endpoint.path}</code>
                   </div>
 
                   <div className="p-6">
-                    <p className="text-gray-600 dark:text-gray-400 mb-4">
+                    <p className="text-s-muted mb-4">
                       {endpoint.description}
                     </p>
 
                     {/* Parameters */}
                     {endpoint.parameters && endpoint.parameters.length > 0 && (
                       <div className="mb-6">
-                        <h4 className="font-bold mb-3">Parameters</h4>
+                        <h4 className="font-semibold mb-3">Parameters</h4>
                         <div className="overflow-x-auto">
                           <table className="w-full text-sm">
                             <thead>
-                              <tr className="border-b border-gray-200 dark:border-gray-700">
+                              <tr className="border-b border-s-line">
                                 <th className="text-left py-2 pr-4">Name</th>
                                 <th className="text-left py-2 pr-4">Type</th>
                                 <th className="text-left py-2 pr-4">Required</th>
@@ -402,17 +402,17 @@ export default function ApiReferencePage() {
                             </thead>
                             <tbody>
                               {endpoint.parameters.map((param) => (
-                                <tr key={param.name} className="border-b border-gray-100 dark:border-gray-700/50">
-                                  <td className="py-2 pr-4 font-mono text-blue-600">{param.name}</td>
-                                  <td className="py-2 pr-4 text-gray-500">{param.type}</td>
+                                <tr key={param.name} className="border-b border-s-line">
+                                  <td className="py-2 pr-4 font-mono text-s-accent">{param.name}</td>
+                                  <td className="py-2 pr-4 text-s-muted">{param.type}</td>
                                   <td className="py-2 pr-4">
                                     {param.required ? (
-                                      <span className="text-red-500">Required</span>
+                                      <span className="text-s-err">Required</span>
                                     ) : (
-                                      <span className="text-gray-400">Optional</span>
+                                      <span className="text-s-muted">Optional</span>
                                     )}
                                   </td>
-                                  <td className="py-2 text-gray-600 dark:text-gray-400">{param.description}</td>
+                                  <td className="py-2 text-s-muted">{param.description}</td>
                                 </tr>
                               ))}
                             </tbody>
@@ -424,17 +424,17 @@ export default function ApiReferencePage() {
                     {/* Response */}
                     {endpoint.response && (
                       <div className="mb-6">
-                        <h4 className="font-bold mb-3">Response</h4>
+                        <h4 className="font-semibold mb-3">Response</h4>
                         <div className="relative">
-                          <pre className="p-4 bg-gray-900 text-gray-300 rounded-lg overflow-x-auto text-sm">
+                          <pre className="p-4 bg-s-sunken text-s-muted rounded-lg overflow-x-auto text-sm">
                             <code>{endpoint.response}</code>
                           </pre>
                           <button
                             onClick={() => copyCode(endpoint.response ?? '')}
-                            className="absolute top-2 right-2 p-2 text-gray-400 hover:text-white"
+                            className="absolute top-2 right-2 p-2 text-s-muted hover:text-s-text"
                           >
                             {copiedCode === endpoint.response ? (
-                              <CheckCircle className="w-4 h-4 text-green-500" />
+                              <CheckCircle className="w-4 h-4 text-s-ok" />
                             ) : (
                               <Copy className="w-4 h-4" />
                             )}
@@ -446,17 +446,17 @@ export default function ApiReferencePage() {
                     {/* Example */}
                     {endpoint.example && (
                       <div>
-                        <h4 className="font-bold mb-3">Example</h4>
+                        <h4 className="font-semibold mb-3">Example</h4>
                         <div className="relative">
-                          <pre className="p-4 bg-gray-900 text-gray-300 rounded-lg overflow-x-auto text-sm">
+                          <pre className="p-4 bg-s-sunken text-s-muted rounded-lg overflow-x-auto text-sm">
                             <code>{endpoint.example}</code>
                           </pre>
                           <button
                             onClick={() => copyCode(endpoint.example ?? '')}
-                            className="absolute top-2 right-2 p-2 text-gray-400 hover:text-white"
+                            className="absolute top-2 right-2 p-2 text-s-muted hover:text-s-text"
                           >
                             {copiedCode === endpoint.example ? (
-                              <CheckCircle className="w-4 h-4 text-green-500" />
+                              <CheckCircle className="w-4 h-4 text-s-ok" />
                             ) : (
                               <Copy className="w-4 h-4" />
                             )}
@@ -471,21 +471,21 @@ export default function ApiReferencePage() {
           ))}
 
           {/* Footer Links */}
-          <div className="mt-12 p-6 bg-blue-50 dark:bg-blue-900/20 rounded-xl">
-            <h3 className="font-bold mb-4">Need Help?</h3>
+          <div className="mt-12 p-6 bg-s-accent-soft rounded-xl">
+            <h3 className="font-semibold mb-4">Need Help?</h3>
             <div className="flex flex-wrap gap-4">
               <a
                 href="https://github.com/nirholas/smart-contract-playground/discussions"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center space-x-2 text-blue-600 dark:text-blue-400 hover:underline"
+                className="inline-flex items-center space-x-2 text-s-accent hover:underline"
               >
                 <ExternalLink className="w-4 h-4" />
                 <span>Ask on GitHub</span>
               </a>
               <Link
                 to="/docs"
-                className="inline-flex items-center space-x-2 text-blue-600 dark:text-blue-400 hover:underline"
+                className="inline-flex items-center space-x-2 text-s-accent hover:underline"
               >
                 <Code2 className="w-4 h-4" />
                 <span>Browse Documentation</span>

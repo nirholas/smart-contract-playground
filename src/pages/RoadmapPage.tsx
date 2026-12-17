@@ -158,9 +158,9 @@ const projects: ProjectItem[] = [
 ];
 
 const statusStyles: Record<ProjectItem['status'], string> = {
-  live: 'from-green-500 to-emerald-500',
-  building: 'from-blue-500 to-cyan-500',
-  planned: 'from-amber-500 to-orange-500'
+  live: 'bg-s-ok/10 text-s-ok',
+  building: 'bg-s-warn/10 text-s-warn',
+  planned: 'bg-s-raised text-s-muted'
 };
 
 const statusLabels: Record<ProjectItem['status'], string> = {
@@ -177,45 +177,45 @@ export default function RoadmapPage() {
   });
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-900 py-16">
+    <div className="min-h-screen bg-s-bg py-16">
       <div className="container mx-auto px-4">
         <div className="text-center mb-12">
-          <div className="inline-flex items-center space-x-2 px-4 py-2 bg-gradient-to-r from-purple-600 to-pink-600 text-white rounded-full font-semibold shadow-lg">
+          <div className="bg-s-accent text-s-accent-ink inline-flex items-center space-x-2 px-4 py-2 rounded-full font-semibold">
             <Rocket className="w-4 h-4" />
             <span>Community Projects</span>
           </div>
-          <h1 className="text-4xl md:text-5xl font-black mt-4">What We're Building</h1>
-          <p className="text-lg text-gray-600 dark:text-gray-400 mt-4 max-w-3xl mx-auto">
+          <h1 className="text-[28px] tracking-tight font-semibold mt-4">What We're Building</h1>
+          <p className="text-lg text-s-muted mt-4 max-w-3xl mx-auto">
             A transparent view of features that are live, currently in development, and planned for the future.
           </p>
         </div>
 
         <div className="grid lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
           {(['live', 'building', 'planned'] as const).map(bucket => (
-            <div key={bucket} className="bg-white dark:bg-gray-800 rounded-2xl shadow-lg border border-gray-200 dark:border-gray-700 overflow-hidden">
-              <div className={`px-6 py-4 bg-gradient-to-r ${statusStyles[bucket]} text-white flex items-center justify-between`}>
+            <div key={bucket} className="bg-s-panel rounded-xl border border-s-line overflow-hidden">
+              <div className={`px-6 py-4 ${statusStyles[bucket]} flex items-center justify-between`}>
                 <div className="flex items-center space-x-3">
                   {bucket === 'live' && <CheckCircle2 className="w-5 h-5" />}
                   {bucket === 'building' && <Clock className="w-5 h-5" />}
                   {bucket === 'planned' && <ArrowRight className="w-5 h-5" />}
-                  <span className="text-lg font-bold">{statusLabels[bucket]}</span>
+                  <span className="text-lg font-semibold">{statusLabels[bucket]}</span>
                 </div>
               </div>
 
-              <div className="divide-y divide-gray-100 dark:divide-gray-700">
+              <div className="divide-y divide-s-line">
                 {projects.filter(item => item.status === bucket).map(item => (
                   <div key={item.title} className="p-6">
                     <div className="flex items-start space-x-3">
-                      <div className="w-10 h-10 rounded-full bg-gray-100 dark:bg-gray-700 flex items-center justify-center text-purple-600 dark:text-purple-400 flex-shrink-0">
+                      <div className="w-10 h-10 rounded-full bg-s-raised flex items-center justify-center text-s-accent flex-shrink-0">
                         {item.icon}
                       </div>
                       <div className="flex-1 min-w-0">
-                        <h3 className="text-lg font-bold">{item.title}</h3>
-                        <p className="text-gray-600 dark:text-gray-300 mt-2 text-sm">{item.description}</p>
+                        <h3 className="text-[15px] font-semibold">{item.title}</h3>
+                        <p className="text-s-muted mt-2 text-sm">{item.description}</p>
                         {item.badges && (
                           <div className="flex flex-wrap gap-2 mt-3">
                             {item.badges.map(badge => (
-                              <span key={badge} className="px-3 py-1 text-xs font-semibold rounded-full bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-200">
+                              <span key={badge} className="px-3 py-1 text-xs font-semibold rounded-full bg-s-raised text-s-muted">
                                 {badge}
                               </span>
                             ))}
@@ -231,27 +231,27 @@ export default function RoadmapPage() {
         </div>
 
         {/* Principles Section */}
-        <div className="mt-12 max-w-4xl mx-auto bg-white dark:bg-gray-800 rounded-2xl shadow-lg border border-gray-200 dark:border-gray-700 p-8">
+        <div className="mt-12 max-w-4xl mx-auto bg-s-panel rounded-xl border border-s-line p-8">
           <div className="flex items-center space-x-3 mb-6">
-            <Shield className="w-6 h-6 text-green-500" />
-            <h2 className="text-2xl font-bold">Our Principles</h2>
+            <Shield className="w-6 h-6 text-s-ok" />
+            <h2 className="text-[20px] tracking-tight font-semibold">Our Principles</h2>
           </div>
           <div className="grid md:grid-cols-3 gap-6">
-            <div className="p-4 rounded-xl bg-gray-50 dark:bg-gray-700">
-              <h3 className="font-bold mb-2">Education First</h3>
-              <p className="text-sm text-gray-600 dark:text-gray-300">
+            <div className="p-4 rounded-xl bg-s-raised">
+              <h3 className="font-semibold mb-2">Education First</h3>
+              <p className="text-sm text-s-muted">
                 Every feature we build serves our mission of making Web3 accessible to everyone.
               </p>
             </div>
-            <div className="p-4 rounded-xl bg-gray-50 dark:bg-gray-700">
-              <h3 className="font-bold mb-2">Security Focused</h3>
-              <p className="text-sm text-gray-600 dark:text-gray-300">
+            <div className="p-4 rounded-xl bg-s-raised">
+              <h3 className="font-semibold mb-2">Security Focused</h3>
+              <p className="text-sm text-s-muted">
                 Templates and tutorials emphasize best practices to help developers write safer code.
               </p>
             </div>
-            <div className="p-4 rounded-xl bg-gray-50 dark:bg-gray-700">
-              <h3 className="font-bold mb-2">Community Driven</h3>
-              <p className="text-sm text-gray-600 dark:text-gray-300">
+            <div className="p-4 rounded-xl bg-s-raised">
+              <h3 className="font-semibold mb-2">Community Driven</h3>
+              <p className="text-sm text-s-muted">
                 Built in public on GitHub with a roadmap shaped by community feedback.
               </p>
             </div>
@@ -260,14 +260,14 @@ export default function RoadmapPage() {
 
         {/* Feedback CTA */}
         <div className="mt-12 max-w-2xl mx-auto text-center">
-          <p className="text-gray-600 dark:text-gray-400 mb-4">
+          <p className="text-s-muted mb-4">
             Have a feature request or suggestion? We'd love to hear from you!
           </p>
           <a
             href="https://github.com/nirholas/smart-contract-playground/issues"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center space-x-2 px-6 py-3 bg-gradient-to-r from-purple-600 to-pink-600 text-white rounded-lg font-bold hover:from-purple-700 hover:to-pink-700 transition-all"
+            className="bg-s-accent text-s-accent-ink inline-flex items-center space-x-2 px-6 py-3 rounded-lg font-semibold transition-all"
           >
             <span>Submit Feedback on GitHub</span>
             <ArrowRight className="w-4 h-4" />

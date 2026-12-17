@@ -274,10 +274,10 @@ export default function UniversalLivePreview({
     return (
       <div className="h-full flex flex-col">
         <LiveProvider code={code} scope={combinedScope} noInline>
-          <div className="flex-1 p-4 bg-white overflow-auto">
+          <div className="flex-1 p-4 bg-s-panel overflow-auto">
             <ReactLivePreview />
           </div>
-          <LiveError className="px-4 py-2 bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400 text-sm font-mono" />
+          <LiveError className="px-4 py-2 bg-s-err/10 text-s-err text-sm font-mono" />
         </LiveProvider>
       </div>
     );
@@ -335,11 +335,11 @@ export default function UniversalLivePreview({
   const renderPythonPreview = () => {
     return (
       <div className="h-full flex flex-col">
-        <div className="p-4 border-b border-gray-200 dark:border-gray-700">
+        <div className="p-4 border-b border-s-line">
           <button
             onClick={runPython}
             disabled={isPyodideLoading}
-            className="flex items-center gap-2 px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded-lg transition-colors disabled:opacity-50"
+            className="bg-s-accent text-s-accent-ink flex items-center gap-2 px-4 py-2 hover:bg-s-accent/90 rounded-lg transition-colors disabled:opacity-50"
           >
             {isPyodideLoading ? (
               <>
@@ -353,19 +353,19 @@ export default function UniversalLivePreview({
               </>
             )}
           </button>
-          <p className="mt-2 text-xs text-gray-500">
+          <p className="mt-2 text-xs text-s-muted">
             Powered by Pyodide - Python runs directly in your browser!
           </p>
         </div>
-        <div className="flex-1 bg-gray-900 p-4 font-mono text-sm overflow-auto">
+        <div className="flex-1 bg-s-sunken p-4 font-mono text-sm overflow-auto">
           {error ? (
-            <div className="text-red-400">{error}</div>
+            <div className="text-s-err">{error}</div>
           ) : pythonOutput.length > 0 ? (
             pythonOutput.map((line, i) => (
-              <div key={i} className="text-green-400">{line}</div>
+              <div key={i} className="text-s-ok">{line}</div>
             ))
           ) : (
-            <div className="text-gray-500">Click "Run Python" to execute the code</div>
+            <div className="text-s-muted">Click "Run Python" to execute the code</div>
           )}
         </div>
       </div>
@@ -392,26 +392,26 @@ export default function UniversalLivePreview({
     const events = Array.from(eventMatches).map(m => m[1]);
 
     return (
-      <div className="h-full p-4 bg-gray-50 dark:bg-gray-800 overflow-auto">
+      <div className="h-full p-4 bg-s-raised overflow-auto">
         <div className="space-y-4">
-          <div className="p-4 bg-white dark:bg-gray-900 rounded-lg border border-gray-200 dark:border-gray-700">
-            <h3 className="text-lg font-bold text-gray-900 dark:text-white flex items-center gap-2">
-              <span className="text-purple-500">◆</span>
+          <div className="p-4 bg-s-panel rounded-lg border border-s-line">
+            <h3 className="text-[15px] font-semibold text-s-text flex items-center gap-2">
+              <span className="text-s-accent">◆</span>
               {contractName}
             </h3>
-            <p className="text-sm text-gray-500 mt-1">Solidity Smart Contract</p>
+            <p className="text-sm text-s-muted mt-1">Solidity Smart Contract</p>
           </div>
 
           {functions.length > 0 && (
-            <div className="p-4 bg-white dark:bg-gray-900 rounded-lg border border-gray-200 dark:border-gray-700">
-              <h4 className="font-semibold text-gray-900 dark:text-white mb-2">Functions</h4>
+            <div className="p-4 bg-s-panel rounded-lg border border-s-line">
+              <h4 className="font-semibold text-s-text mb-2">Functions</h4>
               <div className="space-y-1">
                 {functions.map((fn, i) => (
                   <div key={i} className="flex items-center gap-2 text-sm font-mono">
-                    <span className="px-2 py-0.5 bg-blue-100 dark:bg-blue-900 text-blue-700 dark:text-blue-300 rounded text-xs">
+                    <span className="px-2 py-0.5 bg-s-accent-soft text-s-accent rounded text-xs">
                       {fn.visibility}
                     </span>
-                    <span className="text-gray-900 dark:text-white">{fn.name}()</span>
+                    <span className="text-s-text">{fn.name}()</span>
                   </div>
                 ))}
               </div>
@@ -419,11 +419,11 @@ export default function UniversalLivePreview({
           )}
 
           {events.length > 0 && (
-            <div className="p-4 bg-white dark:bg-gray-900 rounded-lg border border-gray-200 dark:border-gray-700">
-              <h4 className="font-semibold text-gray-900 dark:text-white mb-2">Events</h4>
+            <div className="p-4 bg-s-panel rounded-lg border border-s-line">
+              <h4 className="font-semibold text-s-text mb-2">Events</h4>
               <div className="space-y-1">
                 {events.map((event, i) => (
-                  <div key={i} className="text-sm font-mono text-orange-600 dark:text-orange-400">
+                  <div key={i} className="text-sm font-mono text-s-warn">
                     📣 {event}
                   </div>
                 ))}
@@ -431,8 +431,8 @@ export default function UniversalLivePreview({
             </div>
           )}
 
-          <div className="p-4 bg-yellow-50 dark:bg-yellow-900/20 rounded-lg border border-yellow-200 dark:border-yellow-800">
-            <p className="text-sm text-yellow-800 dark:text-yellow-200">
+          <div className="p-4 bg-s-warn/10 rounded-lg border border-s-warn/30">
+            <p className="text-sm text-s-text">
               💡 Use the Compile button to compile this contract and deploy it to a testnet!
             </p>
           </div>
@@ -443,13 +443,13 @@ export default function UniversalLivePreview({
 
   // Render unsupported preview
   const renderUnsupportedPreview = () => (
-    <div className="h-full flex items-center justify-center bg-gray-50 dark:bg-gray-800">
+    <div className="h-full flex items-center justify-center bg-s-raised">
       <div className="text-center p-8">
-        <AlertCircle className="w-12 h-12 text-gray-400 mx-auto mb-4" />
-        <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">
+        <AlertCircle className="w-12 h-12 text-s-faint mx-auto mb-4" />
+        <h3 className="text-[15px] font-semibold text-s-text mb-2">
           Preview Not Available
         </h3>
-        <p className="text-gray-600 dark:text-gray-400">
+        <p className="text-s-muted">
           Live preview is not supported for {language} files.
         </p>
       </div>
@@ -482,13 +482,13 @@ export default function UniversalLivePreview({
   };
 
   return (
-    <div className="flex flex-col h-full bg-white dark:bg-gray-900 rounded-lg border border-gray-200 dark:border-gray-700 overflow-hidden">
+    <div className="flex flex-col h-full bg-s-panel rounded-lg border border-s-line overflow-hidden">
       {/* Header */}
-      <div className="flex items-center justify-between px-4 py-3 bg-gray-50 dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700">
+      <div className="flex items-center justify-between px-4 py-3 bg-s-raised border-b border-s-line">
         <div className="flex items-center gap-4">
-          <h3 className="text-sm font-medium text-gray-900 dark:text-white flex items-center gap-2">
+          <h3 className="text-[14px] font-medium text-s-text flex items-center gap-2">
             {title}
-            <span className="px-2 py-0.5 bg-green-100 dark:bg-green-900 text-green-700 dark:text-green-300 text-xs rounded-full">
+            <span className="px-2 py-0.5 bg-s-ok/10 text-s-ok text-xs rounded-full">
               {previewType === 'html' ? 'HTML/JS' : 
                previewType === 'react' ? 'React' :
                previewType === 'vue' ? 'Vue' :
@@ -499,7 +499,7 @@ export default function UniversalLivePreview({
 
           {/* Viewport Buttons */}
           {previewType === 'html' && (
-            <div className="flex items-center gap-1 px-2 py-1 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-lg">
+            <div className="flex items-center gap-1 px-2 py-1 bg-s-panel border border-s-line rounded-lg">
               {(Object.keys(viewportSizes) as ViewportSize[]).map((size) => (
                 <button
                   key={size}
@@ -507,8 +507,8 @@ export default function UniversalLivePreview({
                   className={`
                     p-1.5 rounded transition-colors
                     ${viewport === size
-                      ? 'bg-primary-100 dark:bg-primary-900 text-primary-600 dark:text-primary-400'
-                      : 'text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800'
+                      ? 'bg-s-accent-soft text-s-accent'
+                      : 'text-s-muted hover:bg-s-raised'
                     }
                   `}
                   title={viewportSizes[size].label}
@@ -525,7 +525,7 @@ export default function UniversalLivePreview({
           <button
             onClick={handleRefresh}
             disabled={isRefreshing}
-            className="p-2 text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors disabled:opacity-50"
+            className="p-2 text-s-muted hover:bg-s-raised rounded-lg transition-colors disabled:opacity-50"
             title="Refresh preview"
           >
             <RefreshCw className={`w-4 h-4 ${isRefreshing ? 'animate-spin' : ''}`} />
@@ -534,7 +534,7 @@ export default function UniversalLivePreview({
           {allowFullscreen && previewType === 'html' && (
             <button
               onClick={handleOpenInNewTab}
-              className="p-2 text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors"
+              className="p-2 text-s-muted hover:bg-s-raised rounded-lg transition-colors"
               title="Open in new tab"
             >
               <ExternalLink className="w-4 h-4" />
@@ -544,9 +544,9 @@ export default function UniversalLivePreview({
       </div>
 
       {/* Preview Area */}
-      <div className="flex-1 bg-gray-100 dark:bg-gray-950 flex items-center justify-center overflow-hidden">
+      <div className="flex-1 bg-s-raised flex items-center justify-center overflow-hidden">
         {error && previewType !== 'python' ? (
-          <div className="flex items-center gap-3 px-4 py-3 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg text-red-800 dark:text-red-200 m-4">
+          <div className="flex items-center gap-3 px-4 py-3 bg-s-err/10 border border-s-err/30 rounded-lg text-s-err m-4">
             <AlertCircle className="w-5 h-5 flex-shrink-0" />
             <div>
               <p className="font-medium">Preview Error</p>
@@ -555,7 +555,7 @@ export default function UniversalLivePreview({
           </div>
         ) : (
           <div
-            className="bg-white shadow-lg transition-all duration-300 h-full overflow-hidden"
+            className="bg-s-panel transition-all duration-300 h-full overflow-hidden"
             style={{
               width: previewType === 'html' ? viewportSizes[viewport].width : '100%',
               maxWidth: '100%'

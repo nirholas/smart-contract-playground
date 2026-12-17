@@ -112,10 +112,10 @@ export default function TutorialNavigation({
   return (
     <div className={`flex flex-col h-full ${className}`}>
       {/* Header Actions */}
-      <div className="flex items-center justify-between p-4 border-b border-gray-200 dark:border-gray-700">
+      <div className="flex items-center justify-between p-4 border-b border-s-line">
         <Link
           to="/tutorials"
-          className="flex items-center gap-1 text-sm text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400"
+          className="flex items-center gap-1 text-sm text-s-muted hover:text-s-accent"
         >
           <Home className="w-4 h-4" />
           <span>All Tutorials</span>
@@ -127,8 +127,8 @@ export default function TutorialNavigation({
             onClick={handleBookmark}
             className={`p-2 rounded-lg transition-colors ${
               bookmarked 
-                ? 'text-primary-600 bg-primary-50 dark:bg-primary-900/30' 
-                : 'text-gray-500 hover:bg-gray-100 dark:hover:bg-gray-700'
+                ? 'text-s-accent bg-s-accent-soft' 
+                : 'text-s-muted hover:bg-s-raised'
             }`}
             aria-label={bookmarked ? 'Remove bookmark' : 'Add bookmark'}
           >
@@ -143,19 +143,19 @@ export default function TutorialNavigation({
           <div className="relative">
             <button
               onClick={() => setShowShareMenu(!showShareMenu)}
-              className="p-2 rounded-lg text-gray-500 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
+              className="p-2 rounded-lg text-s-muted hover:bg-s-raised transition-colors"
               aria-label="Share tutorial"
             >
               <Share2 className="w-5 h-5" />
             </button>
 
             {showShareMenu && (
-              <div className="absolute right-0 top-full mt-2 w-48 bg-white dark:bg-gray-800 rounded-lg shadow-lg border border-gray-200 dark:border-gray-700 py-2 z-50">
+              <div className="absolute right-0 top-full mt-2 w-48 bg-s-panel rounded-lg shadow-lg border border-s-line py-2 z-50">
                 <a
                   href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(shareUrl)}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-2 px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"
+                  className="flex items-center gap-2 px-4 py-2 text-sm text-s-muted hover:bg-s-raised"
                 >
                   <Twitter className="w-4 h-4" />
                   Share on Twitter
@@ -164,18 +164,18 @@ export default function TutorialNavigation({
                   href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareUrl)}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-2 px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"
+                  className="flex items-center gap-2 px-4 py-2 text-sm text-s-muted hover:bg-s-raised"
                 >
                   <Linkedin className="w-4 h-4" />
                   Share on LinkedIn
                 </a>
                 <button
                   onClick={handleCopyLink}
-                  className="w-full flex items-center gap-2 px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"
+                  className="w-full flex items-center gap-2 px-4 py-2 text-sm text-s-muted hover:bg-s-raised"
                 >
                   {copied ? (
                     <>
-                      <Check className="w-4 h-4 text-green-500" />
+                      <Check className="w-4 h-4 text-s-ok" />
                       Copied!
                     </>
                   ) : (
@@ -194,7 +194,7 @@ export default function TutorialNavigation({
       {/* Table of Contents */}
       <div className="flex-1 overflow-y-auto p-4">
         <div className="mb-6">
-          <h3 className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-3 flex items-center gap-2">
+          <h3 className="text-[14px] font-semibold text-s-muted uppercase tracking-wider mb-3 flex items-center gap-2">
             <List className="w-4 h-4" />
             Contents
           </h3>
@@ -209,21 +209,21 @@ export default function TutorialNavigation({
                   onClick={() => onStepChange(index)}
                   className={`w-full flex items-center gap-2 px-3 py-2 rounded-lg text-left text-sm transition-all ${
                     isCurrent
-                      ? 'bg-primary-50 dark:bg-primary-900/30 text-primary-700 dark:text-primary-300 font-medium'
+                      ? 'bg-s-accent-soft text-s-accent font-medium'
                       : isCompleted
-                      ? 'text-green-700 dark:text-green-300 hover:bg-green-50 dark:hover:bg-green-900/20'
-                      : 'text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700'
+                      ? 'text-s-ok hover:bg-s-ok/20'
+                      : 'text-s-muted hover:bg-s-raised'
                   }`}
                 >
                   <span className="flex-shrink-0">
                     {isCompleted ? (
-                      <CheckCircle className="w-4 h-4 text-green-500" />
+                      <CheckCircle className="w-4 h-4 text-s-ok" />
                     ) : isCurrent ? (
-                      <div className="w-4 h-4 rounded-full border-2 border-primary-500 flex items-center justify-center">
-                        <div className="w-1.5 h-1.5 bg-primary-500 rounded-full" />
+                      <div className="w-4 h-4 rounded-full border-2 border-s-accent flex items-center justify-center">
+                        <div className="w-1.5 h-1.5 bg-s-accent rounded-full" />
                       </div>
                     ) : (
-                      <Circle className="w-4 h-4 text-gray-300 dark:text-gray-600" />
+                      <Circle className="w-4 h-4 text-s-muted" />
                     )}
                   </span>
                   <span className="truncate">{step.title}</span>
@@ -236,7 +236,7 @@ export default function TutorialNavigation({
         {/* Learning Paths */}
         {relevantPaths.length > 0 && (
           <div className="mb-6">
-            <h3 className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-3 flex items-center gap-2">
+            <h3 className="text-[14px] font-semibold text-s-muted uppercase tracking-wider mb-3 flex items-center gap-2">
               <Map className="w-4 h-4" />
               Learning Path
             </h3>
@@ -249,7 +249,7 @@ export default function TutorialNavigation({
         {/* Related Tutorials */}
         {relatedTutorials.length > 0 && (
           <div className="mb-6">
-            <h3 className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-3">
+            <h3 className="text-[14px] font-semibold text-s-muted uppercase tracking-wider mb-3">
               Related Tutorials
             </h3>
             <div className="space-y-2">
@@ -257,12 +257,12 @@ export default function TutorialNavigation({
                 <Link
                   key={related.id}
                   to={`/tutorial/${related.id}`}
-                  className="block p-3 rounded-lg bg-gray-50 dark:bg-gray-700/50 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
+                  className="block p-3 rounded-lg bg-s-raised hover:bg-s-raised transition-colors"
                 >
-                  <div className="text-sm font-medium text-gray-900 dark:text-white truncate">
+                  <div className="text-sm font-medium text-s-text truncate">
                     {related.title}
                   </div>
-                  <div className="text-xs text-gray-500 dark:text-gray-400 flex items-center gap-2 mt-1">
+                  <div className="text-xs text-s-muted flex items-center gap-2 mt-1">
                     <span className="capitalize">{related.difficulty}</span>
                     <span>•</span>
                     <span>{related.duration || related.estimatedTime}</span>
@@ -276,21 +276,21 @@ export default function TutorialNavigation({
 
       {/* Next Tutorial Footer */}
       {nextTutorial && (
-        <div className="p-4 border-t border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800/50">
-          <p className="text-xs text-gray-500 dark:text-gray-400 mb-2">Up Next</p>
+        <div className="p-4 border-t border-s-line bg-s-raised">
+          <p className="text-xs text-s-muted mb-2">Up Next</p>
           <Link
             to={`/tutorial/${nextTutorial.id}`}
-            className="flex items-center justify-between p-3 rounded-lg bg-white dark:bg-gray-700 border border-gray-200 dark:border-gray-600 hover:border-primary-300 dark:hover:border-primary-600 transition-all group"
+            className="flex items-center justify-between p-3 rounded-lg bg-s-panel border border-s-line hover:border-s-accent/30 transition-all group"
           >
             <div className="min-w-0">
-              <div className="text-sm font-medium text-gray-900 dark:text-white truncate group-hover:text-primary-600">
+              <div className="text-sm font-medium text-s-text truncate group-hover:text-s-accent">
                 {nextTutorial.title}
               </div>
-              <div className="text-xs text-gray-500 dark:text-gray-400">
+              <div className="text-xs text-s-muted">
                 {nextTutorial.duration || nextTutorial.estimatedTime}
               </div>
             </div>
-            <ArrowRight className="w-4 h-4 text-gray-400 group-hover:text-primary-500 group-hover:translate-x-1 transition-all flex-shrink-0" />
+            <ArrowRight className="w-4 h-4 text-s-faint group-hover:text-s-accent group-hover:translate-x-1 transition-all flex-shrink-0" />
           </Link>
         </div>
       )}
@@ -312,25 +312,25 @@ function LearningPathCard({
   const progress = Math.round(((currentIndex + 1) / path.tutorialIds.length) * 100);
 
   return (
-    <div className="p-3 rounded-lg bg-gray-50 dark:bg-gray-700/50 border border-gray-200 dark:border-gray-700">
+    <div className="p-3 rounded-lg bg-s-raised border border-s-line">
       <div className="flex items-center gap-2 mb-2">
         <span className="text-lg">{path.icon}</span>
-        <span className="text-sm font-medium text-gray-900 dark:text-white">
+        <span className="text-sm font-medium text-s-text">
           {path.name}
         </span>
       </div>
       <div className="flex items-center gap-2 mb-2">
-        <div className="flex-1 h-1.5 bg-gray-200 dark:bg-gray-600 rounded-full">
+        <div className="flex-1 h-1.5 bg-s-raised rounded-full">
           <div
-            className="h-full bg-primary-500 rounded-full transition-all"
+            className="h-full bg-s-accent rounded-full transition-all"
             style={{ width: `${progress}%` }}
           />
         </div>
-        <span className="text-xs text-gray-500 dark:text-gray-400">
+        <span className="text-xs text-s-muted">
           {currentIndex + 1}/{path.tutorialIds.length}
         </span>
       </div>
-      <p className="text-xs text-gray-500 dark:text-gray-400">
+      <p className="text-xs text-s-muted">
         {path.description}
       </p>
     </div>
@@ -370,7 +370,7 @@ export function StepNavigationButtons({
         <span>Previous</span>
       </button>
 
-      <span className="text-sm text-gray-500 dark:text-gray-400">
+      <span className="text-sm text-s-muted">
         Step {currentStepIndex + 1} of {totalSteps}
       </span>
 
@@ -410,19 +410,19 @@ export function TutorialBreadcrumb({ tutorial, className = '' }: TutorialBreadcr
     <nav className={`flex items-center gap-2 text-sm ${className}`}>
       <Link
         to="/tutorials"
-        className="text-gray-500 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400"
+        className="text-s-muted hover:text-s-accent"
       >
         Tutorials
       </Link>
-      <ChevronRight className="w-4 h-4 text-gray-400" />
+      <ChevronRight className="w-4 h-4 text-s-faint" />
       <Link
         to={`/tutorials?category=${tutorial.category}`}
-        className="text-gray-500 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400"
+        className="text-s-muted hover:text-s-accent"
       >
         {category?.name || tutorial.category}
       </Link>
-      <ChevronRight className="w-4 h-4 text-gray-400" />
-      <span className="text-gray-900 dark:text-white font-medium truncate">
+      <ChevronRight className="w-4 h-4 text-s-faint" />
+      <span className="text-s-text font-medium truncate">
         {tutorial.title}
       </span>
     </nav>
@@ -445,7 +445,7 @@ export function QuickNav({ steps, currentStepIndex, onStepChange, className = ''
       <select
         value={currentStepIndex}
         onChange={(e) => onStepChange(parseInt(e.target.value, 10))}
-        className="w-full px-4 py-2 pr-8 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded-lg text-sm text-gray-900 dark:text-white appearance-none cursor-pointer focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+        className="w-full px-4 py-2 pr-8 bg-s-panel border border-s-line rounded-lg text-sm text-s-text appearance-none cursor-pointer focus:ring-2 focus:ring-s-accent/25 focus:border-transparent"
       >
         {steps.map((step, index) => (
           <option key={step.id} value={index}>
@@ -453,7 +453,7 @@ export function QuickNav({ steps, currentStepIndex, onStepChange, className = ''
           </option>
         ))}
       </select>
-      <ChevronRight className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 rotate-90 pointer-events-none" />
+      <ChevronRight className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-s-faint rotate-90 pointer-events-none" />
     </div>
   );
 }

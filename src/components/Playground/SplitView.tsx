@@ -123,13 +123,13 @@ export default function SplitView({
         {showResizer && (
           <button
             onClick={handleMaximizeLeft}
-            className="absolute top-2 right-2 z-10 p-1.5 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow-sm hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
+            className="absolute top-2 right-2 z-10 p-1.5 bg-s-panel border border-s-line rounded-lg shadow-sm hover:bg-s-raised transition-colors"
             title={isLeftMaximized ? 'Restore' : 'Maximize'}
           >
             {isLeftMaximized ? (
-              <Minimize2 className="w-4 h-4 text-gray-600 dark:text-gray-400" />
+              <Minimize2 className="w-4 h-4 text-s-muted" />
             ) : (
-              <Maximize2 className="w-4 h-4 text-gray-600 dark:text-gray-400" />
+              <Maximize2 className="w-4 h-4 text-s-muted" />
             )}
           </button>
         )}
@@ -145,15 +145,13 @@ export default function SplitView({
           className={`
             flex-shrink-0 relative group
             ${isHorizontal ? 'w-1 cursor-col-resize' : 'h-1 cursor-row-resize'}
-            ${isDragging ? 'bg-primary-500' : 'bg-gray-200 dark:bg-gray-700'}
-            hover:bg-primary-400 transition-colors
+            ${isDragging ? 'bg-s-accent' : 'bg-s-raised'}
+            hover:bg-s-accent transition-colors
           `}
         >
           <div
             className={`
-              absolute bg-gray-300 dark:bg-gray-600 rounded-full
-              flex items-center justify-center
-              opacity-0 group-hover:opacity-100 transition-opacity
+              absolute bg-s-line-strong rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity
               ${isHorizontal
                 ? 'w-6 h-12 left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2'
                 : 'w-12 h-6 left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2'
@@ -161,7 +159,7 @@ export default function SplitView({
             `}
           >
             <GripVertical
-              className={`w-4 h-4 text-gray-600 dark:text-gray-400 ${isHorizontal ? '' : 'rotate-90'}`}
+              className={`w-4 h-4 text-s-muted ${isHorizontal ? '' : 'rotate-90'}`}
             />
           </div>
         </div>
@@ -176,13 +174,13 @@ export default function SplitView({
         {showResizer && (
           <button
             onClick={handleMaximizeRight}
-            className="absolute top-2 right-2 z-10 p-1.5 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow-sm hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
+            className="absolute top-2 right-2 z-10 p-1.5 bg-s-panel border border-s-line rounded-lg shadow-sm hover:bg-s-raised transition-colors"
             title={isRightMaximized ? 'Restore' : 'Maximize'}
           >
             {isRightMaximized ? (
-              <Minimize2 className="w-4 h-4 text-gray-600 dark:text-gray-400" />
+              <Minimize2 className="w-4 h-4 text-s-muted" />
             ) : (
-              <Maximize2 className="w-4 h-4 text-gray-600 dark:text-gray-400" />
+              <Maximize2 className="w-4 h-4 text-s-muted" />
             )}
           </button>
         )}

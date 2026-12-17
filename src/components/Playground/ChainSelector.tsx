@@ -58,7 +58,7 @@ export default function ChainSelector({
     <div className={`space-y-4 ${className}`}>
       {/* Header with filters */}
       <div className="flex items-center justify-between flex-wrap gap-2">
-        <h3 className="text-sm font-semibold text-gray-700 dark:text-gray-300">
+        <h3 className="text-[14px] font-semibold text-s-muted">
           Select Blockchain
         </h3>
         
@@ -66,11 +66,11 @@ export default function ChainSelector({
           {/* Language Filter */}
           {showLanguageFilter && (
             <div className="flex items-center gap-1 text-xs">
-              <Filter className="w-3 h-3 text-gray-500" />
+              <Filter className="w-3 h-3 text-s-muted" />
               <select
                 value={languageFilter}
                 onChange={(e) => setLanguageFilter(e.target.value as ContractLanguage | 'all')}
-                className="text-xs bg-transparent border border-gray-300 dark:border-gray-600 rounded px-2 py-1 focus:outline-none focus:ring-1 focus:ring-primary-500"
+                className="text-xs bg-transparent border border-s-line rounded px-2 py-1 focus:outline-none focus:ring-1 focus:ring-s-accent/25"
               >
                 <option value="all">All Languages</option>
                 <option value="solidity">Solidity</option>
@@ -86,9 +86,9 @@ export default function ChainSelector({
                 type="checkbox"
                 checked={showTestnet}
                 onChange={(e) => setShowTestnet(e.target.checked)}
-                className="rounded border-gray-300 text-primary-600 focus:ring-primary-500"
+                className="rounded border-s-line text-s-accent focus:ring-s-accent/25"
               />
-              <span className="text-gray-600 dark:text-gray-400">Show Testnet Info</span>
+              <span className="text-s-muted">Show Testnet Info</span>
             </label>
           )}
         </div>
@@ -117,7 +117,7 @@ export default function ChainSelector({
 
       {/* Hovered Chain Tooltip */}
       {hoveredChain && !selectedChain && (
-        <div className="text-xs text-gray-500 dark:text-gray-400 text-center">
+        <div className="text-xs text-s-muted text-center">
           Click to select {getChainConfig(hoveredChain)?.name}
         </div>
       )}
@@ -154,10 +154,10 @@ function ChainCard({
       className={`
         relative flex flex-col items-center justify-center p-3 rounded-lg border-2 transition-all duration-200
         ${isSelected
-          ? 'border-primary-500 bg-primary-50 dark:bg-primary-900/20 shadow-md'
+          ? 'border-s-accent bg-s-accent-soft'
           : isHovered
-          ? 'border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-800'
-          : 'border-gray-200 dark:border-gray-700 hover:border-gray-300 dark:hover:border-gray-600'
+          ? 'border-s-line bg-s-raised'
+          : 'border-s-line hover:border-s-line-strong'
         }
         ${!chain.isActive ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'}
       `}
@@ -166,8 +166,8 @@ function ChainCard({
     >
       {/* Selected indicator */}
       {isSelected && (
-        <div className="absolute -top-1 -right-1 w-5 h-5 bg-primary-500 rounded-full flex items-center justify-center">
-          <Check className="w-3 h-3 text-white" />
+        <div className="absolute -top-1 -right-1 w-5 h-5 bg-s-accent rounded-full flex items-center justify-center">
+          <Check className="w-3 h-3 text-s-accent-ink" />
         </div>
       )}
 
@@ -177,7 +177,7 @@ function ChainCard({
       </span>
 
       {/* Chain name */}
-      <span className="text-xs font-medium text-gray-700 dark:text-gray-300 truncate w-full text-center">
+      <span className="text-xs font-medium text-s-muted truncate w-full text-center">
         {chain.name}
       </span>
 
@@ -185,10 +185,10 @@ function ChainCard({
       <span className={`
         text-[10px] px-1.5 py-0.5 rounded mt-1
         ${chain.language === 'solidity' 
-          ? 'bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300'
+          ? 'bg-s-accent-soft text-s-accent'
           : chain.language === 'rust'
-          ? 'bg-orange-100 dark:bg-orange-900/30 text-orange-700 dark:text-orange-300'
-          : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400'
+          ? 'bg-s-warn/10 text-s-warn'
+          : 'bg-s-raised text-s-muted'
         }
       `}>
         {chain.language}
@@ -208,17 +208,17 @@ interface ChainDetailsProps {
 function ChainDetails({ chain, showTestnet }: ChainDetailsProps) {
   return (
     <div 
-      className="p-4 rounded-lg border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800/50"
+      className="p-4 rounded-lg border border-s-line bg-s-raised"
       style={{ borderLeftColor: chain.color, borderLeftWidth: '4px' }}
     >
       <div className="flex items-start justify-between">
         <div className="flex items-center gap-3">
           <span className="text-3xl">{chain.icon}</span>
           <div>
-            <h4 className="font-semibold text-gray-900 dark:text-gray-100">
+            <h4 className="font-semibold text-s-text">
               {chain.name}
             </h4>
-            <p className="text-sm text-gray-600 dark:text-gray-400">
+            <p className="text-sm text-s-muted">
               {chain.description}
             </p>
           </div>
@@ -228,7 +228,7 @@ function ChainDetails({ chain, showTestnet }: ChainDetailsProps) {
           href={chain.explorerUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex items-center gap-1 text-xs text-primary-600 hover:text-primary-700"
+          className="flex items-center gap-1 text-xs text-s-accent hover:text-s-accent"
         >
           Explorer <ExternalLink className="w-3 h-3" />
         </a>
@@ -244,10 +244,10 @@ function ChainDetails({ chain, showTestnet }: ChainDetailsProps) {
 
       {/* Testnet info */}
       {showTestnet && (
-        <div className="mt-4 pt-4 border-t border-gray-200 dark:border-gray-700">
+        <div className="mt-4 pt-4 border-t border-s-line">
           <div className="flex items-center gap-2 mb-2">
-            <Info className="w-4 h-4 text-gray-500" />
-            <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
+            <Info className="w-4 h-4 text-s-muted" />
+            <span className="text-sm font-medium text-s-muted">
               Testnet: {chain.testnet.name}
             </span>
           </div>
@@ -257,7 +257,7 @@ function ChainDetails({ chain, showTestnet }: ChainDetailsProps) {
               href={chain.testnet.faucetUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-1 text-primary-600 hover:text-primary-700"
+              className="flex items-center gap-1 text-s-accent hover:text-s-accent"
             >
               Get testnet tokens <ExternalLink className="w-3 h-3" />
             </a>
@@ -274,8 +274,8 @@ function ChainDetails({ chain, showTestnet }: ChainDetailsProps) {
 function InfoItem({ label, value }: { label: string; value: string }) {
   return (
     <div>
-      <span className="text-xs text-gray-500 dark:text-gray-400">{label}</span>
-      <div className="font-medium text-gray-900 dark:text-gray-100">{value}</div>
+      <span className="text-xs text-s-muted">{label}</span>
+      <div className="font-medium text-s-text">{value}</div>
     </div>
   );
 }
@@ -297,8 +297,8 @@ export function CompactChainSelector({
           className={`
             p-2 rounded-lg border transition-all
             ${selectedChain === chain.id
-              ? 'border-primary-500 bg-primary-50 dark:bg-primary-900/20'
-              : 'border-gray-200 dark:border-gray-700 hover:border-gray-300'
+              ? 'border-s-accent bg-s-accent-soft'
+              : 'border-s-line hover:border-s-line-strong'
             }
           `}
           title={chain.name}

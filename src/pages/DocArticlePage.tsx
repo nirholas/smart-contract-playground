@@ -1785,25 +1785,25 @@ export default function DocArticlePage() {
 
   const getDifficultyColor = (difficulty: string) => {
     switch (difficulty) {
-      case 'beginner': return 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-300';
-      case 'intermediate': return 'bg-yellow-100 text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-300';
-      case 'advanced': return 'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-300';
-      default: return 'bg-gray-100 text-gray-700';
+      case 'beginner': return 'bg-s-ok/10 text-s-ok';
+      case 'intermediate': return 'bg-s-warn/10 text-s-warn';
+      case 'advanced': return 'bg-s-err/10 text-s-err';
+      default: return 'bg-s-raised text-s-muted';
     }
   };
 
   if (!category || !article) {
     return (
-      <div className="min-h-screen bg-gray-50 dark:bg-gray-900 flex items-center justify-center">
+      <div className="min-h-screen bg-s-bg flex items-center justify-center">
         <div className="text-center">
-          <BookOpen className="w-16 h-16 mx-auto mb-4 text-gray-400" />
-          <h1 className="text-2xl font-bold mb-2">Article Not Found</h1>
-          <p className="text-gray-600 dark:text-gray-400 mb-6">
+          <BookOpen className="w-16 h-16 mx-auto mb-4 text-s-faint" />
+          <h1 className="text-[28px] tracking-tight font-semibold mb-2">Article Not Found</h1>
+          <p className="text-s-muted mb-6">
             The documentation article you're looking for doesn't exist.
           </p>
           <Link
             to="/docs"
-            className="inline-flex items-center space-x-2 px-6 py-3 bg-blue-600 text-white rounded-lg font-bold hover:bg-blue-700 transition-all"
+            className="bg-s-accent text-s-accent-ink inline-flex items-center space-x-2 px-6 py-3 rounded-lg font-semibold hover:bg-s-accent/90 transition-all"
           >
             <Home className="w-5 h-5" />
             <span>Back to Documentation</span>
@@ -1814,23 +1814,23 @@ export default function DocArticlePage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
+    <div className="min-h-screen bg-s-bg">
       {/* Breadcrumb */}
-      <div className="bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700">
+      <div className="bg-s-panel border-b border-s-line">
         <div className="container mx-auto px-4 py-4">
           <nav className="flex items-center space-x-2 text-sm">
-            <Link to="/docs" className="text-gray-500 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+            <Link to="/docs" className="text-s-muted hover:text-s-accent transition-colors">
               Documentation
             </Link>
-            <ChevronRight className="w-4 h-4 text-gray-400" />
+            <ChevronRight className="w-4 h-4 text-s-faint" />
             <Link 
               to={`/docs/${category.id}`} 
-              className="text-gray-500 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+              className="text-s-muted hover:text-s-accent transition-colors"
             >
               {category.title}
             </Link>
-            <ChevronRight className="w-4 h-4 text-gray-400" />
-            <span className="text-gray-900 dark:text-white font-medium">{article.title}</span>
+            <ChevronRight className="w-4 h-4 text-s-faint" />
+            <span className="text-s-text font-medium">{article.title}</span>
           </nav>
         </div>
       </div>
@@ -1840,18 +1840,18 @@ export default function DocArticlePage() {
           {/* Article Header */}
           <div className="mb-8">
             <div className="flex items-center space-x-3 mb-4">
-              <div className="p-2 bg-blue-100 dark:bg-blue-900/30 rounded-lg text-blue-600 dark:text-blue-400">
+              <div className="p-2 bg-s-accent-soft rounded-lg text-s-accent">
                 {category.icon}
               </div>
-              <span className="text-sm text-gray-500 dark:text-gray-400">{category.title}</span>
+              <span className="text-sm text-s-muted">{category.title}</span>
             </div>
-            <h1 className="text-3xl md:text-4xl font-black mb-4">{article.title}</h1>
-            <p className="text-xl text-gray-600 dark:text-gray-400 mb-4">{article.description}</p>
+            <h1 className="text-[28px] tracking-tight font-semibold mb-4">{article.title}</h1>
+            <p className="text-xl text-s-muted mb-4">{article.description}</p>
             <div className="flex items-center space-x-4">
               <span className={`px-3 py-1 rounded-full text-sm font-medium ${getDifficultyColor(article.difficulty)}`}>
                 {article.difficulty}
               </span>
-              <span className="flex items-center text-sm text-gray-500 dark:text-gray-400">
+              <span className="flex items-center text-sm text-s-muted">
                 <Clock className="w-4 h-4 mr-1" />
                 {article.readTime} read
               </span>
@@ -1861,7 +1861,7 @@ export default function DocArticlePage() {
           {/* Article Content */}
           <div className="prose dark:prose-invert prose-lg max-w-none mb-12">
             <div 
-              className="bg-white dark:bg-gray-800 rounded-xl p-8 shadow-lg"
+              className="bg-s-panel rounded-xl p-8"
               dangerouslySetInnerHTML={{ 
                 __html: DOMPurify.sanitize(formatMarkdown(article.content)) 
               }} 
@@ -1869,15 +1869,15 @@ export default function DocArticlePage() {
           </div>
 
           {/* Navigation */}
-          <div className="flex items-center justify-between border-t border-gray-200 dark:border-gray-700 pt-8">
+          <div className="flex items-center justify-between border-t border-s-line pt-8">
             {prevArticle ? (
               <Link
                 to={`/docs/${category.id}/${prevArticle.id}`}
-                className="flex items-center space-x-2 text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+                className="flex items-center space-x-2 text-s-muted hover:text-s-accent transition-colors"
               >
                 <ArrowLeft className="w-5 h-5" />
                 <div className="text-left">
-                  <div className="text-sm text-gray-400">Previous</div>
+                  <div className="text-sm text-s-muted">Previous</div>
                   <div className="font-medium">{prevArticle.title}</div>
                 </div>
               </Link>
@@ -1888,10 +1888,10 @@ export default function DocArticlePage() {
             {nextArticle ? (
               <Link
                 to={`/docs/${category.id}/${nextArticle.id}`}
-                className="flex items-center space-x-2 text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors text-right"
+                className="flex items-center space-x-2 text-s-muted hover:text-s-accent transition-colors text-right"
               >
                 <div>
-                  <div className="text-sm text-gray-400">Next</div>
+                  <div className="text-sm text-s-muted">Next</div>
                   <div className="font-medium">{nextArticle.title}</div>
                 </div>
                 <ArrowRight className="w-5 h-5" />
@@ -1899,7 +1899,7 @@ export default function DocArticlePage() {
             ) : (
               <Link
                 to="/docs"
-                className="flex items-center space-x-2 text-blue-600 dark:text-blue-400 hover:underline"
+                className="flex items-center space-x-2 text-s-accent hover:underline"
               >
                 <span>Back to all documentation</span>
                 <ArrowRight className="w-5 h-5" />
@@ -1908,8 +1908,8 @@ export default function DocArticlePage() {
           </div>
 
           {/* Sidebar: Related Articles */}
-          <div className="mt-12 p-6 bg-gray-100 dark:bg-gray-800 rounded-xl">
-            <h3 className="font-bold mb-4">More in {category.title}</h3>
+          <div className="mt-12 p-6 bg-s-raised rounded-xl">
+            <h3 className="font-semibold mb-4">More in {category.title}</h3>
             <div className="space-y-2">
               {category.articles
                 .filter(a => a.id !== article.id)
@@ -1918,10 +1918,10 @@ export default function DocArticlePage() {
                   <Link
                     key={a.id}
                     to={`/docs/${category.id}/${a.id}`}
-                    className="block p-3 bg-white dark:bg-gray-700 rounded-lg hover:shadow-md transition-all"
+                    className="block p-3 bg-s-panel rounded-lg transition-all"
                   >
                     <div className="font-medium">{a.title}</div>
-                    <div className="text-sm text-gray-500 dark:text-gray-400">{a.readTime}</div>
+                    <div className="text-sm text-s-muted">{a.readTime}</div>
                   </Link>
                 ))}
             </div>
@@ -1936,7 +1936,7 @@ export default function DocArticlePage() {
 function formatMarkdown(content: string): string {
   return content
     // Code blocks first (before other transformations)
-    .replace(/```(\w+)?\n([\s\S]*?)```/gim, '<pre class="bg-gray-900 text-gray-300 p-4 rounded-lg overflow-x-auto my-4 text-sm"><code>$2</code></pre>')
+    .replace(/```(\w+)?\n([\s\S]*?)```/gim, '<pre class="bg-s-sunken border border-s-line text-s-text p-4 rounded-lg overflow-x-auto my-4 text-sm"><code>$2</code></pre>')
     // Headers
     .replace(/^### (.*$)/gim, '<h3 class="text-xl font-bold mt-6 mb-3">$1</h3>')
     .replace(/^## (.*$)/gim, '<h2 class="text-2xl font-bold mt-8 mb-4">$1</h2>')
@@ -1947,15 +1947,15 @@ function formatMarkdown(content: string): string {
       if (cells.some(c => c.match(/^[-:]+$/))) {
         return ''; // Skip separator row
       }
-      const cellsHtml = cells.map(c => `<td class="border border-gray-300 dark:border-gray-600 px-3 py-2">${c.trim()}</td>`).join('');
+      const cellsHtml = cells.map(c => `<td class="border border-s-line px-3 py-2">${c.trim()}</td>`).join('');
       return `<tr>${cellsHtml}</tr>`;
     })
     // Inline code
-    .replace(/`([^`]+)`/gim, '<code class="bg-gray-200 dark:bg-gray-700 px-1.5 py-0.5 rounded text-sm font-mono">$1</code>')
+    .replace(/`([^`]+)`/gim, '<code class="bg-s-raised border border-s-line px-1.5 py-0.5 rounded text-sm font-mono">$1</code>')
     // Bold
     .replace(/\*\*([^*]+)\*\*/gim, '<strong>$1</strong>')
     // Links
-    .replace(/\[([^\]]+)\]\(([^)]+)\)/gim, '<a href="$2" class="text-blue-600 dark:text-blue-400 hover:underline">$1</a>')
+    .replace(/\[([^\]]+)\]\(([^)]+)\)/gim, '<a href="$2" class="text-s-accent hover:underline">$1</a>')
     // Unordered lists
     .replace(/^- (.*$)/gim, '<li class="ml-4 mb-1">$1</li>')
     // Ordered lists

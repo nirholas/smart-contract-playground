@@ -5,58 +5,15 @@
  */
 
 import { useEffect, useRef } from 'react';
-import Editor, { type BeforeMount, type OnMount } from '@monaco-editor/react';
+import Editor, { type OnMount } from '@monaco-editor/react';
 import type { CompileError } from '../../services/solidityCompiler';
 import { positionOfByteOffset } from '../../utils/abiArgs';
 import { useThemeStore } from '../../stores/themeStore';
+import { defineStudioThemes, studioTheme } from '../monacoTheme';
 import { useStudio } from '../store';
 
 type MonacoEditor = Parameters<OnMount>[0];
 type Monaco = Parameters<OnMount>[1];
-
-const defineThemes: BeforeMount = (monaco) => {
-  monaco.editor.defineTheme('studio-dark', {
-    base: 'vs-dark',
-    inherit: true,
-    rules: [
-      { token: 'comment', foreground: '6e6e76', fontStyle: 'italic' },
-      { token: 'keyword', foreground: 'f5a642' },
-      { token: 'string', foreground: '9ad19a' },
-      { token: 'number', foreground: 'e8b240' },
-      { token: 'type', foreground: '8fb8ff' },
-    ],
-    colors: {
-      'editor.background': '#141417',
-      'editor.lineHighlightBackground': '#1c1c20',
-      'editorLineNumber.foreground': '#4a4a52',
-      'editorLineNumber.activeForeground': '#a0a0a8',
-      'editorGutter.background': '#141417',
-      'editor.selectionBackground': '#f5a64233',
-      'editorCursor.foreground': '#f5a642',
-      'editorIndentGuide.background1': '#26262b',
-      'scrollbarSlider.background': '#38383e88',
-    },
-  });
-  monaco.editor.defineTheme('studio-light', {
-    base: 'vs',
-    inherit: true,
-    rules: [
-      { token: 'comment', foreground: '8c8c93', fontStyle: 'italic' },
-      { token: 'keyword', foreground: 'b05a08' },
-      { token: 'string', foreground: '1c7a3e' },
-      { token: 'number', foreground: '9a6200' },
-      { token: 'type', foreground: '2c5fb8' },
-    ],
-    colors: {
-      'editor.background': '#ffffff',
-      'editor.lineHighlightBackground': '#f4f4f2',
-      'editorLineNumber.foreground': '#b4b4b0',
-      'editorLineNumber.activeForeground': '#5c5c63',
-      'editor.selectionBackground': '#c4650c26',
-      'editorCursor.foreground': '#c4650c',
-    },
-  });
-};
 
 export interface RevealRequest {
   /** A solc byte offset into the file, converted once the text is loaded. */
@@ -147,8 +104,8 @@ export function CodeEditor({
       path={modelPath}
       value={value}
       language="sol"
-      theme={mode === 'dark' ? 'studio-dark' : 'studio-light'}
-      beforeMount={defineThemes}
+      theme={studioTheme(mode)}
+      beforeMount={defineStudioThemes}
       onMount={onMount}
       onChange={(v) => onChange(v ?? '')}
       loading={<div className="h-full w-full p-4"><div className="s-skeleton h-4 w-2/3" /><div className="s-skeleton mt-2 h-4 w-1/2" /><div className="s-skeleton mt-2 h-4 w-3/5" /></div>}

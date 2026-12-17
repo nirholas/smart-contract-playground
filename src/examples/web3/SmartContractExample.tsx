@@ -4,6 +4,7 @@
  * 💫 Stay curious, keep creating 💡
  */
 
+import { defineStudioThemes, studioTheme } from '@/studio/monacoTheme';
 import { useState, useRef } from 'react';
 import Editor from '@monaco-editor/react';
 import { 
@@ -236,16 +237,16 @@ export default function SmartContractExample() {
     return (
       <div className="max-w-6xl mx-auto">
         <div className="mb-8">
-          <h1 className="text-3xl font-bold mb-2">Smart Contract Deployer</h1>
-          <p className="text-gray-600 dark:text-gray-400">
+          <h1 className="text-[28px] tracking-tight font-semibold mb-2">Smart Contract Deployer</h1>
+          <p className="text-s-muted">
             Write, compile, and deploy Solidity smart contracts to testnets
           </p>
         </div>
 
         <div className="card text-center py-16">
-          <AlertCircle className="w-16 h-16 mx-auto mb-4 text-yellow-500" />
-          <h2 className="text-2xl font-bold mb-4">Wallet Not Connected</h2>
-          <p className="text-gray-600 dark:text-gray-400 mb-8">
+          <AlertCircle className="w-16 h-16 mx-auto mb-4 text-s-warn" />
+          <h2 className="text-[20px] tracking-tight font-semibold mb-4">Wallet Not Connected</h2>
+          <p className="text-s-muted mb-8">
             Please connect your wallet to deploy smart contracts
           </p>
         </div>
@@ -256,8 +257,8 @@ export default function SmartContractExample() {
   return (
     <div className="max-w-7xl mx-auto">
       <div className="mb-8">
-        <h1 className="text-3xl font-bold mb-2">Smart Contract Deployer</h1>
-        <p className="text-gray-600 dark:text-gray-400">
+        <h1 className="text-[28px] tracking-tight font-semibold mb-2">Smart Contract Deployer</h1>
+        <p className="text-s-muted">
           Write, compile, and deploy Solidity smart contracts to testnets
         </p>
       </div>
@@ -275,10 +276,10 @@ export default function SmartContractExample() {
                 <button
                   key={idx}
                   onClick={() => loadTemplate(template)}
-                  className="w-full text-left p-3 rounded-lg border border-gray-200 dark:border-gray-700 hover:border-primary-500 dark:hover:border-primary-500 transition-colors"
+                  className="w-full text-left p-3 rounded-lg border border-s-line hover:border-s-accent transition-colors"
                 >
                   <div className="font-medium text-sm">{template.name}</div>
-                  <div className="text-xs text-gray-500 mt-1">{template.description}</div>
+                  <div className="text-xs text-s-muted mt-1">{template.description}</div>
                 </button>
               ))}
             </div>
@@ -289,11 +290,11 @@ export default function SmartContractExample() {
             <h3 className="font-semibold mb-3">Network Info</h3>
             <div className="space-y-2 text-sm">
               <div className="flex justify-between">
-                <span className="text-gray-600 dark:text-gray-400">Network:</span>
+                <span className="text-s-muted">Network:</span>
                 <span className="font-semibold">{networkName}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-gray-600 dark:text-gray-400">Chain ID:</span>
+                <span className="text-s-muted">Chain ID:</span>
                 <span className="font-semibold">{chainId}</span>
               </div>
             </div>
@@ -307,7 +308,7 @@ export default function SmartContractExample() {
               <h2 className="text-xl font-semibold">Solidity Editor</h2>
               <button
                 onClick={handleCopy}
-                className="text-sm text-primary-600 hover:text-primary-700 flex items-center"
+                className="text-sm text-s-accent hover:text-s-accent flex items-center"
               >
                 {copied ? (
                   <>
@@ -323,11 +324,12 @@ export default function SmartContractExample() {
               </button>
             </div>
 
-            <div className="border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden">
+            <div className="border border-s-line rounded-lg overflow-hidden">
               <Editor
                 height="500px"
                 language="sol"
-                theme={mode === 'dark' ? 'vs-dark' : 'light'}
+                theme={studioTheme(mode)}
+                beforeMount={defineStudioThemes}
                 value={code}
                 onChange={(value) => setCode(value || '')}
                 onMount={(editor) => {
@@ -346,17 +348,17 @@ export default function SmartContractExample() {
 
           {/* Compilation Result */}
           {compilationResult && (
-            <div className="p-4 bg-green-100 dark:bg-green-900/20 border border-green-300 dark:border-green-800 rounded-lg flex items-start space-x-2">
-              <CheckCircle className="w-5 h-5 text-green-600 dark:text-green-400 flex-shrink-0 mt-0.5" />
-              <span className="text-green-600 dark:text-green-400">{compilationResult}</span>
+            <div className="p-4 bg-s-ok/10 border border-s-ok/30 rounded-lg flex items-start space-x-2">
+              <CheckCircle className="w-5 h-5 text-s-ok flex-shrink-0 mt-0.5" />
+              <span className="text-s-ok">{compilationResult}</span>
             </div>
           )}
 
           {/* Error Message */}
           {error && (
-            <div className="p-4 bg-red-100 dark:bg-red-900/20 border border-red-300 dark:border-red-800 rounded-lg flex items-start space-x-2">
-              <AlertCircle className="w-5 h-5 text-red-600 dark:text-red-400 flex-shrink-0 mt-0.5" />
-              <span className="text-red-600 dark:text-red-400">{error}</span>
+            <div className="p-4 bg-s-err/10 border border-s-err/30 rounded-lg flex items-start space-x-2">
+              <AlertCircle className="w-5 h-5 text-s-err flex-shrink-0 mt-0.5" />
+              <span className="text-s-err">{error}</span>
             </div>
           )}
 
@@ -399,11 +401,11 @@ export default function SmartContractExample() {
           </div>
 
           {/* Info Card */}
-          <div className="card bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800">
-            <h3 className="font-semibold mb-2 text-blue-900 dark:text-blue-100">
+          <div className="card bg-s-accent-soft border border-s-accent/30">
+            <h3 className="font-semibold mb-2 text-s-text">
               ℹ️ Demo Mode
             </h3>
-            <p className="text-sm text-blue-800 dark:text-blue-200">
+            <p className="text-sm text-s-text">
               This is a demonstration. In production, the contract would be compiled using solc
               and deployed to the actual blockchain. The demo simulates these processes.
             </p>
@@ -416,7 +418,7 @@ export default function SmartContractExample() {
             <h2 className="font-semibold mb-4">Deployed Contracts</h2>
             
             {deployedContracts.length === 0 ? (
-              <div className="text-center py-8 text-gray-500">
+              <div className="text-center py-8 text-s-muted">
                 <Code className="w-12 h-12 mx-auto mb-3 opacity-50" />
                 <p className="text-sm">No contracts deployed yet</p>
               </div>
@@ -425,28 +427,28 @@ export default function SmartContractExample() {
                 {deployedContracts.map((contract) => (
                   <div 
                     key={contract.id} 
-                    className="border border-gray-200 dark:border-gray-700 rounded-lg p-3"
+                    className="border border-s-line rounded-lg p-3"
                   >
                     <div className="flex items-center justify-between mb-2">
                       <h3 className="font-semibold text-sm">{contract.name}</h3>
-                      <span className="text-xs bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 px-2 py-1 rounded">
+                      <span className="text-xs bg-s-ok/10 text-s-ok px-2 py-1 rounded">
                         {contract.network}
                       </span>
                     </div>
                     <div className="space-y-1 text-xs">
                       <div>
-                        <span className="text-gray-500">Address:</span>
+                        <span className="text-s-muted">Address:</span>
                         <p className="font-mono text-xs break-all">{contract.address}</p>
                       </div>
                       <div>
-                        <span className="text-gray-500">Deployed:</span>
+                        <span className="text-s-muted">Deployed:</span>
                         <p>{new Date(contract.timestamp).toLocaleString()}</p>
                       </div>
                       <a
                         href={`https://${contract.network.toLowerCase()}.etherscan.io/address/${contract.address}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-primary-600 hover:text-primary-700 flex items-center mt-2"
+                        className="text-s-accent hover:text-s-accent flex items-center mt-2"
                       >
                         View on Etherscan
                         <ExternalLink className="w-3 h-3 ml-1" />
@@ -463,11 +465,11 @@ export default function SmartContractExample() {
             <h3 className="font-semibold mb-3">Deployment Stats</h3>
             <div className="space-y-2 text-sm">
               <div className="flex justify-between">
-                <span className="text-gray-600 dark:text-gray-400">Total Deployed:</span>
+                <span className="text-s-muted">Total Deployed:</span>
                 <span className="font-semibold">{deployedContracts.length}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-gray-600 dark:text-gray-400">Current Network:</span>
+                <span className="text-s-muted">Current Network:</span>
                 <span className="font-semibold">{networkName}</span>
               </div>
             </div>

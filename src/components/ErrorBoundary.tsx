@@ -81,36 +81,36 @@ export class ErrorBoundary extends Component<Props, State> {
 
       // Default error UI
       return (
-        <div className="min-h-screen bg-gray-50 dark:bg-gray-900 flex items-center justify-center p-4">
-          <div className="max-w-md w-full bg-white dark:bg-gray-800 rounded-2xl shadow-xl p-8 text-center">
+        <div className="min-h-screen bg-s-bg flex items-center justify-center p-4">
+          <div className="max-w-md w-full bg-s-panel rounded-xl p-8 text-center">
             {/* Error Icon */}
-            <div className="w-16 h-16 mx-auto mb-6 rounded-full bg-red-100 dark:bg-red-900/30 flex items-center justify-center">
-              <AlertTriangle className="w-8 h-8 text-red-500" />
+            <div className="w-16 h-16 mx-auto mb-6 rounded-full bg-s-err/10 flex items-center justify-center">
+              <AlertTriangle className="w-8 h-8 text-s-err" />
             </div>
 
             {/* Title */}
-            <h1 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">
+            <h1 className="text-[28px] tracking-tight font-semibold text-s-text mb-2">
               Something went wrong
             </h1>
 
             {/* Description */}
-            <p className="text-gray-600 dark:text-gray-400 mb-6">
+            <p className="text-s-muted mb-6">
               We're sorry, but something unexpected happened. Our team has been notified.
             </p>
 
             {/* Error details (development only) */}
             {import.meta.env.DEV && this.state.error && (
               <details className="mb-6 text-left">
-                <summary className="cursor-pointer text-sm text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200">
+                <summary className="cursor-pointer text-sm text-s-muted hover:text-s-text">
                   <Bug className="w-4 h-4 inline mr-1" />
                   Error details
                 </summary>
-                <div className="mt-2 p-3 bg-gray-100 dark:bg-gray-900 rounded-lg overflow-auto max-h-40">
-                  <p className="text-sm font-mono text-red-600 dark:text-red-400 break-all">
+                <div className="mt-2 p-3 bg-s-raised rounded-lg overflow-auto max-h-40">
+                  <p className="text-sm font-mono text-s-err break-all">
                     {this.state.error.message}
                   </p>
                   {this.state.errorInfo && (
-                    <pre className="mt-2 text-xs text-gray-500 dark:text-gray-400 whitespace-pre-wrap">
+                    <pre className="mt-2 text-xs text-s-muted whitespace-pre-wrap">
                       {this.state.errorInfo.componentStack}
                     </pre>
                   )}
@@ -122,14 +122,14 @@ export class ErrorBoundary extends Component<Props, State> {
             <div className="flex flex-col sm:flex-row gap-3">
               <button
                 onClick={this.handleReset}
-                className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 bg-primary-500 hover:bg-primary-600 text-white rounded-lg font-medium transition-colors"
+                className="bg-s-accent text-s-accent-ink flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 hover:bg-s-accent/90 rounded-lg font-medium transition-colors"
               >
                 <RefreshCw className="w-4 h-4" />
                 Try Again
               </button>
               <button
                 onClick={this.handleGoHome}
-                className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 text-gray-900 dark:text-white rounded-lg font-medium transition-colors"
+                className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 bg-s-raised hover:bg-s-line text-s-text rounded-lg font-medium transition-colors"
               >
                 <Home className="w-4 h-4" />
                 Go Home
@@ -139,7 +139,7 @@ export class ErrorBoundary extends Component<Props, State> {
             {/* Reload option */}
             <button
               onClick={this.handleReload}
-              className="mt-4 text-sm text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200"
+              className="mt-4 text-sm text-s-muted hover:text-s-text"
             >
               Or reload the page
             </button>

@@ -105,25 +105,25 @@ export default function NeuralGasOracle({
   };
 
   return (
-    <div className="h-full flex flex-col bg-gradient-to-br from-cyan-50 to-blue-50 dark:from-gray-900 dark:to-cyan-900/20">
-      <div className="p-4 bg-gradient-to-r from-cyan-600 to-blue-600 text-white">
+    <div className="bg-s-panel h-full flex flex-col">
+      <div className="bg-s-panel p-4 text-s-text">
         <div className="flex items-center justify-between">
           <div className="flex items-center space-x-2">
             <Brain className="w-6 h-6" />
-            <h3 className="font-bold text-lg">Gas Pattern Scanner</h3>
-            <span className="px-2 py-0.5 text-xs bg-amber-400/20 text-amber-200 rounded border border-amber-400/30">
+            <h3 className="font-semibold text-[15px]">Gas Pattern Scanner</h3>
+            <span className="px-2 py-0.5 text-xs bg-s-warn/10 text-s-warn rounded border border-s-warn/30">
               Heuristic
             </span>
           </div>
           <button
             onClick={scan}
-            className="px-3 py-2 bg-white/20 hover:bg-white/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white rounded-lg text-sm font-medium transition-all flex items-center"
+            className="px-3 py-2 bg-s-raised hover:bg-s-line focus-visible:outline focus-visible:outline-2 focus-visible:outline-s-muted rounded-lg text-sm font-medium transition-all flex items-center"
           >
             <ScanSearch className="w-4 h-4 mr-2" />
             Scan contract
           </button>
         </div>
-        <p className="text-xs text-cyan-100 mt-2">
+        <p className="text-xs text-s-muted mt-2">
           Counts gas-heavy constructs in your source with pattern matching and lists the usual fixes. It does not
           measure or predict gas. Compile in the IDE for real estimates.
         </p>
@@ -131,7 +131,7 @@ export default function NeuralGasOracle({
 
       <div className="flex-1 overflow-y-auto p-4 space-y-3">
         {hits === null && (
-          <div className="text-center py-12 text-gray-500 dark:text-gray-400">
+          <div className="text-center py-12 text-s-muted">
             <Brain className="w-16 h-16 mx-auto mb-4 opacity-20" />
             <p className="text-sm">Ready to scan</p>
             <p className="text-xs mt-2">Click "Scan contract" to list gas-relevant patterns in the code on the left.</p>
@@ -139,29 +139,29 @@ export default function NeuralGasOracle({
         )}
 
         {hits !== null && hits.length === 0 && (
-          <div className="text-center py-12 text-gray-500 dark:text-gray-400">
+          <div className="text-center py-12 text-s-muted">
             <p className="text-sm">None of the patterns it looks for appear in this code.</p>
             <p className="text-xs mt-2">It checks mappings, dynamic arrays, loops, external calls, revert strings and events.</p>
           </div>
         )}
 
         {hits?.map((hit) => (
-          <div key={hit.id} className="p-4 bg-white dark:bg-gray-800 rounded-xl border-2 border-cyan-200 dark:border-cyan-800">
+          <div key={hit.id} className="p-4 bg-s-panel rounded-xl border-2 border-s-accent/30">
             <div className="flex items-start justify-between mb-2">
-              <h5 className="font-bold text-lg">{hit.name}</h5>
-              <span className="px-3 py-1 bg-cyan-100 dark:bg-cyan-900/30 text-cyan-700 dark:text-cyan-300 rounded-full text-sm font-bold">
+              <h5 className="font-semibold text-[15px]">{hit.name}</h5>
+              <span className="px-3 py-1 bg-s-accent-soft text-s-accent rounded-full text-sm font-semibold">
                 {hit.count} in code
               </span>
             </div>
-            <p className="text-sm text-gray-600 dark:text-gray-400 mb-3">{hit.why}</p>
-            <h6 className="text-xs font-bold text-gray-600 dark:text-gray-400 mb-2 flex items-center">
+            <p className="text-sm text-s-muted mb-3">{hit.why}</p>
+            <h6 className="text-[14px] font-semibold text-s-muted mb-2 flex items-center">
               <Sparkles className="w-3 h-3 mr-1" />
               Common fixes
             </h6>
             <ul className="space-y-1">
               {hit.advice.map((tip) => (
-                <li key={tip} className="text-xs text-gray-700 dark:text-gray-300 flex items-start">
-                  <CheckCircle className="w-3 h-3 mr-2 mt-0.5 text-cyan-600 flex-shrink-0" />
+                <li key={tip} className="text-xs text-s-muted flex items-start">
+                  <CheckCircle className="w-3 h-3 mr-2 mt-0.5 text-s-accent flex-shrink-0" />
                   <span>{tip}</span>
                 </li>
               ))}

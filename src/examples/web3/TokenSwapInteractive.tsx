@@ -695,14 +695,14 @@ function showStatus(message, type) {
   };
 
   return (
-    <div className="h-screen flex flex-col bg-gray-50 dark:bg-gray-900">
-      <header className="flex-none bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 px-6 py-4">
+    <div className="h-screen flex flex-col bg-s-raised">
+      <header className="flex-none bg-s-panel border-b border-s-line px-6 py-4">
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-xl font-bold text-gray-900 dark:text-white">
+            <h1 className="text-[28px] tracking-tight font-semibold text-s-text">
               DeFi Token Swap Tutorial
             </h1>
-            <p className="text-sm text-gray-600 dark:text-gray-400">
+            <p className="text-sm text-s-muted">
               Learn how to swap tokens using Uniswap
             </p>
           </div>
@@ -711,8 +711,8 @@ function showStatus(message, type) {
               onClick={() => setViewMode('tutorial')}
               className={`px-4 py-2 rounded-lg font-medium ${
                 viewMode === 'tutorial'
-                  ? 'bg-primary-100 dark:bg-primary-900 text-primary-700 dark:text-primary-300'
-                  : 'text-gray-600 dark:text-gray-400 hover:bg-gray-100'
+                  ? 'bg-s-accent-soft text-s-accent'
+                  : 'text-s-muted hover:bg-s-raised'
               }`}
             >
               Tutorial
@@ -721,13 +721,13 @@ function showStatus(message, type) {
               onClick={() => setViewMode('annotations')}
               className={`px-4 py-2 rounded-lg font-medium ${
                 viewMode === 'annotations'
-                  ? 'bg-primary-100 dark:bg-primary-900 text-primary-700 dark:text-primary-300'
-                  : 'text-gray-600 dark:text-gray-400 hover:bg-gray-100'
+                  ? 'bg-s-accent-soft text-s-accent'
+                  : 'text-s-muted hover:bg-s-raised'
               }`}
             >
               Explanations
             </button>
-            <span className="px-3 py-1 bg-blue-100 dark:bg-blue-900 text-blue-700 dark:text-blue-300 text-sm font-medium rounded-full">
+            <span className="px-3 py-1 bg-s-accent-soft text-s-accent text-sm font-medium rounded-full">
               Intermediate
             </span>
           </div>
@@ -755,7 +755,7 @@ function showStatus(message, type) {
           />
         </div>
 
-        <div className="w-96 bg-white dark:bg-gray-800 overflow-hidden">
+        <div className="w-96 bg-s-panel overflow-hidden">
           {viewMode === 'tutorial' ? (
             <InteractiveTutorial
               steps={tutorialSteps}

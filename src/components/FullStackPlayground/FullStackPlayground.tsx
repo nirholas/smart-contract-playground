@@ -4,6 +4,7 @@
  * 💫 Your potential is limitless 🌌
  */
 
+import { defineStudioThemes, studioTheme } from '@/studio/monacoTheme';
 import React, { useState, useMemo, useEffect, useCallback } from 'react';
 import Editor from '@monaco-editor/react';
 import { LiveProvider, LivePreview, LiveError } from 'react-live';
@@ -44,15 +45,15 @@ interface FullStackPlaygroundProps {
 
 const getFileIcon = (icon?: string, language?: string) => {
   if (icon === 'react' || language === 'typescript' || language === 'javascript') {
-    return <FileCode className="w-4 h-4 text-blue-500" />;
+    return <FileCode className="w-4 h-4 text-s-accent" />;
   }
   if (icon === 'contract' || language === 'solidity') {
-    return <FileText className="w-4 h-4 text-purple-500" />;
+    return <FileText className="w-4 h-4 text-s-accent" />;
   }
   if (icon === 'style' || language === 'css') {
-    return <Palette className="w-4 h-4 text-pink-500" />;
+    return <Palette className="w-4 h-4 text-s-accent" />;
   }
-  return <FileCode className="w-4 h-4 text-gray-500" />;
+  return <FileCode className="w-4 h-4 text-s-muted" />;
 };
 
 const getLanguageForMonaco = (language: string): string => {
@@ -174,7 +175,7 @@ export default function FullStackPlayground({
   };
 
   const containerClass = isFullscreen 
-    ? 'fixed inset-0 z-50 bg-white dark:bg-gray-900 p-4 overflow-auto'
+    ? 'fixed inset-0 z-50 bg-s-panel p-4 overflow-auto'
     : '';
 
   return (
@@ -183,15 +184,15 @@ export default function FullStackPlayground({
       <div className="flex items-start justify-between">
         <div className="flex-1">
           <div className="flex items-center gap-3 mb-2">
-            <Layers className="w-6 h-6 text-primary-500" />
-            <h2 className="text-2xl font-bold">{title}</h2>
+            <Layers className="w-6 h-6 text-s-accent" />
+            <h2 className="text-[20px] tracking-tight font-semibold">{title}</h2>
           </div>
-          <p className="text-gray-600 dark:text-gray-400">{description}</p>
+          <p className="text-s-muted">{description}</p>
         </div>
         <div className="flex items-center gap-2">
           <button
             onClick={() => setIsFullscreen(!isFullscreen)}
-            className="p-2 hover:bg-gray-200 dark:hover:bg-gray-700 rounded-lg"
+            className="p-2 hover:bg-s-raised rounded-lg"
             title={isFullscreen ? 'Exit fullscreen' : 'Fullscreen'}
           >
             {isFullscreen ? <Minimize2 className="w-5 h-5" /> : <Maximize2 className="w-5 h-5" />}
@@ -200,9 +201,9 @@ export default function FullStackPlayground({
       </div>
 
       {/* Main Playground */}
-      <div className="border border-gray-200 dark:border-gray-700 rounded-xl overflow-hidden bg-white dark:bg-gray-800 shadow-lg">
+      <div className="border border-s-line rounded-xl overflow-hidden bg-s-panel">
         {/* Top Toolbar - File Tabs */}
-        <div className="border-b border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900">
+        <div className="border-b border-s-line bg-s-raised">
           <div className="flex items-center justify-between px-2 py-1">
             {/* File Tabs */}
             <div className="flex items-center gap-1 overflow-x-auto">
@@ -212,13 +213,13 @@ export default function FullStackPlayground({
                   onClick={() => setActiveFileId(file.id)}
                   className={`flex items-center gap-2 px-3 py-2 text-sm font-medium rounded-t-lg transition-colors whitespace-nowrap ${
                     activeFileId === file.id
-                      ? 'bg-white dark:bg-gray-800 text-blue-600 dark:text-blue-400 border-t-2 border-x border-blue-500'
-                      : 'text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-700'
+                      ? 'bg-s-panel text-s-accent border-t-2 border-x border-s-accent'
+                      : 'text-s-muted hover:bg-s-raised'
                   }`}
                 >
                   {getFileIcon(file.icon, file.language)}
                   <span>{file.name}</span>
-                  <span className="text-xs text-gray-400">.{file.language === 'typescript' ? 'tsx' : file.language}</span>
+                  <span className="text-xs text-s-muted">.{file.language === 'typescript' ? 'tsx' : file.language}</span>
                 </button>
               ))}
             </div>
@@ -227,43 +228,43 @@ export default function FullStackPlayground({
             <div className="flex items-center gap-1 ml-4">
               <button
                 onClick={handleCopy}
-                className="p-1.5 hover:bg-gray-200 dark:hover:bg-gray-700 rounded"
+                className="p-1.5 hover:bg-s-raised rounded"
                 title="Copy code"
               >
-                {copied ? <CheckCircle className="w-4 h-4 text-green-500" /> : <Copy className="w-4 h-4" />}
+                {copied ? <CheckCircle className="w-4 h-4 text-s-ok" /> : <Copy className="w-4 h-4" />}
               </button>
               <button
                 onClick={handleDownload}
-                className="p-1.5 hover:bg-gray-200 dark:hover:bg-gray-700 rounded"
+                className="p-1.5 hover:bg-s-raised rounded"
                 title="Download file"
               >
                 <Download className="w-4 h-4" />
               </button>
               <button
                 onClick={handleReset}
-                className="p-1.5 hover:bg-gray-200 dark:hover:bg-gray-700 rounded"
+                className="p-1.5 hover:bg-s-raised rounded"
                 title="Reset all files"
               >
                 <RefreshCw className="w-4 h-4" />
               </button>
-              <div className="h-4 w-px bg-gray-300 dark:bg-gray-600 mx-1" />
+              <div className="h-4 w-px bg-s-line-strong mx-1" />
               <button
                 onClick={() => setLayout('editor')}
-                className={`p-1.5 rounded ${layout === 'editor' ? 'bg-blue-100 dark:bg-blue-900/30 text-blue-600' : 'hover:bg-gray-200 dark:hover:bg-gray-700'}`}
+                className={`p-1.5 rounded ${layout === 'editor' ? 'bg-s-accent-soft text-s-accent' : 'hover:bg-s-raised'}`}
                 title="Editor only"
               >
                 <Code2 className="w-4 h-4" />
               </button>
               <button
                 onClick={() => setLayout('split')}
-                className={`p-1.5 rounded ${layout === 'split' ? 'bg-blue-100 dark:bg-blue-900/30 text-blue-600' : 'hover:bg-gray-200 dark:hover:bg-gray-700'}`}
+                className={`p-1.5 rounded ${layout === 'split' ? 'bg-s-accent-soft text-s-accent' : 'hover:bg-s-raised'}`}
                 title="Split view"
               >
                 <Layers className="w-4 h-4" />
               </button>
               <button
                 onClick={() => setLayout('preview')}
-                className={`p-1.5 rounded ${layout === 'preview' ? 'bg-blue-100 dark:bg-blue-900/30 text-blue-600' : 'hover:bg-gray-200 dark:hover:bg-gray-700'}`}
+                className={`p-1.5 rounded ${layout === 'preview' ? 'bg-s-accent-soft text-s-accent' : 'hover:bg-s-raised'}`}
                 title="Preview only"
               >
                 <Eye className="w-4 h-4" />
@@ -276,10 +277,10 @@ export default function FullStackPlayground({
         <div className={`flex ${layout === 'split' ? 'flex-row' : 'flex-col'}`} style={{ height: isFullscreen ? 'calc(100vh - 200px)' : '600px' }}>
           {/* Editor Panel */}
           {layout !== 'preview' && (
-            <div className={`${layout === 'split' ? 'w-1/2 border-r dark:border-gray-700' : 'w-full h-full'} flex flex-col`}>
+            <div className={`${layout === 'split' ? 'w-1/2 border-r border-s-line' : 'w-full h-full'} flex flex-col`}>
               {/* File description */}
               {activeFile && (
-                <div className="px-4 py-2 bg-gray-100 dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 text-xs text-gray-500">
+                <div className="px-4 py-2 bg-s-raised border-b border-s-line text-xs text-s-muted">
                   {activeFile.language === 'solidity' && '📝 Smart Contract - Compile and deploy to testnet'}
                   {activeFile.language === 'typescript' && '⚛️ React Component - Edit to see live changes'}
                   {activeFile.language === 'css' && '🎨 Styles - Customize the appearance'}
@@ -291,7 +292,8 @@ export default function FullStackPlayground({
                   language={getLanguageForMonaco(activeFile?.language || 'typescript')}
                   value={activeFile?.code || ''}
                   onChange={handleCodeChange}
-                  theme={mode === 'dark' ? 'vs-dark' : 'light'}
+                  theme={studioTheme(mode)}
+                  beforeMount={defineStudioThemes}
                   options={{
                     minimap: { enabled: false },
                     fontSize: 14,
@@ -309,16 +311,16 @@ export default function FullStackPlayground({
 
           {/* Preview Panel */}
           {layout !== 'editor' && (
-            <div className={`${layout === 'split' ? 'w-1/2' : 'w-full h-full'} flex flex-col bg-gray-50 dark:bg-gray-900`}>
+            <div className={`${layout === 'split' ? 'w-1/2' : 'w-full h-full'} flex flex-col bg-s-raised`}>
               {/* Preview Header */}
-              <div className="flex items-center justify-between px-4 py-2 bg-gradient-to-r from-primary-600 to-secondary-600 text-white">
+              <div className="bg-s-accent text-s-accent-ink flex items-center justify-between px-4 py-2">
                 <div className="flex items-center gap-2">
                   <Sparkles className="w-4 h-4" />
                   <span className="font-medium text-sm">Live Preview</span>
                 </div>
                 <button
                   onClick={handleRefreshPreview}
-                  className="p-1 hover:bg-white/20 rounded"
+                  className="p-1 hover:bg-s-line rounded"
                   title="Refresh preview"
                 >
                   <RefreshCw className="w-4 h-4" />
@@ -338,13 +340,13 @@ export default function FullStackPlayground({
                     noInline={true}
                     enableTypeScript
                   >
-                    <div className="bg-white dark:bg-gray-800 rounded-lg shadow-inner p-4 min-h-[200px]">
+                    <div className="bg-s-panel rounded-lg p-4 min-h-[200px]">
                       <LivePreview />
                     </div>
-                    <LiveError className="mt-4 p-4 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg text-red-600 dark:text-red-400 text-sm font-mono" />
+                    <LiveError className="mt-4 p-4 bg-s-err/10 border border-s-err/30 rounded-lg text-s-err text-sm font-mono" />
                   </LiveProvider>
                 ) : (
-                  <div className="flex items-center justify-center h-full text-gray-400">
+                  <div className="flex items-center justify-center h-full text-s-muted">
                     <div className="text-center">
                       <AlertTriangle className="w-12 h-12 mx-auto mb-2 opacity-50" />
                       <p>No React component to preview</p>
@@ -359,31 +361,31 @@ export default function FullStackPlayground({
       </div>
 
       {/* Help Section */}
-      <div className="bg-gradient-to-r from-blue-50 to-purple-50 dark:from-blue-900/20 dark:to-purple-900/20 border border-blue-200 dark:border-blue-800 rounded-lg p-4">
+      <div className="bg-s-panel border border-s-accent/30 rounded-lg p-4">
         <h3 className="font-semibold text-sm mb-3 flex items-center gap-2">
-          <Sparkles className="w-4 h-4 text-blue-600 dark:text-blue-400" />
+          <Sparkles className="w-4 h-4 text-s-accent" />
           Full-Stack Playground
         </h3>
         <div className="grid sm:grid-cols-3 gap-4 text-sm">
           <div className="flex items-start gap-2">
-            <FileCode className="w-4 h-4 text-blue-500 mt-0.5" />
+            <FileCode className="w-4 h-4 text-s-accent mt-0.5" />
             <div>
               <span className="font-medium">React Components</span>
-              <p className="text-gray-600 dark:text-gray-400">Edit TSX/JSX with live preview</p>
+              <p className="text-s-muted">Edit TSX/JSX with live preview</p>
             </div>
           </div>
           <div className="flex items-start gap-2">
-            <FileText className="w-4 h-4 text-purple-500 mt-0.5" />
+            <FileText className="w-4 h-4 text-s-accent mt-0.5" />
             <div>
               <span className="font-medium">Smart Contracts</span>
-              <p className="text-gray-600 dark:text-gray-400">Solidity with syntax highlighting</p>
+              <p className="text-s-muted">Solidity with syntax highlighting</p>
             </div>
           </div>
           <div className="flex items-start gap-2">
-            <Palette className="w-4 h-4 text-pink-500 mt-0.5" />
+            <Palette className="w-4 h-4 text-s-accent mt-0.5" />
             <div>
               <span className="font-medium">Styles</span>
-              <p className="text-gray-600 dark:text-gray-400">CSS applied in real-time</p>
+              <p className="text-s-muted">CSS applied in real-time</p>
             </div>
           </div>
         </div>

@@ -197,35 +197,35 @@ export default function ContractTimeMachine({
   };
 
   return (
-    <div className="h-full flex flex-col bg-gradient-to-br from-indigo-50 to-purple-50 dark:from-gray-900 dark:to-indigo-900">
+    <div className="bg-s-panel h-full flex flex-col">
       {/* Header */}
-      <div className="p-4 bg-gradient-to-r from-indigo-600 to-purple-600 text-white">
+      <div className="bg-s-panel p-4 text-s-text">
         <div className="flex items-center justify-between mb-3">
           <div className="flex items-center space-x-2">
             <History className="w-6 h-6" />
-            <h3 className="font-bold text-lg">Contract Time Machine</h3>
-            <span className="px-2 py-0.5 text-xs bg-amber-400/20 text-amber-200 rounded border border-amber-400/30">
+            <h3 className="font-semibold text-[15px]">Contract Time Machine</h3>
+            <span className="px-2 py-0.5 text-xs bg-s-warn/10 text-s-warn rounded border border-s-warn/30">
               Concept Demo
             </span>
           </div>
           <div className="flex items-center space-x-2">
             <button
               onClick={() => createSnapshot('manual', 'Manual checkpoint')}
-              className="p-2 bg-white/20 hover:bg-white/30 rounded-lg transition-all"
+              className="p-2 bg-s-raised hover:bg-s-line rounded-lg transition-all"
               title="Create Snapshot"
             >
               <Save className="w-4 h-4" />
             </button>
             <button
               onClick={createFork}
-              className="p-2 bg-white/20 hover:bg-white/30 rounded-lg transition-all"
+              className="p-2 bg-s-raised hover:bg-s-line rounded-lg transition-all"
               title="Fork Reality"
             >
               <GitBranch className="w-4 h-4" />
             </button>
             <button
               onClick={exportTimeline}
-              className="p-2 bg-white/20 hover:bg-white/30 rounded-lg transition-all"
+              className="p-2 bg-s-raised hover:bg-s-line rounded-lg transition-all"
               title="Export Timeline"
             >
               <Download className="w-4 h-4" />
@@ -239,34 +239,34 @@ export default function ContractTimeMachine({
             <button
               onClick={() => travelToSnapshot(0)}
               disabled={currentIndex <= 0}
-              className="p-2 bg-white/20 hover:bg-white/30 rounded disabled:opacity-50 transition-all"
+              className="p-2 bg-s-raised hover:bg-s-line rounded disabled:opacity-50 transition-all"
             >
               <SkipBack className="w-4 h-4" />
             </button>
             <button
               onClick={() => travelToSnapshot(currentIndex - 1)}
               disabled={currentIndex <= 0}
-              className="p-2 bg-white/20 hover:bg-white/30 rounded disabled:opacity-50 transition-all"
+              className="p-2 bg-s-raised hover:bg-s-line rounded disabled:opacity-50 transition-all"
             >
               <Rewind className="w-4 h-4" />
             </button>
             <button
               onClick={isPlaying ? () => setIsPlaying(false) : playTimeline}
-              className="p-2 bg-white/20 hover:bg-white/30 rounded transition-all"
+              className="p-2 bg-s-raised hover:bg-s-line rounded transition-all"
             >
               {isPlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
             </button>
             <button
               onClick={() => travelToSnapshot(currentIndex + 1)}
               disabled={currentIndex >= timeline.length - 1}
-              className="p-2 bg-white/20 hover:bg-white/30 rounded disabled:opacity-50 transition-all"
+              className="p-2 bg-s-raised hover:bg-s-line rounded disabled:opacity-50 transition-all"
             >
               <FastForward className="w-4 h-4" />
             </button>
             <button
               onClick={() => travelToSnapshot(timeline.length - 1)}
               disabled={currentIndex >= timeline.length - 1}
-              className="p-2 bg-white/20 hover:bg-white/30 rounded disabled:opacity-50 transition-all"
+              className="p-2 bg-s-raised hover:bg-s-line rounded disabled:opacity-50 transition-all"
             >
               <SkipForward className="w-4 h-4" />
             </button>
@@ -276,7 +276,7 @@ export default function ContractTimeMachine({
             <select
               value={playbackSpeed}
               onChange={(e) => setPlaybackSpeed(Number(e.target.value))}
-              className="text-sm bg-white/20 rounded px-2 py-1 border-none text-white"
+              className="text-sm bg-s-raised rounded px-2 py-1 border-none text-s-text"
             >
               <option value={0.5}>0.5x</option>
               <option value={1}>1x</option>
@@ -300,7 +300,7 @@ export default function ContractTimeMachine({
       <div className="flex-1 overflow-y-auto p-4">
         <div className="relative">
           {/* Timeline Line */}
-          <div className="absolute left-8 top-0 bottom-0 w-0.5 bg-gradient-to-b from-indigo-300 to-purple-300 dark:from-indigo-700 dark:to-purple-700" />
+          <div className="bg-s-panel absolute left-8 top-0 bottom-0 w-0.5" />
 
           {/* Snapshots */}
           <div className="space-y-4">
@@ -315,34 +315,34 @@ export default function ContractTimeMachine({
                 {/* Timeline Dot */}
                 <div className={`absolute -left-[34px] top-3 w-4 h-4 rounded-full border-4 ${
                   index === currentIndex
-                    ? 'bg-indigo-600 border-indigo-300 shadow-lg shadow-indigo-400'
+                    ? 'bg-s-accent border-s-accent/30'
                     : snapshot.type === 'fork'
-                    ? 'bg-purple-600 border-purple-300'
+                    ? 'bg-s-accent border-s-accent/30'
                     : snapshot.type === 'ai'
-                    ? 'bg-pink-600 border-pink-300'
-                    : 'bg-gray-400 border-gray-200'
+                    ? 'bg-s-accent border-s-accent/30'
+                    : 'bg-s-line-strong border-s-line'
                 }`} />
 
                 {/* Snapshot Card */}
                 <div className={`p-4 rounded-xl border-2 ${
                   index === currentIndex
-                    ? 'bg-indigo-100 dark:bg-indigo-900/40 border-indigo-400 dark:border-indigo-600 shadow-lg'
-                    : 'bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700'
+                    ? 'bg-s-accent-soft border-s-accent'
+                    : 'bg-s-panel border-s-line'
                 }`}>
                   <div className="flex items-start justify-between mb-2">
                     <div>
                       <div className="flex items-center space-x-2">
-                        {snapshot.type === 'fork' && <GitBranch className="w-4 h-4 text-purple-600" />}
-                        {snapshot.type === 'ai' && <Sparkles className="w-4 h-4 text-pink-600" />}
+                        {snapshot.type === 'fork' && <GitBranch className="w-4 h-4 text-s-accent" />}
+                        {snapshot.type === 'ai' && <Sparkles className="w-4 h-4 text-s-accent" />}
                         <h4 className="font-semibold text-sm">{snapshot.description}</h4>
                       </div>
-                      <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
+                      <p className="text-xs text-s-muted mt-1">
                         <Clock className="w-3 h-3 inline mr-1" />
                         {new Date(snapshot.timestamp).toLocaleString()}
                       </p>
                     </div>
                     {index === currentIndex && (
-                      <span className="px-2 py-1 bg-indigo-600 text-white text-xs rounded-full">
+                      <span className="bg-s-accent text-s-accent-ink px-2 py-1 text-xs rounded-full">
                         Current
                       </span>
                     )}
@@ -352,15 +352,15 @@ export default function ContractTimeMachine({
                   <div className="grid grid-cols-2 gap-3 mt-3">
                     {snapshot.gasEstimate && (
                       <div className="flex items-center space-x-2 text-xs">
-                        <TrendingUp className="w-4 h-4 text-green-600" />
+                        <TrendingUp className="w-4 h-4 text-s-ok" />
                         <span>{(snapshot.gasEstimate / 1000).toFixed(1)}k gas</span>
                       </div>
                     )}
                     {snapshot.securityScore !== undefined && (
                       <div className="flex items-center space-x-2 text-xs">
                         <AlertTriangle className={`w-4 h-4 ${
-                          snapshot.securityScore > 80 ? 'text-green-600' : 
-                          snapshot.securityScore > 60 ? 'text-yellow-600' : 'text-red-600'
+                          snapshot.securityScore > 80 ? 'text-s-ok' : 
+                          snapshot.securityScore > 60 ? 'text-s-warn' : 'text-s-err'
                         }`} />
                         <span>Keyword score: {snapshot.securityScore}/100</span>
                       </div>
@@ -368,7 +368,7 @@ export default function ContractTimeMachine({
                   </div>
 
                   {snapshot.aiSuggestion && (
-                    <div className="mt-3 p-2 bg-pink-50 dark:bg-pink-900/20 rounded text-xs">
+                    <div className="mt-3 p-2 bg-s-accent-soft rounded text-xs">
                       💡 {snapshot.aiSuggestion}
                     </div>
                   )}
@@ -379,7 +379,7 @@ export default function ContractTimeMachine({
         </div>
 
         {timeline.length === 0 && (
-          <div className="text-center py-12 text-gray-500 dark:text-gray-400">
+          <div className="text-center py-12 text-s-muted">
             <History className="w-16 h-16 mx-auto mb-4 opacity-20" />
             <p className="text-sm">No snapshots yet</p>
             <p className="text-xs mt-2">Your contract evolution will appear here</p>
@@ -388,10 +388,10 @@ export default function ContractTimeMachine({
       </div>
 
       {/* Future Simulation Panel */}
-      <div className="p-4 bg-gradient-to-r from-indigo-100 to-purple-100 dark:from-indigo-900/30 dark:to-purple-900/30 border-t border-indigo-200 dark:border-indigo-800">
+      <div className="bg-s-panel p-4 border-t border-s-accent/30">
         <button
           onClick={simulateFuture}
-          className="w-full px-4 py-3 bg-gradient-to-r from-indigo-600 to-purple-600 text-white rounded-lg font-medium hover:from-indigo-700 hover:to-purple-700 transition-all shadow-lg"
+          className="bg-s-accent text-s-accent-ink w-full px-4 py-3 rounded-lg font-medium transition-all"
         >
           <Sparkles className="w-5 h-5 inline mr-2" />
           Simulate Future Executions
@@ -399,9 +399,9 @@ export default function ContractTimeMachine({
 
         {simulationResults.length > 0 && (
           <div className="mt-3 text-xs space-y-1">
-            <p className="font-semibold text-indigo-900 dark:text-indigo-100">Simulation Results:</p>
+            <p className="font-semibold text-s-text">Simulation Results:</p>
             {simulationResults.map((result, i) => (
-              <div key={i} className={`flex items-center justify-between ${result.success ? 'text-green-700' : 'text-red-700'}`}>
+              <div key={i} className={`flex items-center justify-between ${result.success ? 'text-s-ok' : 'text-s-err'}`}>
                 <span>Scenario {i + 1}</span>
                 <span>~{(result.gasUsed / 1000).toFixed(1)}k gas (illustrative)</span>
               </div>
@@ -409,7 +409,7 @@ export default function ContractTimeMachine({
           </div>
         )}
 
-        <div className="mt-3 flex items-center justify-between text-xs text-gray-600 dark:text-gray-400">
+        <div className="mt-3 flex items-center justify-between text-xs text-s-muted">
           <span>📸 {timeline.length} snapshots</span>
           <span>🔱 {forkPoints.length} realities</span>
         </div>

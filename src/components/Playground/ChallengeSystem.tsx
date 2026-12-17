@@ -43,9 +43,9 @@ export default function ChallengeSystem({
   const [attempts, setAttempts] = useState(0);
 
   const difficultyColors = {
-    easy: 'text-green-600 dark:text-green-400 bg-green-50 dark:bg-green-900/20',
-    medium: 'text-yellow-600 dark:text-yellow-400 bg-yellow-50 dark:bg-yellow-900/20',
-    hard: 'text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-900/20'
+    easy: 'text-s-ok bg-s-ok/10',
+    medium: 'text-s-warn bg-s-warn/10',
+    hard: 'text-s-err bg-s-err/10'
   };
 
   const runTests = () => {
@@ -107,15 +107,15 @@ export default function ChallengeSystem({
   const totalTests = challenge.tests.length;
 
   return (
-    <div className="flex flex-col h-full bg-white dark:bg-gray-900 border-l border-gray-200 dark:border-gray-700">
+    <div className="flex flex-col h-full bg-s-panel border-l border-s-line">
       {/* Header */}
-      <div className="flex-none px-6 py-4 border-b border-gray-200 dark:border-gray-700">
+      <div className="flex-none px-6 py-4 border-b border-s-line">
         <div className="flex items-start justify-between mb-3">
           <div>
-            <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-1">
+            <h2 className="text-[17px] font-semibold text-s-text mb-1">
               {challenge.title}
             </h2>
-            <p className="text-sm text-gray-600 dark:text-gray-400">
+            <p className="text-sm text-s-muted">
               {challenge.description}
             </p>
           </div>
@@ -123,7 +123,7 @@ export default function ChallengeSystem({
             <span className={`px-3 py-1 rounded-full text-xs font-medium ${difficultyColors[challenge.difficulty]}`}>
               {challenge.difficulty.toUpperCase()}
             </span>
-            <div className="flex items-center gap-1 px-3 py-1 bg-yellow-50 dark:bg-yellow-900/20 text-yellow-600 dark:text-yellow-400 rounded-full text-xs font-medium">
+            <div className="flex items-center gap-1 px-3 py-1 bg-s-warn/10 text-s-warn rounded-full text-xs font-medium">
               <Trophy className="w-3 h-3" />
               {challenge.points} pts
             </div>
@@ -131,13 +131,13 @@ export default function ChallengeSystem({
         </div>
 
         {/* Stats */}
-        <div className="flex items-center gap-4 text-sm text-gray-600 dark:text-gray-400">
+        <div className="flex items-center gap-4 text-sm text-s-muted">
           <span>Attempts: {attempts}</span>
           {challenge.hints && (
             <span>Hints used: {hintsRevealed}/{challenge.hints.length}</span>
           )}
           {testResults.size > 0 && (
-            <span className={allTestsPassed ? 'text-green-600' : 'text-gray-600'}>
+            <span className={allTestsPassed ? 'text-s-ok' : 'text-s-muted'}>
               Tests: {testsPassed}/{totalTests}
             </span>
           )}
@@ -148,14 +148,14 @@ export default function ChallengeSystem({
       <div className="flex-1 overflow-y-auto px-6 py-4 space-y-4">
         {/* Success Message */}
         {allTestsPassed && (
-          <div className="bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg p-4">
+          <div className="bg-s-ok/10 border border-s-ok/30 rounded-lg p-4">
             <div className="flex items-start gap-3">
-              <CheckCircle className="w-5 h-5 text-green-600 dark:text-green-400 flex-shrink-0 mt-0.5" />
+              <CheckCircle className="w-5 h-5 text-s-ok flex-shrink-0 mt-0.5" />
               <div>
-                <h4 className="font-medium text-green-900 dark:text-green-100 mb-1">
+                <h4 className="font-medium text-s-text mb-1">
                   Challenge Complete! 🎉
                 </h4>
-                <p className="text-sm text-green-700 dark:text-green-300">
+                <p className="text-sm text-s-ok">
                   You've successfully completed this challenge!
                   {attempts > 1 && ` (${attempts} attempts)`}
                 </p>
@@ -167,7 +167,7 @@ export default function ChallengeSystem({
         {/* Test Results */}
         {testResults.size > 0 && (
           <div className="space-y-2">
-            <div className="flex items-center gap-2 text-sm font-medium text-gray-700 dark:text-gray-300">
+            <div className="flex items-center gap-2 text-sm font-medium text-s-muted">
               <Target className="w-4 h-4" />
               <span>Test Results</span>
             </div>
@@ -180,27 +180,27 @@ export default function ChallengeSystem({
                     className={`
                       flex items-start gap-3 p-3 rounded-lg border
                       ${passed
-                        ? 'bg-green-50 dark:bg-green-900/20 border-green-200 dark:border-green-800'
+                        ? 'bg-s-ok/10 border-s-ok/30'
                         : passed === false
-                          ? 'bg-red-50 dark:bg-red-900/20 border-red-200 dark:border-red-800'
-                          : 'bg-gray-50 dark:bg-gray-800 border-gray-200 dark:border-gray-700'
+                          ? 'bg-s-err/10 border-s-err/30'
+                          : 'bg-s-raised border-s-line'
                       }
                     `}
                   >
                     {passed ? (
-                      <CheckCircle className="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5" />
+                      <CheckCircle className="w-5 h-5 text-s-ok flex-shrink-0 mt-0.5" />
                     ) : passed === false ? (
-                      <AlertCircle className="w-5 h-5 text-red-600 flex-shrink-0 mt-0.5" />
+                      <AlertCircle className="w-5 h-5 text-s-err flex-shrink-0 mt-0.5" />
                     ) : (
-                      <Circle className="w-5 h-5 text-gray-400 flex-shrink-0 mt-0.5" />
+                      <Circle className="w-5 h-5 text-s-faint flex-shrink-0 mt-0.5" />
                     )}
                     <span className={`
                       text-sm
                       ${passed
-                        ? 'text-green-700 dark:text-green-300'
+                        ? 'text-s-ok'
                         : passed === false
-                          ? 'text-red-700 dark:text-red-300'
-                          : 'text-gray-600 dark:text-gray-400'
+                          ? 'text-s-err'
+                          : 'text-s-muted'
                       }
                     `}>
                       {test.description}
@@ -216,14 +216,14 @@ export default function ChallengeSystem({
         {challenge.hints && challenge.hints.length > 0 && (
           <div className="space-y-2">
             <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2 text-sm font-medium text-gray-700 dark:text-gray-300">
+              <div className="flex items-center gap-2 text-sm font-medium text-s-muted">
                 <Code2 className="w-4 h-4" />
                 <span>Hints</span>
               </div>
               {hintsRevealed < challenge.hints.length && (
                 <button
                   onClick={revealNextHint}
-                  className="text-sm text-primary-600 hover:text-primary-700 dark:text-primary-400 dark:hover:text-primary-300"
+                  className="text-sm text-s-accent hover:text-s-accent"
                 >
                   Reveal Next Hint (-10 pts)
                 </button>
@@ -235,9 +235,9 @@ export default function ChallengeSystem({
                 {challenge.hints.slice(0, hintsRevealed).map((hint, idx) => (
                   <div
                     key={idx}
-                    className="p-3 bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg"
+                    className="p-3 bg-s-accent-soft border border-s-accent/30 rounded-lg"
                   >
-                    <p className="text-sm text-blue-800 dark:text-blue-200">
+                    <p className="text-sm text-s-text">
                       <strong>Hint {idx + 1}:</strong> {hint}
                     </p>
                   </div>
@@ -249,16 +249,16 @@ export default function ChallengeSystem({
       </div>
 
       {/* Footer Actions */}
-      <div className="flex-none px-6 py-4 border-t border-gray-200 dark:border-gray-700">
+      <div className="flex-none px-6 py-4 border-t border-s-line">
         <div className="flex items-center gap-3">
           <button
             onClick={runTests}
             disabled={isRunning}
-            className="flex-1 flex items-center justify-center gap-2 py-2 px-4 bg-primary-600 hover:bg-primary-700 text-white font-medium rounded-lg disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+            className="bg-s-accent text-s-accent-ink flex-1 flex items-center justify-center gap-2 py-2 px-4 hover:bg-s-accent/90 font-medium rounded-lg disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
           >
             {isRunning ? (
               <>
-                <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                <div className="w-4 h-4 border-2 border-current border-t-transparent rounded-full animate-spin" />
                 Running Tests...
               </>
             ) : (
@@ -271,7 +271,7 @@ export default function ChallengeSystem({
 
           <button
             onClick={resetChallenge}
-            className="p-2 text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-colors"
+            className="p-2 text-s-muted hover:bg-s-raised rounded-lg transition-colors"
             title="Reset challenge"
           >
             <RotateCcw className="w-4 h-4" />
@@ -280,7 +280,7 @@ export default function ChallengeSystem({
 
         <button
           onClick={showSolution}
-          className="w-full mt-2 py-2 text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200 transition-colors"
+          className="w-full mt-2 py-2 text-sm text-s-muted hover:text-s-text transition-colors"
         >
           Show Solution (forfeit points)
         </button>

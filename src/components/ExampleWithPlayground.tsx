@@ -4,6 +4,7 @@
  * 💫 Your potential is limitless 🌌
  */
 
+import { defineStudioThemes, studioTheme } from '@/studio/monacoTheme';
 import { useState } from 'react';
 import Editor from '@monaco-editor/react';
 import { 
@@ -53,31 +54,31 @@ export default function ExampleWithPlayground({
   };
 
   const difficultyColors = {
-    beginner: 'bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400',
-    intermediate: 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-400',
-    advanced: 'bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-400',
+    beginner: 'bg-s-ok/10 text-s-ok',
+    intermediate: 'bg-s-warn/10 text-s-warn',
+    advanced: 'bg-s-err/10 text-s-err',
   };
 
   // Fullscreen mode - code only
   if (isFullscreen) {
     return (
-      <div className="fixed inset-0 z-50 bg-gray-900">
-        <div className="flex items-center justify-between p-3 bg-gray-800 border-b border-gray-700">
-          <div className="flex items-center space-x-3 text-white">
+      <div className="fixed inset-0 z-50 bg-s-sunken">
+        <div className="flex items-center justify-between p-3 bg-s-panel border-b border-s-line">
+          <div className="flex items-center space-x-3 text-s-text">
             <Code2 className="w-5 h-5" />
             <span className="font-semibold">{contractName}</span>
           </div>
           <div className="flex items-center space-x-2">
             <button
               onClick={handleCopy}
-              className="flex items-center space-x-1 px-3 py-1.5 text-sm bg-gray-700 hover:bg-gray-600 text-white rounded-lg transition-colors"
+              className="flex items-center space-x-1 px-3 py-1.5 text-sm bg-s-raised hover:bg-s-line text-s-text rounded-lg transition-colors"
             >
-              {copied ? <CheckCircle className="w-4 h-4 text-green-400" /> : <Copy className="w-4 h-4" />}
+              {copied ? <CheckCircle className="w-4 h-4 text-s-ok" /> : <Copy className="w-4 h-4" />}
               <span>{copied ? 'Copied!' : 'Copy'}</span>
             </button>
             <button
               onClick={() => setIsFullscreen(false)}
-              className="p-2 hover:bg-gray-700 rounded-lg text-white transition-colors"
+              className="p-2 hover:bg-s-raised rounded-lg text-s-text transition-colors"
             >
               <Minimize2 className="w-5 h-5" />
             </button>
@@ -88,7 +89,8 @@ export default function ExampleWithPlayground({
           language="sol"
           value={code}
           onChange={(value) => setCode(value || '')}
-          theme="vs-dark"
+          theme={studioTheme('dark')}
+          beforeMount={defineStudioThemes}
           options={{
             minimap: { enabled: true },
             fontSize: 14,
@@ -109,16 +111,16 @@ export default function ExampleWithPlayground({
       <div className="flex items-center justify-between">
         <div>
           <div className="flex items-center space-x-3 mb-2">
-            <h1 className="text-2xl font-bold">{title}</h1>
+            <h1 className="text-[28px] tracking-tight font-semibold">{title}</h1>
             <span className={`px-2 py-1 text-xs font-medium rounded ${difficultyColors[difficulty]}`}>
               {difficulty}
             </span>
           </div>
-          <p className="text-gray-600 dark:text-gray-400">{description}</p>
+          <p className="text-s-muted">{description}</p>
         </div>
         <div className="flex items-center space-x-2">
           {tags.map(tag => (
-            <span key={tag} className="px-2 py-1 text-xs bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-400 rounded">
+            <span key={tag} className="px-2 py-1 text-xs bg-s-raised text-s-muted rounded">
               {tag}
             </span>
           ))}
@@ -126,9 +128,9 @@ export default function ExampleWithPlayground({
       </div>
 
       {/* Wallet Disclaimer - Friendly */}
-      <div className="flex items-start space-x-3 p-4 bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg">
-        <Shield className="w-5 h-5 text-blue-600 dark:text-blue-400 mt-0.5 flex-shrink-0" />
-        <div className="text-sm text-blue-800 dark:text-blue-300">
+      <div className="flex items-start space-x-3 p-4 bg-s-accent-soft border border-s-accent/30 rounded-lg">
+        <Shield className="w-5 h-5 text-s-accent mt-0.5 flex-shrink-0" />
+        <div className="text-sm text-s-text">
           <strong>Learning safely:</strong> When connecting wallets to interact with contracts, 
           we recommend using a dedicated test wallet with only testnet funds. 
           This is great practice for all Web3 development! 🎓
@@ -138,9 +140,9 @@ export default function ExampleWithPlayground({
       {/* Side-by-Side Layout */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         {/* Left: Code Editor */}
-        <div className="bg-white dark:bg-gray-800 rounded-xl shadow-lg overflow-hidden order-2 lg:order-1">
+        <div className="bg-s-panel rounded-xl overflow-hidden order-2 lg:order-1">
           {/* Code Header */}
-          <div className="flex items-center justify-between p-3 bg-gradient-to-r from-gray-800 to-gray-900 text-white">
+          <div className="bg-s-panel flex items-center justify-between p-3 text-s-text">
             <div className="flex items-center space-x-2">
               <Code2 className="w-4 h-4" />
               <span className="font-medium text-sm">{contractName}</span>
@@ -148,14 +150,14 @@ export default function ExampleWithPlayground({
             <div className="flex items-center space-x-1">
               <button
                 onClick={handleCopy}
-                className="p-1.5 hover:bg-white/10 rounded transition-colors"
+                className="p-1.5 hover:bg-s-line rounded transition-colors"
                 title="Copy code"
               >
-                {copied ? <CheckCircle className="w-4 h-4 text-green-400" /> : <Copy className="w-4 h-4" />}
+                {copied ? <CheckCircle className="w-4 h-4 text-s-ok" /> : <Copy className="w-4 h-4" />}
               </button>
               <button
                 onClick={() => setIsFullscreen(true)}
-                className="p-1.5 hover:bg-white/10 rounded transition-colors"
+                className="p-1.5 hover:bg-s-line rounded transition-colors"
                 title="Fullscreen"
               >
                 <Maximize2 className="w-4 h-4" />
@@ -170,7 +172,8 @@ export default function ExampleWithPlayground({
               language="sol"
               value={code}
               onChange={(value) => setCode(value || '')}
-              theme={mode === 'dark' ? 'vs-dark' : 'light'}
+              theme={studioTheme(mode)}
+              beforeMount={defineStudioThemes}
               options={{
                 minimap: { enabled: false },
                 fontSize: 13,
@@ -184,14 +187,14 @@ export default function ExampleWithPlayground({
           </div>
 
           {/* Code Footer */}
-          <div className="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-900 border-t border-gray-200 dark:border-gray-700">
-            <div className="flex items-center space-x-2 text-xs text-gray-500 dark:text-gray-400">
+          <div className="flex items-center justify-between p-3 bg-s-raised border-t border-s-line">
+            <div className="flex items-center space-x-2 text-xs text-s-muted">
               <Play className="w-3 h-3" />
               <span>Edit code, then deploy in sandbox</span>
             </div>
             <a
               href="/sandbox"
-              className="flex items-center space-x-1 px-3 py-1.5 text-sm bg-primary-600 hover:bg-primary-700 text-white rounded-lg transition-colors"
+              className="bg-s-accent text-s-accent-ink flex items-center space-x-1 px-3 py-1.5 text-sm hover:bg-s-accent/90 rounded-lg transition-colors"
             >
               <Rocket className="w-4 h-4" />
               <span>Open in Sandbox</span>
@@ -200,12 +203,12 @@ export default function ExampleWithPlayground({
         </div>
 
         {/* Right: Live Demo Preview */}
-        <div className="bg-white dark:bg-gray-800 rounded-xl shadow-lg overflow-hidden order-1 lg:order-2">
+        <div className="bg-s-panel rounded-xl overflow-hidden order-1 lg:order-2">
           {/* Demo Header */}
-          <div className="flex items-center space-x-2 p-3 bg-gradient-to-r from-primary-600 to-secondary-600 text-white">
+          <div className="bg-s-panel flex items-center space-x-2 p-3 text-s-text">
             <Sparkles className="w-4 h-4" />
             <span className="font-medium text-sm">Live Preview</span>
-            <span className="px-2 py-0.5 text-xs bg-white/20 rounded">Scroll for full demo ↓</span>
+            <span className="px-2 py-0.5 text-xs bg-s-raised rounded">Scroll for full demo ↓</span>
           </div>
 
           {/* Demo Content - Compact Preview */}
@@ -216,12 +219,12 @@ export default function ExampleWithPlayground({
       </div>
 
       {/* Full Width Live Demo Section */}
-      <div className="bg-white dark:bg-gray-800 rounded-xl shadow-lg overflow-hidden">
-        <div className="flex items-center justify-between p-4 bg-gradient-to-r from-primary-600 to-secondary-600 text-white">
+      <div className="bg-s-panel rounded-xl overflow-hidden">
+        <div className="bg-s-panel flex items-center justify-between p-4 text-s-text">
           <div className="flex items-center space-x-2">
             <Sparkles className="w-5 h-5" />
             <span className="font-semibold">Live Demo</span>
-            <span className="px-2 py-0.5 text-xs bg-white/20 rounded">Interactive</span>
+            <span className="px-2 py-0.5 text-xs bg-s-raised rounded">Interactive</span>
           </div>
           <span className="text-sm opacity-80">Try it out below!</span>
         </div>

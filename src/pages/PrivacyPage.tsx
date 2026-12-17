@@ -120,20 +120,20 @@ export default function PrivacyPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
+    <div className="min-h-screen bg-s-bg">
       {/* Header */}
-      <div className="bg-gradient-to-r from-blue-600 to-purple-600 text-white">
+      <div className="bg-s-panel text-s-text">
         <div className="max-w-4xl mx-auto px-4 py-16">
           <div className="flex items-center gap-4 mb-4">
-            <div className="p-3 bg-white/20 rounded-xl">
+            <div className="p-3 bg-s-raised rounded-xl">
               <Shield className="w-8 h-8" />
             </div>
-            <h1 className="text-4xl font-bold">Privacy Policy</h1>
+            <h1 className="text-[28px] tracking-tight font-semibold">Privacy Policy</h1>
           </div>
-          <p className="text-xl text-white/80 max-w-2xl">
+          <p className="text-xl text-s-muted max-w-2xl">
             Your privacy matters. We're committed to transparency about how we handle your data.
           </p>
-          <div className="flex items-center gap-2 mt-4 text-white/60">
+          <div className="flex items-center gap-2 mt-4 text-s-muted">
             <Calendar className="w-4 h-4" />
             <span>Last updated: {lastUpdated}</span>
           </div>
@@ -143,34 +143,34 @@ export default function PrivacyPage() {
       {/* Content */}
       <div className="max-w-4xl mx-auto px-4 py-12">
         {/* Quick Summary */}
-        <div className="mb-12 p-6 bg-gradient-to-r from-green-50 to-blue-50 dark:from-green-900/20 dark:to-blue-900/20 border border-green-200 dark:border-green-800 rounded-xl">
-          <h2 className="text-xl font-bold mb-4 text-green-800 dark:text-green-200">
+        <div className="bg-s-panel mb-12 p-6 border border-s-ok/30 rounded-xl">
+          <h2 className="text-[17px] font-semibold mb-4 text-s-text">
             🔒 Privacy at a Glance
           </h2>
           <div className="grid md:grid-cols-3 gap-4 text-sm">
             <div className="flex items-start gap-2">
-              <span className="text-green-600">✓</span>
-              <span className="text-gray-700 dark:text-gray-300">No account required</span>
+              <span className="text-s-ok">✓</span>
+              <span className="text-s-muted">No account required</span>
             </div>
             <div className="flex items-start gap-2">
-              <span className="text-green-600">✓</span>
-              <span className="text-gray-700 dark:text-gray-300">Code stays in your browser</span>
+              <span className="text-s-ok">✓</span>
+              <span className="text-s-muted">Code stays in your browser</span>
             </div>
             <div className="flex items-start gap-2">
-              <span className="text-green-600">✓</span>
-              <span className="text-gray-700 dark:text-gray-300">No private keys stored</span>
+              <span className="text-s-ok">✓</span>
+              <span className="text-s-muted">No private keys stored</span>
             </div>
             <div className="flex items-start gap-2">
-              <span className="text-green-600">✓</span>
-              <span className="text-gray-700 dark:text-gray-300">No data selling</span>
+              <span className="text-s-ok">✓</span>
+              <span className="text-s-muted">No data selling</span>
             </div>
             <div className="flex items-start gap-2">
-              <span className="text-green-600">✓</span>
-              <span className="text-gray-700 dark:text-gray-300">Minimal analytics</span>
+              <span className="text-s-ok">✓</span>
+              <span className="text-s-muted">Minimal analytics</span>
             </div>
             <div className="flex items-start gap-2">
-              <span className="text-green-600">✓</span>
-              <span className="text-gray-700 dark:text-gray-300">Public source code</span>
+              <span className="text-s-ok">✓</span>
+              <span className="text-s-muted">Public source code</span>
             </div>
           </div>
         </div>
@@ -180,21 +180,21 @@ export default function PrivacyPage() {
           {sections.map((section, index) => (
             <div 
               key={index}
-              className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 overflow-hidden"
+              className="bg-s-panel rounded-xl border border-s-line overflow-hidden"
             >
               <div className="p-6">
                 <div className="flex items-center gap-3 mb-4">
-                  <div className="p-2 bg-blue-100 dark:bg-blue-900/30 rounded-lg">
-                    <section.icon className="w-5 h-5 text-blue-600 dark:text-blue-400" />
+                  <div className="p-2 bg-s-accent-soft rounded-lg">
+                    <section.icon className="w-5 h-5 text-s-accent" />
                   </div>
-                  <h2 className="text-xl font-bold">{section.title}</h2>
+                  <h2 className="text-[17px] font-semibold">{section.title}</h2>
                 </div>
                 
                 <div className="space-y-4">
                   {section.content.map((block, blockIndex) => (
                     <div key={blockIndex}>
                       {block.subtitle && (
-                        <h3 className="font-semibold text-gray-700 dark:text-gray-300 mb-2">
+                        <h3 className="font-semibold text-s-muted mb-2">
                           {block.subtitle}
                         </h3>
                       )}
@@ -202,9 +202,9 @@ export default function PrivacyPage() {
                         {block.items.map((item, itemIndex) => (
                           <li 
                             key={itemIndex}
-                            className="flex items-start gap-2 text-gray-600 dark:text-gray-400"
+                            className="flex items-start gap-2 text-s-muted"
                           >
-                            <span className="text-blue-500 mt-1">•</span>
+                            <span className="text-s-accent mt-1">•</span>
                             <span>{item}</span>
                           </li>
                         ))}
@@ -218,12 +218,12 @@ export default function PrivacyPage() {
         </div>
 
         {/* Contact */}
-        <div className="mt-12 p-6 bg-gray-100 dark:bg-gray-800 rounded-xl">
+        <div className="mt-12 p-6 bg-s-raised rounded-xl">
           <div className="flex items-start gap-4">
-            <Mail className="w-6 h-6 text-blue-600 dark:text-blue-400 mt-1" />
+            <Mail className="w-6 h-6 text-s-accent mt-1" />
             <div>
-              <h3 className="font-bold text-lg mb-2">Questions About Privacy?</h3>
-              <p className="text-gray-600 dark:text-gray-400 mb-4">
+              <h3 className="font-semibold text-[15px] mb-2">Questions About Privacy?</h3>
+              <p className="text-s-muted mb-4">
                 If you have any questions about this Privacy Policy or how we handle your data, 
                 please reach out.
               </p>
@@ -231,7 +231,7 @@ export default function PrivacyPage() {
                 href="https://github.com/nirholas/smart-contract-playground/issues"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors"
+                className="bg-s-accent text-s-accent-ink inline-flex items-center gap-2 px-4 py-2 hover:bg-s-accent/90 rounded-lg transition-colors"
               >
                 Contact Us on GitHub
               </a>
@@ -240,12 +240,12 @@ export default function PrivacyPage() {
         </div>
 
         {/* Open Source Note */}
-        <div className="mt-8 text-center text-sm text-gray-500 dark:text-gray-400">
+        <div className="mt-8 text-center text-sm text-s-muted">
           <p>
             The source code of Smart Contract Playground is public. You can review it at{' '}
             <a 
               href="https://github.com/nirholas/smart-contract-playground"
-              className="text-blue-600 hover:underline"
+              className="text-s-accent hover:underline"
               target="_blank"
               rel="noopener noreferrer"
             >

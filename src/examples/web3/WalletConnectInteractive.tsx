@@ -4,6 +4,7 @@
  * 💫 Making the digital world a better place 🌐
  */
 
+import { defineStudioThemes, studioTheme } from '@/studio/monacoTheme';
 import { useState } from 'react';
 import SplitView from '@/components/Playground/SplitView';
 import Editor from '@monaco-editor/react';
@@ -819,26 +820,26 @@ export default function WalletConnectInteractive() {
   ];
 
   return (
-    <div className="h-screen flex flex-col bg-gray-50 dark:bg-gray-900">
+    <div className="h-screen flex flex-col bg-s-raised">
       {/* Header */}
-      <header className="flex-none bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 px-6 py-4">
+      <header className="flex-none bg-s-panel border-b border-s-line px-6 py-4">
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-xl font-bold text-gray-900 dark:text-white">
+            <h1 className="text-[28px] tracking-tight font-semibold text-s-text">
               Wallet Connect Tutorial
             </h1>
-            <p className="text-sm text-gray-600 dark:text-gray-400">
+            <p className="text-sm text-s-muted">
               Learn how to connect to MetaMask - pick your language!
             </p>
           </div>
           <div className="flex items-center gap-3">
-            <div className="flex bg-gray-100 dark:bg-gray-700 rounded-lg p-1">
+            <div className="flex bg-s-raised rounded-lg p-1">
               <button
                 onClick={() => setViewMode('tutorial')}
                 className={`flex items-center gap-2 px-4 py-2 rounded-md text-sm font-medium transition-colors ${
                   viewMode === 'tutorial'
-                    ? 'bg-white dark:bg-gray-600 text-primary-600 dark:text-primary-400 shadow-sm'
-                    : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white'
+                    ? 'bg-s-panel text-s-accent'
+                    : 'text-s-muted hover:text-s-text'
                 }`}
               >
                 <Code2 className="w-4 h-4" />
@@ -848,8 +849,8 @@ export default function WalletConnectInteractive() {
                 onClick={() => setViewMode('challenge')}
                 className={`flex items-center gap-2 px-4 py-2 rounded-md text-sm font-medium transition-colors ${
                   viewMode === 'challenge'
-                    ? 'bg-white dark:bg-gray-600 text-primary-600 dark:text-primary-400 shadow-sm'
-                    : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white'
+                    ? 'bg-s-panel text-s-accent'
+                    : 'text-s-muted hover:text-s-text'
                 }`}
               >
                 <Zap className="w-4 h-4" />
@@ -861,7 +862,7 @@ export default function WalletConnectInteractive() {
       </header>
 
       {/* Language Implementation Tabs */}
-      <div className="flex-none bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 px-6 py-2 overflow-x-auto">
+      <div className="flex-none bg-s-panel border-b border-s-line px-6 py-2 overflow-x-auto">
         <div className="flex gap-2">
           {implementations.map(impl => (
             <button
@@ -869,15 +870,15 @@ export default function WalletConnectInteractive() {
               onClick={() => handleImplChange(impl.id)}
               className={`px-4 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-all ${
                 activeImpl.id === impl.id
-                  ? 'bg-primary-100 dark:bg-primary-900 text-primary-700 dark:text-primary-300 ring-2 ring-primary-500'
-                  : 'bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600'
+                  ? 'bg-s-accent-soft text-s-accent ring-2 ring-s-accent'
+                  : 'bg-s-raised text-s-muted hover:bg-s-line'
               }`}
             >
               {impl.label}
             </button>
           ))}
         </div>
-        <p className="text-xs text-gray-500 dark:text-gray-400 mt-2">
+        <p className="text-xs text-s-muted mt-2">
           {activeImpl.description}
         </p>
       </div>
@@ -888,7 +889,7 @@ export default function WalletConnectInteractive() {
           left={
             <div className="h-full flex flex-col">
               {/* Code Tabs */}
-              <div className="flex-none flex items-center justify-between bg-gray-50 dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 px-2">
+              <div className="flex-none flex items-center justify-between bg-s-raised border-b border-s-line px-2">
                 <div className="flex">
                   {tabs.map(tab => (
                     <button
@@ -896,25 +897,25 @@ export default function WalletConnectInteractive() {
                       onClick={() => setActiveTabId(tab.id)}
                       className={`px-4 py-3 text-sm font-medium transition-colors relative ${
                         activeTabId === tab.id
-                          ? 'text-primary-600 dark:text-primary-400'
-                          : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white'
+                          ? 'text-s-accent'
+                          : 'text-s-muted hover:text-s-text'
                       }`}
                     >
                       {tab.label}
                       {activeTabId === tab.id && (
-                        <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-primary-600 dark:bg-primary-400" />
+                        <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-s-accent" />
                       )}
                     </button>
                   ))}
                 </div>
                 <button
                   onClick={() => handleCopy(activeTab.code, activeTab.id)}
-                  className="flex items-center gap-2 px-3 py-2 text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors"
+                  className="flex items-center gap-2 px-3 py-2 text-sm text-s-muted hover:text-s-text transition-colors"
                 >
                   {copied === activeTab.id ? (
                     <>
-                      <CheckCircle className="w-4 h-4 text-green-600" />
-                      <span className="text-green-600">Copied!</span>
+                      <CheckCircle className="w-4 h-4 text-s-ok" />
+                      <span className="text-s-ok">Copied!</span>
                     </>
                   ) : (
                     <>
@@ -931,7 +932,8 @@ export default function WalletConnectInteractive() {
                   language={activeTab.language === 'vue' ? 'javascript' : activeTab.language}
                   value={activeTab.code}
                   onChange={(value) => handleCodeChange(activeTab.id, value || '')}
-                  theme={mode === 'dark' ? 'vs-dark' : 'light'}
+                  theme={studioTheme(mode)}
+                  beforeMount={defineStudioThemes}
                   options={{
                     minimap: { enabled: false },
                     fontSize: 14,
@@ -959,7 +961,7 @@ export default function WalletConnectInteractive() {
 
         {/* Tutorial Sidebar */}
         {viewMode === 'tutorial' && (
-          <div className="w-80 flex-none bg-white dark:bg-gray-800 border-l border-gray-200 dark:border-gray-700 overflow-auto">
+          <div className="w-80 flex-none bg-s-panel border-l border-s-line overflow-auto">
             <InteractiveTutorial
               steps={tutorialSteps}
               currentCode={activeTab?.code || ''}

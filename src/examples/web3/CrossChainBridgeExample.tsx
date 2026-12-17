@@ -66,8 +66,8 @@ export default function CrossChainBridgeExample() {
   return (
     <div className="max-w-6xl mx-auto">
       <div className="mb-8">
-        <h1 className="text-3xl font-bold mb-2">Cross-Chain Bridge</h1>
-        <p className="text-gray-600 dark:text-gray-400">
+        <h1 className="text-[28px] tracking-tight font-semibold mb-2">Cross-Chain Bridge</h1>
+        <p className="text-s-muted">
           Transfer assets between different blockchain networks
         </p>
       </div>
@@ -80,18 +80,18 @@ export default function CrossChainBridgeExample() {
             onClick={() => setSelectedBridge(bridge)}
             className={`card cursor-pointer transition-all ${
               selectedBridge?.name === bridge.name
-                ? 'border-primary-500 ring-2 ring-primary-500'
-                : 'hover:border-gray-400'
+                ? 'border-s-accent ring-2 ring-s-accent'
+                : 'hover:border-s-line-strong'
             }`}
           >
             <div className="flex items-center justify-between mb-3">
-              <Layers className="w-5 h-5 text-blue-600" />
-              <span className="text-xs px-2 py-1 bg-blue-100 dark:bg-blue-900/30 text-blue-800 dark:text-blue-300 rounded">
+              <Layers className="w-5 h-5 text-s-accent" />
+              <span className="text-xs px-2 py-1 bg-s-accent-soft text-s-accent rounded">
                 {bridge.estimatedTime}
               </span>
             </div>
-            <h3 className="font-bold mb-2">{bridge.name}</h3>
-            <div className="space-y-1 text-xs text-gray-600 dark:text-gray-400">
+            <h3 className="font-semibold mb-2">{bridge.name}</h3>
+            <div className="space-y-1 text-xs text-s-muted">
               <p>Fee: {bridge.fee} ETH</p>
               <p>Tokens: {bridge.supportedTokens.join(', ')}</p>
             </div>
@@ -102,7 +102,7 @@ export default function CrossChainBridgeExample() {
       {/* Bridge Interface */}
       {selectedBridge && (
         <div className="card mb-8">
-          <h2 className="text-xl font-bold mb-4">Bridge Tokens</h2>
+          <h2 className="text-[17px] font-semibold mb-4">Bridge Tokens</h2>
           
           <div className="space-y-4">
             <div>
@@ -110,7 +110,7 @@ export default function CrossChainBridgeExample() {
               <select
                 value={selectedToken}
                 onChange={(e) => setSelectedToken(e.target.value)}
-                className="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800"
+                className="w-full px-4 py-2 rounded-lg border border-s-line bg-s-panel"
               >
                 <option value="">Choose a token</option>
                 {selectedBridge.supportedTokens.map(token => (
@@ -126,11 +126,11 @@ export default function CrossChainBridgeExample() {
                 value={amount}
                 onChange={(e) => setAmount(e.target.value)}
                 placeholder="0.0"
-                className="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800"
+                className="w-full px-4 py-2 rounded-lg border border-s-line bg-s-panel"
               />
             </div>
 
-            <div className="p-4 bg-gray-50 dark:bg-gray-700/50 rounded-lg">
+            <div className="p-4 bg-s-raised rounded-lg">
               <div className="flex justify-between text-sm mb-2">
                 <span>Bridge Fee:</span>
                 <span className="font-semibold">{selectedBridge.fee} ETH</span>
@@ -156,24 +156,24 @@ export default function CrossChainBridgeExample() {
       {/* Transfer History */}
       {transfers.length > 0 && (
         <div className="card">
-          <h2 className="text-xl font-bold mb-4">Recent Transfers</h2>
+          <h2 className="text-[17px] font-semibold mb-4">Recent Transfers</h2>
           <div className="space-y-3">
             {transfers.map(transfer => (
-              <div key={transfer.id} className="flex items-center justify-between p-4 bg-gray-50 dark:bg-gray-700/50 rounded-lg">
+              <div key={transfer.id} className="flex items-center justify-between p-4 bg-s-raised rounded-lg">
                 <div className="flex-1">
                   <p className="font-semibold">{transfer.amount} {transfer.token}</p>
-                  <p className="text-sm text-gray-600 dark:text-gray-400">{transfer.bridge}</p>
+                  <p className="text-sm text-s-muted">{transfer.bridge}</p>
                 </div>
                 <div className="flex items-center gap-2">
                   {transfer.status === 'pending' ? (
                     <>
-                      <Clock className="w-4 h-4 text-yellow-600 animate-spin" />
-                      <span className="text-sm text-yellow-600">Pending</span>
+                      <Clock className="w-4 h-4 text-s-warn animate-spin" />
+                      <span className="text-sm text-s-warn">Pending</span>
                     </>
                   ) : (
                     <>
-                      <CheckCircle className="w-4 h-4 text-green-600" />
-                      <span className="text-sm text-green-600">Completed</span>
+                      <CheckCircle className="w-4 h-4 text-s-ok" />
+                      <span className="text-sm text-s-ok">Completed</span>
                     </>
                   )}
                 </div>
@@ -184,8 +184,8 @@ export default function CrossChainBridgeExample() {
       )}
 
       {/* Demo Notice */}
-      <div className="card bg-blue-50 dark:bg-blue-900/20 border-blue-200 dark:border-blue-800 mt-6">
-        <p className="text-sm text-blue-900 dark:text-blue-200">
+      <div className="card bg-s-accent-soft border-s-accent/30 mt-6">
+        <p className="text-sm text-s-text">
           <strong>Demo Mode:</strong> This demonstrates cross-chain bridges that allow asset transfers between different blockchains. 
           Popular bridges include Polygon Bridge, Arbitrum Bridge, and Optimism Gateway.
         </p>

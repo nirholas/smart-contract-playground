@@ -59,7 +59,7 @@ export default function CrossChainDreamWeaver({
       id: 1,
       name: 'Ethereum',
       logo: '⟠',
-      color: 'bg-blue-600',
+      color: 'bg-s-accent',
       gasPrice: 30,
       blockTime: 12,
       deployed: false,
@@ -70,7 +70,7 @@ export default function CrossChainDreamWeaver({
       id: 137,
       name: 'Polygon',
       logo: '⬢',
-      color: 'bg-purple-600',
+      color: 'bg-s-accent',
       gasPrice: 50,
       blockTime: 2,
       deployed: false,
@@ -81,7 +81,7 @@ export default function CrossChainDreamWeaver({
       id: 56,
       name: 'BSC',
       logo: '◆',
-      color: 'bg-yellow-600',
+      color: 'bg-s-warn',
       gasPrice: 5,
       blockTime: 3,
       deployed: false,
@@ -92,7 +92,7 @@ export default function CrossChainDreamWeaver({
       id: 42161,
       name: 'Arbitrum',
       logo: '◉',
-      color: 'bg-cyan-600',
+      color: 'bg-s-accent',
       gasPrice: 0.5,
       blockTime: 0.25,
       deployed: false,
@@ -103,7 +103,7 @@ export default function CrossChainDreamWeaver({
       id: 10,
       name: 'Optimism',
       logo: '○',
-      color: 'bg-red-600',
+      color: 'bg-s-err',
       gasPrice: 0.3,
       blockTime: 2,
       deployed: false,
@@ -114,7 +114,7 @@ export default function CrossChainDreamWeaver({
       id: 43114,
       name: 'Avalanche',
       logo: '▲',
-      color: 'bg-red-500',
+      color: 'bg-s-err',
       gasPrice: 25,
       blockTime: 2,
       deployed: false,
@@ -125,7 +125,7 @@ export default function CrossChainDreamWeaver({
       id: 250,
       name: 'Fantom',
       logo: '◊',
-      color: 'bg-blue-500',
+      color: 'bg-s-accent',
       gasPrice: 20,
       blockTime: 1,
       deployed: false,
@@ -136,7 +136,7 @@ export default function CrossChainDreamWeaver({
       id: 100,
       name: 'Gnosis',
       logo: '◎',
-      color: 'bg-green-600',
+      color: 'bg-s-ok',
       gasPrice: 2,
       blockTime: 5,
       deployed: false,
@@ -294,14 +294,14 @@ export default function CrossChainDreamWeaver({
   const stats = getNetworkStats();
 
   return (
-    <div className="h-full flex flex-col bg-gradient-to-br from-emerald-50 to-teal-50 dark:from-gray-900 dark:to-emerald-900/20">
+    <div className="bg-s-panel h-full flex flex-col">
       {/* Header */}
-      <div className="p-4 bg-gradient-to-r from-emerald-600 to-teal-600 text-white">
+      <div className="bg-s-panel p-4 text-s-text">
         <div className="flex items-center justify-between mb-3">
           <div className="flex items-center space-x-2">
             <Globe className="w-6 h-6" />
-            <h3 className="font-bold text-lg">Cross-Chain Dream Weaver</h3>
-            <span className="px-2 py-0.5 text-xs bg-amber-400/20 text-amber-200 rounded border border-amber-400/30">
+            <h3 className="font-semibold text-[15px]">Cross-Chain Dream Weaver</h3>
+            <span className="px-2 py-0.5 text-xs bg-s-warn/10 text-s-warn rounded border border-s-warn/30">
               Concept Demo
             </span>
           </div>
@@ -309,7 +309,7 @@ export default function CrossChainDreamWeaver({
             <button
               onClick={deployToAllChains}
               disabled={isDeploying || selectedChains.length === 0}
-              className="px-4 py-2 bg-white/20 hover:bg-white/30 rounded-lg text-sm font-medium transition-all disabled:opacity-50 flex items-center space-x-2"
+              className="px-4 py-2 bg-s-raised hover:bg-s-line rounded-lg text-sm font-medium transition-all disabled:opacity-50 flex items-center space-x-2"
             >
               <Rocket className="w-4 h-4" />
               <span>{isDeploying ? 'Deploying...' : 'Deploy All'}</span>
@@ -317,7 +317,7 @@ export default function CrossChainDreamWeaver({
             <button
               onClick={verifyAllContracts}
               disabled={!chainStates.some(c => c.deployed) || isDeploying}
-              className="px-4 py-2 bg-white/20 hover:bg-white/30 rounded-lg text-sm font-medium transition-all disabled:opacity-50"
+              className="px-4 py-2 bg-s-raised hover:bg-s-line rounded-lg text-sm font-medium transition-all disabled:opacity-50"
             >
               🔍 Verify
             </button>
@@ -342,31 +342,31 @@ export default function CrossChainDreamWeaver({
       </div>
 
       {/* Stats Dashboard */}
-      <div className="p-4 bg-gradient-to-r from-emerald-100 to-teal-100 dark:from-emerald-900/20 dark:to-teal-900/20 border-b border-emerald-200 dark:border-emerald-800">
+      <div className="bg-s-panel p-4 border-b border-s-ok/30">
         <div className="grid grid-cols-4 gap-4 text-center text-sm">
           <div>
-            <div className="text-2xl font-bold text-emerald-700 dark:text-emerald-300">
+            <div className="text-2xl font-semibold text-s-ok">
               {selectedChains.length}
             </div>
-            <div className="text-xs text-gray-600 dark:text-gray-400">Selected Chains</div>
+            <div className="text-xs text-s-muted">Selected Chains</div>
           </div>
           <div>
-            <div className="text-2xl font-bold text-blue-700 dark:text-blue-300">
+            <div className="text-2xl font-semibold text-s-muted">
               {stats.deployed}
             </div>
-            <div className="text-xs text-gray-600 dark:text-gray-400">Deployed</div>
+            <div className="text-xs text-s-muted">Deployed</div>
           </div>
           <div>
-            <div className="text-2xl font-bold text-purple-700 dark:text-purple-300">
+            <div className="text-2xl font-semibold text-s-muted">
               {bridges.length}
             </div>
-            <div className="text-xs text-gray-600 dark:text-gray-400">Bridges Active</div>
+            <div className="text-xs text-s-muted">Bridges Active</div>
           </div>
           <div>
-            <div className="text-2xl font-bold text-green-700 dark:text-green-300">
+            <div className="text-2xl font-semibold text-s-ok">
               ${calculateTotalCost()}
             </div>
-            <div className="text-xs text-gray-600 dark:text-gray-400">Total Cost</div>
+            <div className="text-xs text-s-muted">Total Cost</div>
           </div>
         </div>
       </div>
@@ -384,9 +384,9 @@ export default function CrossChainDreamWeaver({
                 onClick={() => !isDeploying && toggleChain(chain.id)}
                 className={`p-4 rounded-xl border-2 transition-all cursor-pointer ${
                   isSelected
-                    ? 'border-emerald-400 dark:border-emerald-600 bg-emerald-50 dark:bg-emerald-900/30 shadow-lg'
-                    : 'border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 hover:border-emerald-300 dark:hover:border-emerald-700'
-                } ${chain.deployed ? 'ring-2 ring-green-400' : ''}`}
+                    ? 'border-s-ok bg-s-ok/10'
+                    : 'border-s-line bg-s-panel hover:border-s-ok/30'
+                } ${chain.deployed ? 'ring-2 ring-s-ok' : ''}`}
               >
                 <div className="flex items-center justify-between mb-3">
                   <div className="flex items-center space-x-3">
@@ -394,45 +394,45 @@ export default function CrossChainDreamWeaver({
                       {chain.logo}
                     </div>
                     <div>
-                      <h4 className="font-bold">{chain.name}</h4>
-                      <div className="text-xs text-gray-500 dark:text-gray-400">
+                      <h4 className="font-semibold">{chain.name}</h4>
+                      <div className="text-xs text-s-muted">
                         Chain ID: {chain.id}
                       </div>
                     </div>
                   </div>
                   {chain.deployed ? (
-                    <CheckCircle className="w-6 h-6 text-green-600" />
+                    <CheckCircle className="w-6 h-6 text-s-ok" />
                   ) : isSelected ? (
-                    <div className="w-6 h-6 rounded-full border-2 border-emerald-600 bg-emerald-100 dark:bg-emerald-900/50" />
+                    <div className="w-6 h-6 rounded-full border-2 border-s-ok bg-s-ok/10" />
                   ) : (
-                    <div className="w-6 h-6 rounded-full border-2 border-gray-300 dark:border-gray-600" />
+                    <div className="w-6 h-6 rounded-full border-2 border-s-line" />
                   )}
                 </div>
 
                 {/* Chain Metrics */}
                 <div className="grid grid-cols-2 gap-2 text-xs mb-3">
                   <div className="flex items-center space-x-1">
-                    <Zap className="w-3 h-3 text-yellow-600" />
+                    <Zap className="w-3 h-3 text-s-warn" />
                     <span>{chain.gasPrice} gwei</span>
                   </div>
                   <div className="flex items-center space-x-1">
-                    <Clock className="w-3 h-3 text-blue-600" />
+                    <Clock className="w-3 h-3 text-s-accent" />
                     <span>{chain.blockTime}s block</span>
                   </div>
                   <div className="flex items-center space-x-1">
-                    <DollarSign className="w-3 h-3 text-green-600" />
+                    <DollarSign className="w-3 h-3 text-s-ok" />
                     <span>${chain.deploymentCost}</span>
                   </div>
                   <div className="flex items-center space-x-1">
                     {chain.verified ? (
                       <>
-                        <CheckCircle className="w-3 h-3 text-green-600" />
-                        <span className="text-green-600">Verified</span>
+                        <CheckCircle className="w-3 h-3 text-s-ok" />
+                        <span className="text-s-ok">Verified</span>
                       </>
                     ) : (
                       <>
-                        <AlertCircle className="w-3 h-3 text-gray-400" />
-                        <span className="text-gray-400">Not verified</span>
+                        <AlertCircle className="w-3 h-3 text-s-faint" />
+                        <span className="text-s-muted">Not verified</span>
                       </>
                     )}
                   </div>
@@ -445,9 +445,9 @@ export default function CrossChainDreamWeaver({
                       <span>Deploying...</span>
                       <span>{progress}%</span>
                     </div>
-                    <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
+                    <div className="w-full bg-s-raised rounded-full h-2">
                       <div
-                        className="bg-gradient-to-r from-emerald-500 to-teal-500 h-2 rounded-full transition-all"
+                        className="bg-s-accent h-2 rounded-full transition-all"
                         style={{ width: `${progress}%` }}
                       />
                     </div>
@@ -456,7 +456,7 @@ export default function CrossChainDreamWeaver({
 
                 {/* Contract Address */}
                 {chain.contractAddress && (
-                  <div className="mt-3 p-2 bg-green-50 dark:bg-green-900/20 rounded text-xs font-mono break-all">
+                  <div className="mt-3 p-2 bg-s-ok/10 rounded text-xs font-mono break-all">
                     {chain.contractAddress}
                   </div>
                 )}
@@ -468,7 +468,7 @@ export default function CrossChainDreamWeaver({
         {/* Cross-Chain Bridges */}
         {bridges.length > 0 && (
           <div className="mt-6">
-            <h4 className="text-sm font-bold mb-3 flex items-center">
+            <h4 className="text-[14px] font-semibold mb-3 flex items-center">
               <LinkIcon className="w-4 h-4 mr-2" />
               Active Cross-Chain Bridges
             </h4>
@@ -476,19 +476,19 @@ export default function CrossChainDreamWeaver({
               {bridges.map((bridge, i) => (
                 <div
                   key={i}
-                  className="p-3 bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 flex items-center justify-between"
+                  className="p-3 bg-s-panel rounded-lg border border-s-line flex items-center justify-between"
                 >
                   <div className="flex items-center space-x-3">
-                    <GitBranch className="w-4 h-4 text-teal-600" />
+                    <GitBranch className="w-4 h-4 text-s-accent" />
                     <span className="text-sm font-medium">
                       {bridge.from} ↔ {bridge.to}
                     </span>
                   </div>
                   <div className="flex items-center space-x-3 text-xs">
-                    <span className="px-2 py-1 bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-300 rounded">
+                    <span className="px-2 py-1 bg-s-accent-soft text-s-accent rounded">
                       {bridge.protocol}
                     </span>
-                    <span className="text-gray-500">${bridge.cost}</span>
+                    <span className="text-s-muted">${bridge.cost}</span>
                   </div>
                 </div>
               ))}
@@ -501,14 +501,14 @@ export default function CrossChainDreamWeaver({
           <button
             onClick={() => setSelectedChains(chainStates.map(c => c.id))}
             disabled={isDeploying}
-            className="px-4 py-2 bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300 rounded-lg text-sm font-medium hover:bg-emerald-200 dark:hover:bg-emerald-900/50 transition-all disabled:opacity-50"
+            className="px-4 py-2 bg-s-ok/10 text-s-ok rounded-lg text-sm font-medium hover:bg-s-ok/20 transition-all disabled:opacity-50"
           >
             Select All
           </button>
           <button
             onClick={() => setSelectedChains([])}
             disabled={isDeploying}
-            className="px-4 py-2 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-lg text-sm font-medium hover:bg-gray-200 dark:hover:bg-gray-700 transition-all disabled:opacity-50"
+            className="px-4 py-2 bg-s-raised text-s-muted rounded-lg text-sm font-medium hover:bg-s-line transition-all disabled:opacity-50"
           >
             Clear All
           </button>
@@ -522,7 +522,7 @@ export default function CrossChainDreamWeaver({
               setSelectedChains(cheapest);
             }}
             disabled={isDeploying}
-            className="px-4 py-2 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-300 rounded-lg text-sm font-medium hover:bg-green-200 dark:hover:bg-green-900/50 transition-all disabled:opacity-50"
+            className="px-4 py-2 bg-s-ok/10 text-s-ok rounded-lg text-sm font-medium hover:bg-s-ok/20 transition-all disabled:opacity-50"
           >
             Cheapest 3
           </button>
@@ -530,13 +530,13 @@ export default function CrossChainDreamWeaver({
       </div>
 
       {/* Footer */}
-      <div className="p-4 bg-gradient-to-r from-emerald-100 to-teal-100 dark:from-emerald-900/30 dark:to-teal-900/30 border-t border-emerald-200 dark:border-emerald-800">
+      <div className="bg-s-panel p-4 border-t border-s-ok/30">
         <div className="flex items-center justify-between text-xs">
-          <span className="text-gray-600 dark:text-gray-400 flex items-center">
+          <span className="text-s-muted flex items-center">
             <Network className="w-3 h-3 mr-1" />
             8 networks supported
           </span>
-          <span className="text-gray-600 dark:text-gray-400 flex items-center">
+          <span className="text-s-muted flex items-center">
             <Sparkles className="w-3 h-3 mr-1" />
             One-click multi-chain deployment
           </span>

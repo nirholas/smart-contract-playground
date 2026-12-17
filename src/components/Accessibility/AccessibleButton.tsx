@@ -32,30 +32,19 @@ interface AccessibleButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> 
 
 const variants = {
   primary: `
-    bg-gradient-to-r from-primary-600 to-secondary-600 text-white
-    hover:from-primary-700 hover:to-secondary-700
-    focus:ring-primary-500
-    disabled:from-gray-400 disabled:to-gray-400
+    bg-s-panel text-s-text focus:ring-s-accent/25
   `,
   secondary: `
-    bg-gray-100 dark:bg-gray-700 text-gray-900 dark:text-white
-    hover:bg-gray-200 dark:hover:bg-gray-600
-    focus:ring-gray-500
+    bg-s-raised text-s-text hover:bg-s-line focus:ring-s-accent/25
   `,
   ghost: `
-    bg-transparent text-gray-700 dark:text-gray-300
-    hover:bg-gray-100 dark:hover:bg-gray-700
-    focus:ring-gray-500
+    bg-transparent text-s-muted hover:bg-s-raised focus:ring-s-accent/25
   `,
   danger: `
-    bg-red-600 text-white
-    hover:bg-red-700
-    focus:ring-red-500
+    bg-s-err/10 text-s-err hover:bg-s-err/20 focus:ring-s-accent/25
   `,
   success: `
-    bg-green-600 text-white
-    hover:bg-green-700
-    focus:ring-green-500
+    bg-s-ok/10 text-s-ok hover:bg-s-ok/20 focus:ring-s-accent/25
   `,
 };
 
@@ -150,7 +139,7 @@ export const AccessibleButton = forwardRef<HTMLButtonElement, AccessibleButtonPr
           'transition-all duration-200',
           // Focus styles - always visible for keyboard users
           'focus:outline-none focus:ring-2 focus:ring-offset-2',
-          'dark:focus:ring-offset-gray-900',
+          'focus:ring-offset-s-bg',
           // Disabled styles
           'disabled:cursor-not-allowed disabled:opacity-60',
           // Variant and size
@@ -233,7 +222,7 @@ export function LinkButton({
         'inline-flex items-center justify-center font-medium rounded-lg',
         'transition-all duration-200',
         'focus:outline-none focus:ring-2 focus:ring-offset-2',
-        'dark:focus:ring-offset-gray-900',
+        'focus:ring-offset-s-bg',
         variants[variant],
         sizes[size],
         className

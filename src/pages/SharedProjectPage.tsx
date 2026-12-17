@@ -1,6 +1,7 @@
 /**
  * SharedProjectPage.tsx - View a shared project with full details
  */
+import { defineStudioThemes, studioTheme } from '@/studio/monacoTheme';
 import { useState, useEffect, useEffectEvent } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import Editor from '@monaco-editor/react';
@@ -190,21 +191,21 @@ export default function SharedProjectPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gray-50 dark:bg-gray-900">
-        <Loader2 className="w-8 h-8 animate-spin text-purple-600" />
+      <div className="min-h-screen flex items-center justify-center bg-s-bg">
+        <Loader2 className="w-8 h-8 animate-spin text-s-accent" />
       </div>
     );
   }
 
   if (error || !project) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gray-50 dark:bg-gray-900">
+      <div className="min-h-screen flex items-center justify-center bg-s-bg">
         <div className="text-center">
-          <h2 className="text-2xl font-bold mb-2">Project Not Found</h2>
-          <p className="text-gray-500 mb-4">This project may have been deleted or the link is invalid.</p>
+          <h2 className="text-[20px] tracking-tight font-semibold mb-2">Project Not Found</h2>
+          <p className="text-s-muted mb-4">This project may have been deleted or the link is invalid.</p>
           <Link
             to="/explore"
-            className="inline-flex items-center gap-2 px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700"
+            className="bg-s-accent text-s-accent-ink inline-flex items-center gap-2 px-4 py-2 rounded-lg hover:bg-s-accent/90"
           >
             <ArrowLeft className="w-4 h-4" />
             Browse Projects
@@ -217,24 +218,24 @@ export default function SharedProjectPage() {
   const currentFile = project.files[activeFile];
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
+    <div className="min-h-screen bg-s-bg">
       {/* Header */}
-      <div className="bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700">
+      <div className="bg-s-panel border-b border-s-line">
         <div className="container mx-auto px-4 py-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-4">
               <Link
                 to="/explore"
-                className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg"
+                className="p-2 hover:bg-s-raised rounded-lg"
               >
                 <ArrowLeft className="w-5 h-5" />
               </Link>
               
               <div>
-                <h1 className="text-xl font-bold text-gray-900 dark:text-white">
+                <h1 className="text-[28px] tracking-tight font-semibold text-s-text">
                   {project.title}
                 </h1>
-                <div className="flex items-center gap-3 text-sm text-gray-500 dark:text-gray-400">
+                <div className="flex items-center gap-3 text-sm text-s-muted">
                   <span className="flex items-center gap-1">
                     {project.author?.avatar_url ? (
                       <img
@@ -262,8 +263,8 @@ export default function SharedProjectPage() {
                 className={cn(
                   "flex items-center gap-2 px-4 py-2 rounded-lg font-medium transition-colors",
                   liked
-                    ? "bg-red-100 dark:bg-red-900/30 text-red-600 dark:text-red-400"
-                    : "bg-gray-100 dark:bg-gray-700 hover:bg-red-100 dark:hover:bg-red-900/30"
+                    ? "bg-s-err/10 text-s-err"
+                    : "bg-s-raised hover:bg-s-err/20"
                 )}
               >
                 <Heart className={cn("w-4 h-4", liked && "fill-current")} />
@@ -273,7 +274,7 @@ export default function SharedProjectPage() {
               <button
                 onClick={handleFork}
                 disabled={forking}
-                className="flex items-center gap-2 px-4 py-2 bg-gray-100 dark:bg-gray-700 rounded-lg font-medium hover:bg-purple-100 dark:hover:bg-purple-900/30 transition-colors"
+                className="flex items-center gap-2 px-4 py-2 bg-s-raised rounded-lg font-medium hover:bg-s-raised transition-colors"
               >
                 {forking ? (
                   <Loader2 className="w-4 h-4 animate-spin" />
@@ -286,24 +287,24 @@ export default function SharedProjectPage() {
               <div className="relative">
                 <button
                   onClick={() => setShowShareMenu(!showShareMenu)}
-                  className="flex items-center gap-2 px-4 py-2 bg-purple-600 text-white rounded-lg font-medium hover:bg-purple-700 transition-colors"
+                  className="bg-s-accent text-s-accent-ink flex items-center gap-2 px-4 py-2 rounded-lg font-medium hover:bg-s-accent/90 transition-colors"
                 >
                   <Share2 className="w-4 h-4" />
                   Share
                 </button>
 
                 {showShareMenu && (
-                  <div className="absolute right-0 mt-2 w-64 bg-white dark:bg-gray-800 rounded-xl shadow-xl border border-gray-200 dark:border-gray-700 py-2 z-20">
+                  <div className="absolute right-0 mt-2 w-64 bg-s-panel rounded-xl shadow-lg border border-s-line py-2 z-20">
                     <button
                       onClick={handleCopyLink}
-                      className="flex items-center gap-3 w-full px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-700"
+                      className="flex items-center gap-3 w-full px-4 py-2 hover:bg-s-raised"
                     >
-                      {copied ? <Check className="w-4 h-4 text-green-500" /> : <Copy className="w-4 h-4" />}
+                      {copied ? <Check className="w-4 h-4 text-s-ok" /> : <Copy className="w-4 h-4" />}
                       <span>Copy Link</span>
                     </button>
                     <button
                       onClick={handleCopyEmbed}
-                      className="flex items-center gap-3 w-full px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-700"
+                      className="flex items-center gap-3 w-full px-4 py-2 hover:bg-s-raised"
                     >
                       <Code2 className="w-4 h-4" />
                       <span>Copy Embed Code</span>
@@ -312,7 +313,7 @@ export default function SharedProjectPage() {
                       href={`https://twitter.com/intent/tweet?url=${encodeURIComponent(window.location.href)}&text=${encodeURIComponent(`Check out "${project.title}" on Smart Contract Playground!`)}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center gap-3 w-full px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-700"
+                      className="flex items-center gap-3 w-full px-4 py-2 hover:bg-s-raised"
                     >
                       <ExternalLink className="w-4 h-4" />
                       <span>Share on Twitter</span>
@@ -323,7 +324,7 @@ export default function SharedProjectPage() {
 
               <Link
                 to={`/ide?fork=${project.share_token}`}
-                className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-purple-600 to-pink-600 text-white rounded-lg font-medium hover:opacity-90 transition-opacity"
+                className="bg-s-accent text-s-accent-ink flex items-center gap-2 px-4 py-2 rounded-lg font-medium hover:opacity-90 transition-opacity"
               >
                 <Play className="w-4 h-4" />
                 Open in IDE
@@ -338,9 +339,9 @@ export default function SharedProjectPage() {
         <div className="grid lg:grid-cols-3 gap-6">
           {/* Code Editor */}
           <div className="lg:col-span-2">
-            <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 overflow-hidden">
+            <div className="bg-s-panel rounded-xl border border-s-line overflow-hidden">
               {/* File tabs */}
-              <div className="flex items-center gap-1 px-2 py-2 bg-gray-100 dark:bg-gray-900 overflow-x-auto">
+              <div className="flex items-center gap-1 px-2 py-2 bg-s-raised overflow-x-auto">
                 {project.files.map((file, index) => (
                   <button
                     key={index}
@@ -348,8 +349,8 @@ export default function SharedProjectPage() {
                     className={cn(
                       "px-3 py-1.5 rounded-lg text-sm font-medium whitespace-nowrap transition-colors",
                       activeFile === index
-                        ? "bg-white dark:bg-gray-800 shadow"
-                        : "hover:bg-gray-200 dark:hover:bg-gray-700"
+                        ? "bg-s-panel"
+                        : "hover:bg-s-raised"
                     )}
                   >
                     {file.name}
@@ -363,7 +364,8 @@ export default function SharedProjectPage() {
                   height="100%"
                   language={getLanguage(currentFile?.name || '')}
                   value={currentFile?.content || ''}
-                  theme={mode === 'dark' ? 'vs-dark' : 'light'}
+                  theme={studioTheme(mode)}
+                  beforeMount={defineStudioThemes}
                   options={{
                     readOnly: true,
                     minimap: { enabled: false },
@@ -378,7 +380,7 @@ export default function SharedProjectPage() {
             </div>
 
             {/* Comments Section */}
-            <div className="mt-6 bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 p-6">
+            <div className="mt-6 bg-s-panel rounded-xl border border-s-line p-6">
               <h3 className="font-semibold text-lg mb-4 flex items-center gap-2">
                 <MessageCircle className="w-5 h-5" />
                 Comments ({comments.length})
@@ -387,13 +389,13 @@ export default function SharedProjectPage() {
               {/* Comment Form */}
               <form onSubmit={handleComment} className="mb-6">
                 <div className="flex gap-3">
-                  <div className="w-10 h-10 rounded-full bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center flex-shrink-0">
+                  <div className="bg-s-accent-soft text-s-accent w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0">
                     {isConnected && address ? (
-                      <span className="text-white text-xs font-bold">
+                      <span className="text-s-accent text-xs font-semibold">
                         {address.slice(2, 4).toUpperCase()}
                       </span>
                     ) : (
-                      <Wallet className="w-5 h-5 text-white" />
+                      <Wallet className="w-5 h-5 text-s-accent" />
                     )}
                   </div>
                   <div className="flex-1">
@@ -403,13 +405,13 @@ export default function SharedProjectPage() {
                       placeholder={isConnected ? "Add a comment..." : "Connect wallet to comment"}
                       disabled={!isConnected}
                       rows={3}
-                      className="w-full px-4 py-3 bg-gray-100 dark:bg-gray-900 rounded-lg resize-none focus:outline-none focus:ring-2 focus:ring-purple-500"
+                      className="w-full px-4 py-3 bg-s-raised rounded-lg resize-none focus:outline-none focus:ring-2 focus:ring-s-accent/25"
                     />
                     <div className="flex justify-end mt-2">
                       <button
                         type="submit"
                         disabled={!isConnected || !commentText.trim() || submittingComment}
-                        className="flex items-center gap-2 px-4 py-2 bg-purple-600 text-white rounded-lg font-medium disabled:opacity-50 hover:bg-purple-700 transition-colors"
+                        className="bg-s-accent text-s-accent-ink flex items-center gap-2 px-4 py-2 rounded-lg font-medium disabled:opacity-50 hover:bg-s-accent/90 transition-colors"
                       >
                         {submittingComment ? (
                           <Loader2 className="w-4 h-4 animate-spin" />
@@ -427,7 +429,7 @@ export default function SharedProjectPage() {
               <div className="space-y-4">
                 {comments.map((comment) => (
                   <div key={comment.id} className="flex gap-3">
-                    <div className="w-10 h-10 rounded-full bg-gray-100 dark:bg-gray-700 flex items-center justify-center flex-shrink-0">
+                    <div className="w-10 h-10 rounded-full bg-s-raised flex items-center justify-center flex-shrink-0">
                       {comment.author?.avatar_url ? (
                         <img
                           src={comment.author.avatar_url}
@@ -435,7 +437,7 @@ export default function SharedProjectPage() {
                           className="w-10 h-10 rounded-full"
                         />
                       ) : (
-                        <User className="w-5 h-5 text-gray-400" />
+                        <User className="w-5 h-5 text-s-faint" />
                       )}
                     </div>
                     <div className="flex-1">
@@ -443,11 +445,11 @@ export default function SharedProjectPage() {
                         <span className="font-medium">
                           {comment.author?.username || 'Anonymous'}
                         </span>
-                        <span className="text-sm text-gray-500">
+                        <span className="text-sm text-s-muted">
                           {formatDate(comment.created_at)}
                         </span>
                       </div>
-                      <p className="text-gray-700 dark:text-gray-300">
+                      <p className="text-s-muted">
                         {comment.content}
                       </p>
                     </div>
@@ -455,7 +457,7 @@ export default function SharedProjectPage() {
                 ))}
 
                 {comments.length === 0 && (
-                  <p className="text-center text-gray-500 py-8">
+                  <p className="text-center text-s-muted py-8">
                     No comments yet. Be the first to comment!
                   </p>
                 )}
@@ -467,43 +469,43 @@ export default function SharedProjectPage() {
           <div className="space-y-6">
             {/* Description */}
             {project.description && (
-              <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 p-6">
+              <div className="bg-s-panel rounded-xl border border-s-line p-6">
                 <h3 className="font-semibold mb-3">About</h3>
-                <p className="text-gray-600 dark:text-gray-300">
+                <p className="text-s-muted">
                   {project.description}
                 </p>
               </div>
             )}
 
             {/* Stats */}
-            <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 p-6">
+            <div className="bg-s-panel rounded-xl border border-s-line p-6">
               <h3 className="font-semibold mb-4">Stats</h3>
               <div className="grid grid-cols-3 gap-4 text-center">
                 <div>
-                  <div className="text-2xl font-bold text-purple-600">{likesCount}</div>
-                  <div className="text-sm text-gray-500">Likes</div>
+                  <div className="text-2xl font-semibold text-s-accent">{likesCount}</div>
+                  <div className="text-sm text-s-muted">Likes</div>
                 </div>
                 <div>
-                  <div className="text-2xl font-bold text-purple-600">{project.views_count}</div>
-                  <div className="text-sm text-gray-500">Views</div>
+                  <div className="text-2xl font-semibold text-s-accent">{project.views_count}</div>
+                  <div className="text-sm text-s-muted">Views</div>
                 </div>
                 <div>
-                  <div className="text-2xl font-bold text-purple-600">{project.forks_count}</div>
-                  <div className="text-sm text-gray-500">Forks</div>
+                  <div className="text-2xl font-semibold text-s-accent">{project.forks_count}</div>
+                  <div className="text-sm text-s-muted">Forks</div>
                 </div>
               </div>
             </div>
 
             {/* Tags */}
             {project.tags.length > 0 && (
-              <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 p-6">
+              <div className="bg-s-panel rounded-xl border border-s-line p-6">
                 <h3 className="font-semibold mb-3">Tags</h3>
                 <div className="flex flex-wrap gap-2">
                   {project.tags.map((tag, i) => (
                     <Link
                       key={i}
                       to={`/explore?tag=${tag}`}
-                      className="px-3 py-1 bg-purple-100 dark:bg-purple-900/30 text-purple-600 dark:text-purple-400 rounded-full text-sm hover:bg-purple-200 dark:hover:bg-purple-900/50 transition-colors"
+                      className="px-3 py-1 bg-s-accent-soft text-s-accent rounded-full text-sm hover:bg-s-raised transition-colors"
                     >
                       #{tag}
                     </Link>
@@ -513,7 +515,7 @@ export default function SharedProjectPage() {
             )}
 
             {/* Files */}
-            <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 p-6">
+            <div className="bg-s-panel rounded-xl border border-s-line p-6">
               <h3 className="font-semibold mb-3">Files ({project.files.length})</h3>
               <div className="space-y-2">
                 {project.files.map((file, index) => (
@@ -523,8 +525,8 @@ export default function SharedProjectPage() {
                     className={cn(
                       "flex items-center gap-2 w-full px-3 py-2 rounded-lg text-left transition-colors",
                       activeFile === index
-                        ? "bg-purple-100 dark:bg-purple-900/30 text-purple-600"
-                        : "hover:bg-gray-100 dark:hover:bg-gray-700"
+                        ? "bg-s-accent-soft text-s-accent"
+                        : "hover:bg-s-raised"
                     )}
                   >
                     <Code2 className="w-4 h-4" />
@@ -536,7 +538,7 @@ export default function SharedProjectPage() {
 
             {/* Author */}
             {project.author && (
-              <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 p-6">
+              <div className="bg-s-panel rounded-xl border border-s-line p-6">
                 <h3 className="font-semibold mb-4">Author</h3>
                 <div className="flex items-center gap-3">
                   {project.author.avatar_url ? (
@@ -546,8 +548,8 @@ export default function SharedProjectPage() {
                       className="w-12 h-12 rounded-full"
                     />
                   ) : (
-                    <div className="w-12 h-12 rounded-full bg-gray-100 dark:bg-gray-700 flex items-center justify-center">
-                      <User className="w-6 h-6 text-gray-400" />
+                    <div className="w-12 h-12 rounded-full bg-s-raised flex items-center justify-center">
+                      <User className="w-6 h-6 text-s-faint" />
                     </div>
                   )}
                   <div>
@@ -558,14 +560,14 @@ export default function SharedProjectPage() {
             )}
 
             {/* Embed Code */}
-            <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 p-6">
+            <div className="bg-s-panel rounded-xl border border-s-line p-6">
               <h3 className="font-semibold mb-3">Embed</h3>
-              <div className="bg-gray-100 dark:bg-gray-900 rounded-lg p-3 text-xs font-mono break-all">
+              <div className="bg-s-raised rounded-lg p-3 text-xs font-mono break-all">
                 {generateEmbedCode(project.share_token)}
               </div>
               <button
                 onClick={handleCopyEmbed}
-                className="mt-3 flex items-center gap-2 text-sm text-purple-600 hover:text-purple-700"
+                className="mt-3 flex items-center gap-2 text-sm text-s-accent hover:text-s-accent"
               >
                 <Copy className="w-4 h-4" />
                 Copy embed code
