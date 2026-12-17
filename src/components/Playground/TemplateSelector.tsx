@@ -348,7 +348,7 @@ export default function TemplateSelector({
         {/* Favorites Section */}
         {favoriteTemplates.length > 0 && !searchQuery && (
           <TemplateSection
-            title="⭐ Favorites"
+            title="Favorites"
             templates={favoriteTemplates}
             viewMode={viewMode}
             selectedTemplate={selectedTemplate}
@@ -362,7 +362,7 @@ export default function TemplateSelector({
         {/* Recently Used Section */}
         {recentTemplates.length > 0 && !searchQuery && (
           <TemplateSection
-            title="🕐 Recently Used"
+            title="Recently Used"
             templates={recentTemplates}
             viewMode={viewMode}
             selectedTemplate={selectedTemplate}
@@ -376,7 +376,7 @@ export default function TemplateSelector({
         {/* All Templates or Filtered Results */}
         {searchQuery ? (
           <TemplateSection
-            title={`🔍 Search Results (${filteredTemplates.length})`}
+            title={`Search Results (${filteredTemplates.length})`}
             templates={filteredTemplates}
             viewMode={viewMode}
             selectedTemplate={selectedTemplate}

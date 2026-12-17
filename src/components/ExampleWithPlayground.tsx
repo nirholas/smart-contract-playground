@@ -133,7 +133,7 @@ export default function ExampleWithPlayground({
         <div className="text-sm text-s-text">
           <strong>Learning safely:</strong> When connecting wallets to interact with contracts, 
           we recommend using a dedicated test wallet with only testnet funds. 
-          This is great practice for all Web3 development! 🎓
+          This is great practice for all Web3 development! 
         </div>
       </div>
 

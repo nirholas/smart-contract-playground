@@ -432,7 +432,7 @@ export default function ExamplePage() {
   // If viewing in sandbox mode and we have sandbox support, show the UnifiedSandbox
   if (viewMode === 'sandbox' && hasSandboxSupport) {
     return (
-      <div className="h-screen flex flex-col">
+      <div className="flex h-full min-h-[560px] flex-col">
         {/* Mini header with back button and view toggle */}
         <div className="bg-s-panel border-b border-s-line px-4 py-2 flex items-center justify-between">
           <div className="flex items-center gap-4">

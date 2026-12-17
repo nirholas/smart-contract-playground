@@ -450,7 +450,7 @@ export default function UnifiedSandbox({
   
   return (
     <div className={cn(
-      "flex flex-col h-screen bg-s-sunken text-s-text",
+      "flex h-full min-h-[560px] flex-col bg-s-sunken text-s-text",
       isFullscreen && "fixed inset-0 z-50"
     )}>
       {/* Header */}

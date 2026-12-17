@@ -418,7 +418,7 @@ export default function InteractiveTutorial({ tutorial, onComplete }: Interactiv
                         key={index}
                         className="p-3 bg-s-warn/10 border border-s-warn/30 rounded text-sm text-s-warn"
                       >
-                        💡 {hint}
+                        {hint}
                       </div>
                     ))}
                   </div>
@@ -441,7 +441,7 @@ export default function InteractiveTutorial({ tutorial, onComplete }: Interactiv
                 {showChallenge && (
                   <div className="p-4 bg-s-ok/10 border border-s-ok/30 rounded-lg">
                     <h4 className="font-semibold text-s-text mb-2">
-                      Now You Try! 🎯
+                      Now You Try! 
                     </h4>
                     <p className="text-sm text-s-text mb-3">
                       {currentStep.challenge.prompt}

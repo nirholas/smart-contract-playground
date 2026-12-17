@@ -336,10 +336,10 @@ export default function TutorialCard({
                 key={index}
                 className="px-2 py-1 text-xs font-medium bg-s-raised text-s-muted rounded"
               >
-                {lang === 'solidity' ? '⚡ Solidity' :
+                {lang === 'solidity' ? 'Solidity' :
                  lang === 'typescript' ? 'TS' :
                  lang === 'javascript' ? 'JS' :
-                 lang === 'react' ? '⚛️ React' :
+                 lang === 'react' ? 'React' :
                  lang}
               </span>
             ))}

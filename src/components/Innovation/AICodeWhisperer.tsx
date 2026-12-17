@@ -57,14 +57,14 @@ export default function AICodeWhisperer({
   
   const analysisInterval = useRef<NodeJS.Timeout | null>(null);
   const thinkingPhrases = [
-    "🧠 Analyzing contract architecture...",
-    "🔍 Detecting potential vulnerabilities...",
-    "⚡ Computing gas optimizations...",
-    "🎯 Matching known vulnerability patterns...",
-    "🛡️ Checking security patterns...",
-    "💎 Discovering best practices...",
-    "🚀 Predicting deployment scenarios...",
-    "🌊 Simulating edge cases..."
+    "Analyzing contract architecture...",
+    "Detecting potential vulnerabilities...",
+    "Computing gas optimizations...",
+    "Matching known vulnerability patterns...",
+    "Checking security patterns...",
+    "Discovering best practices...",
+    "Predicting deployment scenarios...",
+    "Simulating edge cases..."
   ];
 
   // Real-time AI Analysis (reads the latest autoFix/onLog without restarting the debounce)
@@ -94,7 +94,7 @@ export default function AICodeWhisperer({
         id: `gas-${Date.now()}`,
         type: 'optimization',
         severity: 'info',
-        title: '⚡ Loop Found',
+        title: 'Loop Found',
         message: 'The source contains a loop. Gas cost grows with every iteration, so an unbounded loop can run out of gas.',
         fix: 'Consider using mappings or limiting loop iterations'
       });
@@ -108,7 +108,7 @@ export default function AICodeWhisperer({
           id: `vuln-${Date.now()}`,
           type: 'vulnerability',
           severity: 'critical',
-          title: '🚨 Reentrancy Vulnerability',
+          title: 'Reentrancy Vulnerability',
           message: 'External call before state update. Critical reentrancy risk detected!',
           fix: 'Use ReentrancyGuard or Checks-Effects-Interactions pattern'
         });
@@ -121,7 +121,7 @@ export default function AICodeWhisperer({
         id: `security-${Date.now()}`,
         type: 'suggestion',
         severity: 'success',
-        title: '✅ Good Security Pattern',
+        title: 'Good Security Pattern',
         message: 'Access control detected. Consider using OpenZeppelin AccessControl for role-based permissions.',
       });
     }
@@ -133,7 +133,7 @@ export default function AICodeWhisperer({
         id: `overflow-${Date.now()}`,
         type: 'vulnerability',
         severity: 'critical',
-        title: '⚠️ Overflow Risk',
+        title: 'Overflow Risk',
         message: 'Pre-0.8 Solidity without SafeMath. Use Solidity ^0.8.0 or SafeMath library.',
       });
     }
@@ -144,7 +144,7 @@ export default function AICodeWhisperer({
         id: `return-${Date.now()}`,
         type: 'vulnerability',
         severity: 'warning',
-        title: '❌ Unchecked Return Value',
+        title: 'Unchecked Return Value',
         message: 'Low-level call without checking return value. Always verify success.',
         fix: '(bool success, ) = target.call(...); require(success);'
       });
@@ -156,7 +156,7 @@ export default function AICodeWhisperer({
         id: `predict-${Date.now()}`,
         type: 'prediction',
         severity: 'info',
-        title: '🔮 Common Token Extensions',
+        title: 'Common Token Extensions',
         message: 'Token contracts commonly add pause(), burn() and snapshot() through the OpenZeppelin ERC20 extensions.'
       });
     }
@@ -167,7 +167,7 @@ export default function AICodeWhisperer({
         id: `learn-${Date.now()}`,
         type: 'learning',
         severity: 'info',
-        title: '💡 Contract Size',
+        title: 'Contract Size',
         message: 'This contract is long. Splitting logic into libraries or separate contracts keeps it readable and under the 24 KB deployed-size limit.'
       });
     }
@@ -189,10 +189,10 @@ export default function AICodeWhisperer({
   const toggleVoiceControl = () => {
     setIsListening(!isListening);
     if (!isListening) {
-      onLog('info', '🎤 Voice control is a simulation: the microphone is not used and one sample command runs after 3 seconds.');
+      onLog('info', 'Voice control is a simulation: the microphone is not used and one sample command runs after 3 seconds.');
       simulateVoiceCommands();
     } else {
-      onLog('info', '🔇 Voice control deactivated');
+      onLog('info', 'Voice control deactivated');
     }
   };
 
@@ -215,7 +215,7 @@ export default function AICodeWhisperer({
 
   const executeVoiceCommand = (command: string) => {
     setVoiceCommands(prev => [...prev, { command, timestamp: Date.now(), executed: true }]);
-    onLog('success', `🎤 Executed: "${command}"`);
+    onLog('success', `Executed: "${command}"`);
     
     // Execute based on command
     if (command.includes('analyze') || command.includes('security')) {
@@ -238,7 +238,7 @@ export default function AICodeWhisperer({
 
   const applyFix = (insight: AIInsight) => {
     if (insight.fix) {
-      onLog('success', `✨ Applying AI-suggested fix...`);
+      onLog('success', `Applying AI-suggested fix...`);
       
       // Apply the fix to code
       let fixedCode = code;
@@ -304,7 +304,7 @@ export default function AICodeWhisperer({
               disabled={isAnalyzing}
               className="px-3 py-2 bg-s-raised hover:bg-s-line rounded-lg text-sm font-medium transition-all disabled:opacity-50"
             >
-              {isAnalyzing ? '🧠 Analyzing...' : '✨ Analyze'}
+              {isAnalyzing ? 'Analyzing...' : 'Analyze'}
             </button>
           </div>
         </div>
@@ -391,7 +391,7 @@ export default function AICodeWhisperer({
             {insight.fix && (
               <div className="mt-3 pt-3 border-t border-s-line">
                 <p className="text-xs text-s-muted mb-2">
-                  💡 Suggested fix:
+                  Suggested fix:
                 </p>
                 <code className="block text-xs bg-s-raised p-2 rounded font-mono">
                   {insight.fix}
@@ -413,7 +413,7 @@ export default function AICodeWhisperer({
       <div className="bg-s-panel p-3 border-t border-s-accent/30">
         <div className="flex items-center justify-between text-xs">
           <span className="text-s-muted">
-            🎯 {insights.length} insights found
+            {insights.length} insights found
           </span>
           <span className="text-s-muted">
             Rule-based checks, no AI model

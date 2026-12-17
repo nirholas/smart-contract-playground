@@ -75,7 +75,7 @@ export default function CollaborativeArena({
   const challenges: CodeChallenge[] = [
     {
       id: 'defi-swap',
-      title: '💱 DeFi Token Swap',
+      title: 'DeFi Token Swap',
       description: 'Build a secure token swap function with slippage protection',
       difficulty: 'hard',
       timeLimit: 300,
@@ -91,7 +91,7 @@ export default function CollaborativeArena({
     },
     {
       id: 'nft-auction',
-      title: '🎨 NFT Auction Contract',
+      title: 'NFT Auction Contract',
       description: 'Create an English auction for NFTs with auto-refunds',
       difficulty: 'medium',
       timeLimit: 240,
@@ -107,7 +107,7 @@ export default function CollaborativeArena({
     },
     {
       id: 'multisig-wallet',
-      title: '🔐 Multi-Signature Wallet',
+      title: 'Multi-Signature Wallet',
       description: 'Build a wallet requiring M-of-N signatures',
       difficulty: 'insane',
       timeLimit: 420,
@@ -127,21 +127,21 @@ export default function CollaborativeArena({
   const spawnAIAssistant = (type: 'copilot' | 'mentor' | 'critic') => {
     const aiProfiles = {
       copilot: {
-        name: '🤖 CodePilot',
+        name: 'CodePilot',
         avatar: '🤖',
         color: '#8B5CF6',
         rank: 'expert' as const,
         personality: 'writes clean, efficient code'
       },
       mentor: {
-        name: '👨‍🏫 Professor AI',
+        name: 'Professor AI',
         avatar: '👨‍🏫',
         color: '#10B981',
         rank: 'master' as const,
         personality: 'explains concepts and best practices'
       },
       critic: {
-        name: '🔍 Security Auditor',
+        name: 'Security Auditor',
         avatar: '🔍',
         color: '#EF4444',
         rank: 'expert' as const,
@@ -163,7 +163,7 @@ export default function CollaborativeArena({
     setParticipants(prev => [...prev, newAI]);
     
     addMessage('system', `${profile.name} joined the arena!`, 'system');
-    onLog('success', `✨ ${profile.name} is now assisting you!`);
+    onLog('success', `${profile.name} is now assisting you!`);
 
     // AI starts contributing
     setTimeout(() => aiContribute(newAI, type), 2000);
@@ -172,19 +172,19 @@ export default function CollaborativeArena({
   const aiContribute = (ai: Participant, type: 'copilot' | 'mentor' | 'critic') => {
     const contributions = {
       copilot: [
-        '💡 I can optimize this loop for better gas efficiency',
-        '🔧 Let me add error handling here',
-        '✨ I\'ll implement the missing function'
+        'I can optimize this loop for better gas efficiency',
+        'Let me add error handling here',
+        'I\'ll implement the missing function'
       ],
       mentor: [
-        '📚 This pattern is called "Checks-Effects-Interactions"',
-        '🎓 Consider using OpenZeppelin\'s implementation',
-        '💭 Here\'s why we use this approach...'
+        'This pattern is called "Checks-Effects-Interactions"',
+        'Consider using OpenZeppelin\'s implementation',
+        'Here\'s why we use this approach...'
       ],
       critic: [
-        '⚠️ This could be vulnerable to reentrancy',
-        '🔒 Missing access control on this function',
-        '🛡️ Add input validation here'
+        'This could be vulnerable to reentrancy',
+        'Missing access control on this function',
+        'Add input validation here'
       ]
     };
 
@@ -209,7 +209,7 @@ export default function CollaborativeArena({
 
     setChallenge(selectedChallenge);
     setTimeRemaining(selectedChallenge.timeLimit);
-    addMessage('system', `🎯 Challenge Started: ${selectedChallenge.title}`, 'system');
+    addMessage('system', `Challenge Started: ${selectedChallenge.title}`, 'system');
     addMessage('system', selectedChallenge.description, 'system');
     onLog('info', `⏱️ You have ${selectedChallenge.timeLimit} seconds!`);
   };
@@ -229,8 +229,8 @@ export default function CollaborativeArena({
     if (success) {
       const earnedScore = challenge?.bounty || 0;
       setCollaborationScore(prev => prev + earnedScore);
-      addMessage('system', `🎉 Challenge Complete! +${earnedScore} points`, 'achievement');
-      onLog('success', `🏆 Earned ${earnedScore} points!`);
+      addMessage('system', `Challenge Complete! +${earnedScore} points`, 'achievement');
+      onLog('success', `Earned ${earnedScore} points!`);
     } else {
       addMessage('system', '⏰ Time\'s up! Better luck next time.', 'system');
       onLog('warning', '⏰ Challenge expired');
@@ -256,7 +256,7 @@ export default function CollaborativeArena({
     if (!challenge) return;
 
     // Simulate testing
-    onLog('info', '🧪 Simulated test run (the result is random, your code is not executed)...');
+    onLog('info', 'Simulated test run (the result is random, your code is not executed)...');
     
     setTimeout(() => {
       const success = Math.random() > 0.3;
@@ -269,8 +269,8 @@ export default function CollaborativeArena({
           prev.map(p => ({ ...p, score: p.score + 50 }))
         );
       } else {
-        addMessage('system', '❌ Simulated test run failed. The result is random, try submitting again.', 'system');
-        onLog('warning', '❌ Simulated test run failed (random outcome)');
+        addMessage('system', 'Simulated test run failed. The result is random, try submitting again.', 'system');
+        onLog('warning', 'Simulated test run failed (random outcome)');
       }
     }, 1500);
   };
@@ -324,7 +324,7 @@ export default function CollaborativeArena({
               onChange={(e) => setCompetitiveMode(e.target.checked)}
               className="rounded"
             />
-            <span>⚔️ Competitive Mode</span>
+            <span>Competitive Mode</span>
           </label>
           <label className="flex items-center space-x-2 cursor-pointer">
             <input
@@ -333,7 +333,7 @@ export default function CollaborativeArena({
               onChange={(e) => setShowChat(e.target.checked)}
               className="rounded"
             />
-            <span>💬 Show Chat</span>
+            <span>Show Chat</span>
           </label>
         </div>
       </div>
@@ -352,7 +352,7 @@ export default function CollaborativeArena({
                 {Math.floor((timeRemaining || 0) / 60)}:{String((timeRemaining || 0) % 60).padStart(2, '0')}
               </div>
               <div className="text-xs text-s-warn">
-                🏆 {challenge.bounty} points
+                {challenge.bounty} points
               </div>
             </div>
           </div>
@@ -397,8 +397,8 @@ export default function CollaborativeArena({
 
                   <div className="flex items-center justify-between text-xs">
                     <span className="text-s-muted">
-                      {participant.status === 'typing' ? '✍️ typing...' : 
-                       participant.status === 'thinking' ? '🤔 thinking...' : '💤 idle'}
+                      {participant.status === 'typing' ? 'typing...' : 
+                       participant.status === 'thinking' ? 'thinking...' : 'idle'}
                     </span>
                     <span className="font-semibold text-s-accent">
                       <Star className="w-3 h-3 inline" /> {participant.score}
@@ -411,28 +411,28 @@ export default function CollaborativeArena({
             {/* Spawn AI Helpers */}
             <div className="space-y-2">
               <h5 className="text-[14px] font-semibold text-s-muted mb-2">
-                ✨ Summon AI Helpers
+                Summon AI Helpers
               </h5>
               <button
                 onClick={() => spawnAIAssistant('copilot')}
                 disabled={aiAssistants.some(ai => ai.name.includes('CodePilot'))}
                 className="w-full px-3 py-2 bg-s-accent-soft text-s-accent rounded-lg text-xs font-medium hover:bg-s-raised transition-all disabled:opacity-50"
               >
-                🤖 Code Copilot
+                Code Copilot
               </button>
               <button
                 onClick={() => spawnAIAssistant('mentor')}
                 disabled={aiAssistants.some(ai => ai.name.includes('Professor'))}
                 className="w-full px-3 py-2 bg-s-ok/10 text-s-ok rounded-lg text-xs font-medium hover:bg-s-ok/20 transition-all disabled:opacity-50"
               >
-                👨‍🏫 AI Mentor
+                AI Mentor
               </button>
               <button
                 onClick={() => spawnAIAssistant('critic')}
                 disabled={aiAssistants.some(ai => ai.name.includes('Auditor'))}
                 className="w-full px-3 py-2 bg-s-err/10 text-s-err rounded-lg text-xs font-medium hover:bg-s-err/20 transition-all disabled:opacity-50"
               >
-                🔍 Security Critic
+                Security Critic
               </button>
             </div>
           </div>
@@ -529,7 +529,7 @@ export default function CollaborativeArena({
       <div className="bg-s-panel p-3 border-t border-s-accent/30">
         <div className="flex items-center justify-between text-xs">
           <span className="text-s-muted">
-            🎯 {participants.length} active • {messages.filter(m => m.type === 'chat').length} messages
+            {participants.length} active • {messages.filter(m => m.type === 'chat').length} messages
           </span>
           <span className="text-s-muted flex items-center space-x-1">
             <TrendingUp className="w-3 h-3" />

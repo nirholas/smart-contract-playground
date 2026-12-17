@@ -182,7 +182,7 @@ function AchievementBadge({ achievement }: { achievement: Achievement }) {
     >
       <span>{achievement.icon}</span>
       <span className={isUnlocked ? '' : 'opacity-50'}>{achievement.name}</span>
-      {!isUnlocked && <span className="opacity-40">🔒</span>}
+      {!isUnlocked && <span className="opacity-40"></span>}
     </div>
   );
 }

@@ -172,7 +172,7 @@ export default function CrossChainDreamWeaver({
 
     setIsDeploying(true);
     const cost = calculateTotalCost();
-    onLog('info', `🚀 Deploying to ${selectedChains.length} chains... Total cost: $${cost}`);
+    onLog('info', `Deploying to ${selectedChains.length} chains... Total cost: $${cost}`);
 
     // Deploy based on mode
     if (syncMode === 'parallel') {
@@ -184,7 +184,7 @@ export default function CrossChainDreamWeaver({
     }
 
     setIsDeploying(false);
-    onLog('success', `🎉 Successfully deployed to ${selectedChains.length} chains!`);
+    onLog('success', `Successfully deployed to ${selectedChains.length} chains!`);
     
     // Auto-setup bridges
     if (selectedChains.length > 1) {
@@ -210,7 +210,7 @@ export default function CrossChainDreamWeaver({
       return (chainA?.deploymentCost || 0) - (chainB?.deploymentCost || 0);
     });
 
-    onLog('info', '🧠 Smart deployment: Optimizing order by cost...');
+    onLog('info', 'Smart deployment: Optimizing order by cost...');
     
     // Deploy in batches of 3
     for (let i = 0; i < sortedChains.length; i += 3) {
@@ -223,7 +223,7 @@ export default function CrossChainDreamWeaver({
     const chain = chainStates.find(c => c.id === chainId);
     if (!chain) return;
 
-    onLog('info', `📡 Deploying to ${chain.name}...`);
+    onLog('info', `Deploying to ${chain.name}...`);
 
     // Simulate deployment progress
     for (let progress = 0; progress <= 100; progress += 10) {
@@ -242,11 +242,11 @@ export default function CrossChainDreamWeaver({
       )
     );
 
-    onLog('success', `✅ ${chain.name}: ${address}`);
+    onLog('success', `${chain.name}: ${address}`);
   };
 
   const setupBridges = () => {
-    onLog('info', '🌉 Setting up cross-chain bridges...');
+    onLog('info', 'Setting up cross-chain bridges...');
     
     const newBridges: Bridge[] = [];
     const selectedChainData = chainStates.filter(c => selectedChains.includes(c.id));
@@ -262,11 +262,11 @@ export default function CrossChainDreamWeaver({
     }
 
     setBridges(newBridges);
-    onLog('success', `🌉 Set up ${newBridges.length} bridges`);
+    onLog('success', `Set up ${newBridges.length} bridges`);
   };
 
   const verifyAllContracts = async () => {
-    onLog('info', '🔍 Verifying contracts on block explorers...');
+    onLog('info', 'Verifying contracts on block explorers...');
     
     for (const chainId of selectedChains) {
       const chain = chainStates.find(c => c.id === chainId);
@@ -319,7 +319,7 @@ export default function CrossChainDreamWeaver({
               disabled={!chainStates.some(c => c.deployed) || isDeploying}
               className="px-4 py-2 bg-s-raised hover:bg-s-line rounded-lg text-sm font-medium transition-all disabled:opacity-50"
             >
-              🔍 Verify
+              Verify
             </button>
           </div>
         </div>

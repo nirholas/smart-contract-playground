@@ -281,9 +281,9 @@ export default function FullStackPlayground({
               {/* File description */}
               {activeFile && (
                 <div className="px-4 py-2 bg-s-raised border-b border-s-line text-xs text-s-muted">
-                  {activeFile.language === 'solidity' && '📝 Smart Contract - Compile and deploy to testnet'}
-                  {activeFile.language === 'typescript' && '⚛️ React Component - Edit to see live changes'}
-                  {activeFile.language === 'css' && '🎨 Styles - Customize the appearance'}
+                  {activeFile.language === 'solidity' && 'Smart Contract - Compile and deploy to testnet'}
+                  {activeFile.language === 'typescript' && 'React Component - Edit to see live changes'}
+                  {activeFile.language === 'css' && 'Styles - Customize the appearance'}
                 </div>
               )}
               <div className="flex-1">

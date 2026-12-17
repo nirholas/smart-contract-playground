@@ -379,7 +379,7 @@ export default function InteractiveSandbox() {
           showContractTemplates={true}
         />
       )}
-      <div className="h-screen flex flex-col bg-s-raised">
+      <div className="flex h-full min-h-[560px] flex-col bg-s-raised">
       {/* Top Toolbar */}
       <div className="bg-s-panel border-b border-s-line px-4 py-2 flex items-center justify-between">
         <div className="flex items-center gap-2">
@@ -641,7 +641,7 @@ export default function InteractiveSandbox() {
                   : 'bg-s-raised text-s-muted'
               }`}
             >
-              ✨ {innovationMode ? 'Innovation Mode ON' : 'Activate Innovation'}
+              {innovationMode ? 'Innovation Mode ON' : 'Activate Innovation'}
             </button>
           </div>
 
@@ -656,7 +656,7 @@ export default function InteractiveSandbox() {
                     : 'text-s-muted hover:bg-s-raised'
                 }`}
               >
-                🧠 AI Whisperer
+                AI Whisperer
               </button>
               <button
                 onClick={() => setActivePanel('timemachine')}
@@ -676,7 +676,7 @@ export default function InteractiveSandbox() {
                     : 'text-s-muted hover:bg-s-err/20'
                 }`}
               >
-                🛡️ Exploit Lab
+                Exploit Lab
               </button>
               <button
                 onClick={() => setActivePanel('arena')}
@@ -686,7 +686,7 @@ export default function InteractiveSandbox() {
                     : 'text-s-muted hover:bg-s-raised'
                 }`}
               >
-                👥 Arena
+                Arena
               </button>
               <button
                 onClick={() => setActivePanel('neural')}
@@ -696,7 +696,7 @@ export default function InteractiveSandbox() {
                     : 'text-s-muted hover:bg-s-raised'
                 }`}
               >
-                🔮 Gas Scanner
+                Gas Scanner
               </button>
               <button
                 onClick={() => setActivePanel('crosschain')}
@@ -706,7 +706,7 @@ export default function InteractiveSandbox() {
                     : 'text-s-muted hover:bg-s-ok/20'
                 }`}
               >
-                🌐 Cross-Chain
+                Cross-Chain
               </button>
             </div>
           )}

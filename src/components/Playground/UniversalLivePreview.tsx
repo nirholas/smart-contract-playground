@@ -424,7 +424,7 @@ export default function UniversalLivePreview({
               <div className="space-y-1">
                 {events.map((event, i) => (
                   <div key={i} className="text-sm font-mono text-s-warn">
-                    📣 {event}
+                    {event}
                   </div>
                 ))}
               </div>
@@ -433,7 +433,7 @@ export default function UniversalLivePreview({
 
           <div className="p-4 bg-s-warn/10 rounded-lg border border-s-warn/30">
             <p className="text-sm text-s-text">
-              💡 Use the Compile button to compile this contract and deploy it to a testnet!
+              Use the Compile button to compile this contract and deploy it to a testnet!
             </p>
           </div>
         </div>

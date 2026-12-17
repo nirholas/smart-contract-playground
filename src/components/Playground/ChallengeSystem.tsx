@@ -153,7 +153,7 @@ export default function ChallengeSystem({
               <CheckCircle className="w-5 h-5 text-s-ok flex-shrink-0 mt-0.5" />
               <div>
                 <h4 className="font-medium text-s-text mb-1">
-                  Challenge Complete! 🎉
+                  Challenge Complete! 
                 </h4>
                 <p className="text-sm text-s-ok">
                   You've successfully completed this challenge!

@@ -25,7 +25,7 @@ export default function TutorialPage() {
       <InteractiveTutorial 
         tutorial={tutorial}
         onComplete={() => {
-          alert('🎉 Congratulations! You completed the tutorial!');
+          alert('Congratulations! You completed the tutorial!');
         }}
       />
     </div>

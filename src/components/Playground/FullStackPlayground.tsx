@@ -115,13 +115,13 @@ export default function FullStackPlayground({
     setIsDeploying(true);
 
     if (onDeploy) {
-      log('info', '🚀 Deploying smart contract...');
+      log('info', 'Deploying smart contract...');
       try {
         const result = await onDeploy();
         if (result.success) {
           setContractAddress(result.address);
           log('success', `✓ Contract deployed at ${result.address.slice(0, 10)}...${result.address.slice(-8)}`);
-          log('info', '🎉 Ready to interact!');
+          log('info', 'Ready to interact!');
         } else {
           log('error', '✗ Deployment was not successful');
         }
@@ -133,13 +133,13 @@ export default function FullStackPlayground({
       return;
     }
 
-    log('info', '🚀 Compiling smart contract...');
+    log('info', 'Compiling smart contract...');
     
     await new Promise(r => setTimeout(r, 800));
     log('success', '✓ Compilation successful');
     
     await new Promise(r => setTimeout(r, 500));
-    log('info', '📡 Deploying to simulated blockchain...');
+    log('info', 'Deploying to simulated blockchain...');
     
     await new Promise(r => setTimeout(r, 1000));
     
@@ -149,7 +149,7 @@ export default function FullStackPlayground({
     
     setContractAddress(address);
     log('success', `✓ Contract deployed at ${address.slice(0, 10)}...${address.slice(-8)}`);
-    log('info', '🎉 Ready to interact!');
+    log('info', 'Ready to interact!');
     
     setIsDeploying(false);
   };
@@ -158,7 +158,7 @@ export default function FullStackPlayground({
   const handleFunctionCall = async (fn: ContractFunction) => {
     const inputs = functionInputs[fn.name] || {};
     
-    log('info', `📝 Calling ${fn.name}(${Object.values(inputs).join(', ')})...`);
+    log('info', `Calling ${fn.name}(${Object.values(inputs).join(', ')})...`);
     
     await new Promise(r => setTimeout(r, 500));
     

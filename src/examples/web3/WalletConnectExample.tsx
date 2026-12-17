@@ -1093,7 +1093,7 @@ async function connectWallet(type: WalletType) {
       {/* Key Concepts */}
       <div className="grid md:grid-cols-3 gap-6">
         <div className="card">
-          <div className="text-3xl mb-3">🔐</div>
+          <div className="text-3xl mb-3"></div>
           <h3 className="font-semibold mb-2">Security First</h3>
           <p className="text-sm text-s-muted">
             Never request or store private keys. Wallets handle signing internally, keeping users safe.
@@ -1101,7 +1101,7 @@ async function connectWallet(type: WalletType) {
         </div>
 
         <div className="card">
-          <div className="text-3xl mb-3">⚡</div>
+          <div className="text-3xl mb-3"></div>
           <h3 className="font-semibold mb-2">User Experience</h3>
           <p className="text-sm text-s-muted">
             Always show loading states and handle errors gracefully. Users should know what's happening.
@@ -1109,7 +1109,7 @@ async function connectWallet(type: WalletType) {
         </div>
 
         <div className="card">
-          <div className="text-3xl mb-3">🌐</div>
+          <div className="text-3xl mb-3"></div>
           <h3 className="font-semibold mb-2">Multi-Network</h3>
           <p className="text-sm text-s-muted">
             Design for multiple networks from day one. Users expect to switch between mainnet and testnets.

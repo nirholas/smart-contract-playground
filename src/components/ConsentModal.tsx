@@ -78,10 +78,10 @@ export default function ConsentModal({ trigger, onAccept, onCancel }: ConsentMod
               Quick Summary
             </h3>
             <ul className="text-sm text-s-muted space-y-1.5">
-              <li>✅ This is a <strong>free educational project</strong></li>
-              <li>✅ Code examples are for <strong>learning only</strong></li>
-              <li>✅ We <strong>never</strong> ask for your private keys</li>
-              <li>✅ Your code stays in <strong>your browser</strong></li>
+              <li>This is a <strong>free educational project</strong></li>
+              <li>Code examples are for <strong>learning only</strong></li>
+              <li>We <strong>never</strong> ask for your private keys</li>
+              <li>Your code stays in <strong>your browser</strong></li>
             </ul>
           </div>
 

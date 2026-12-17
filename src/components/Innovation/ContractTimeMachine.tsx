@@ -83,7 +83,7 @@ export default function ContractTimeMachine({
 
     setTimeline(prev => [...prev, snapshot]);
     setCurrentIndex(timeline.length);
-    onLog('success', `📸 Snapshot created: ${snapshot.description}`);
+    onLog('success', `Snapshot created: ${snapshot.description}`);
   };
 
   const estimateGas = (code: string): number => {
@@ -141,17 +141,17 @@ export default function ContractTimeMachine({
       id: forkId,
       timestamp: Date.now(),
       code: currentCode,
-      description: `🔱 Alternative Reality #${forkPoints.length + 1}`,
+      description: `Alternative Reality #${forkPoints.length + 1}`,
       type: 'fork',
       aiSuggestion: 'Exploring different implementation approach'
     };
 
     setTimeline(prev => [...prev, forkSnapshot]);
-    onLog('success', `🔱 Reality forked! Explore alternative implementations`);
+    onLog('success', `Reality forked! Explore alternative implementations`);
   };
 
   const simulateFuture = async () => {
-    onLog('info', '🔮 Running a scripted what-if simulation. Outcomes are random and your contract is not executed.');
+    onLog('info', 'Running a scripted what-if simulation. Outcomes are random and your contract is not executed.');
     
     // Simulate different scenarios
     const scenarios = [
@@ -170,7 +170,7 @@ export default function ContractTimeMachine({
       const result: SimulationResult = {
         success,
         gasUsed: estimateGas(currentCode) * (Math.random() * 0.5 + 0.75),
-        outcome: success ? '✅ Simulated: succeeded' : '❌ Simulated: reverted',
+        outcome: success ? 'Simulated: succeeded' : 'Simulated: reverted',
         stateChanges: {
           balance: success ? 'increased' : 'unchanged',
           storage: success ? 'updated' : 'reverted'
@@ -193,7 +193,7 @@ export default function ContractTimeMachine({
     a.href = url;
     a.download = `timeline-${Date.now()}.json`;
     a.click();
-    onLog('success', '💾 Timeline exported successfully');
+    onLog('success', 'Timeline exported successfully');
   };
 
   return (
@@ -369,7 +369,7 @@ export default function ContractTimeMachine({
 
                   {snapshot.aiSuggestion && (
                     <div className="mt-3 p-2 bg-s-accent-soft rounded text-xs">
-                      💡 {snapshot.aiSuggestion}
+                      {snapshot.aiSuggestion}
                     </div>
                   )}
                 </div>
@@ -410,8 +410,8 @@ export default function ContractTimeMachine({
         )}
 
         <div className="mt-3 flex items-center justify-between text-xs text-s-muted">
-          <span>📸 {timeline.length} snapshots</span>
-          <span>🔱 {forkPoints.length} realities</span>
+          <span>{timeline.length} snapshots</span>
+          <span>{forkPoints.length} realities</span>
         </div>
       </div>
     </div>

@@ -168,7 +168,7 @@ export default function LivePreview({ code, language, output }: LivePreviewProps
           <div className="p-6">
             <div className="bg-s-err/10 border border-s-err/30 rounded-lg p-4">
               <h3 className="text-s-text font-semibold mb-2">
-                ❌ Preview Error
+                Preview Error
               </h3>
               <pre className="text-sm text-s-err whitespace-pre-wrap">
                 {error}

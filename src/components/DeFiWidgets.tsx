@@ -122,7 +122,7 @@ export function TopProtocolsWidget({ className = '', limit = 5 }: DeFiWidgetProp
     <div className={`bg-s-sunken rounded-xl p-4 ${className}`}>
       <div className="flex items-center justify-between mb-4">
         <h3 className="text-s-text font-semibold flex items-center gap-2">
-          🏦 Top DeFi Protocols
+          Top DeFi Protocols
         </h3>
         <Link to="/markets" className="text-s-accent text-sm hover:underline">
           View All →
@@ -169,7 +169,7 @@ export function TopYieldsWidget({ className = '', limit = 5 }: DeFiWidgetProps) 
     <div className={`bg-s-sunken rounded-xl p-4 ${className}`}>
       <div className="flex items-center justify-between mb-4">
         <h3 className="text-s-text font-semibold flex items-center gap-2">
-          📈 Top Yields
+          Top Yields
         </h3>
         <div className="flex items-center gap-2">
           <button
@@ -223,7 +223,7 @@ export function TopChainsWidget({ className = '', limit = 5 }: DeFiWidgetProps) 
     <div className={`bg-s-sunken rounded-xl p-4 ${className}`}>
       <div className="flex items-center justify-between mb-4">
         <h3 className="text-s-text font-semibold flex items-center gap-2">
-          ⛓️ Top Chains by TVL
+          Top Chains by TVL
         </h3>
         <Link to="/markets" className="text-s-accent text-sm hover:underline">
           View All →
@@ -293,7 +293,7 @@ export function ChainDeFiWidget({
   return (
     <div className={`bg-s-sunken rounded-xl p-4 ${className}`}>
       <h3 className="text-s-text font-semibold mb-4">
-        🌐 {chain.charAt(0).toUpperCase() + chain.slice(1)} DeFi
+        {chain.charAt(0).toUpperCase() + chain.slice(1)} DeFi
       </h3>
       
       {/* Top Protocols on Chain */}

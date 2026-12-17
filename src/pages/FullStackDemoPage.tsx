@@ -329,7 +329,7 @@ export default function FullStackDemoPage() {
             <Sparkles className="w-5 h-5 text-s-accent mt-0.5" />
             <div>
               <h3 className="font-semibold text-s-text">
-                🎉 New! Full-Stack Code Editing
+                New! Full-Stack Code Editing
               </h3>
               <p className="text-sm text-s-muted mt-1">
                 Edit the React component and see changes instantly! The Solidity contract shows the backend logic. 

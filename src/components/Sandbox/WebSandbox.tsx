@@ -1084,12 +1084,12 @@ export default function WebSandbox({
   useEffect(() => {
     const handleOnline = () => {
       setIsOnline(true);
-      addConsoleMessage('info', '🌐 Network connection restored');
+      addConsoleMessage('info', 'Network connection restored');
     };
     
     const handleOffline = () => {
       setIsOnline(false);
-      addConsoleMessage('warn', '📡 You are offline. API calls may fail.');
+      addConsoleMessage('warn', 'You are offline. API calls may fail.');
     };
     
     window.addEventListener('online', handleOnline);

@@ -498,7 +498,7 @@ export default function ContractPlayground() {
   const canFix = resultIsCurrent && result !== null && !result.success && !result.loadFailed;
 
   return (
-    <div className="flex flex-col lg:h-[calc(100vh-4rem)] bg-s-raised">
+    <div className="flex flex-col lg:h-full bg-s-bg">
       {/* Header */}
       <div className="flex flex-wrap items-center gap-3 px-4 py-3 bg-s-panel border-b border-s-line">
         <Sparkles className="w-6 h-6 text-s-accent" aria-hidden="true" />

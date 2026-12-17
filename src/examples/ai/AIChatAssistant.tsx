@@ -174,7 +174,7 @@ export default function AIChatAssistant() {
             <span className="text-s-accent text-sm font-medium">No API Key Required</span>
           </div>
           <h1 className="text-[28px] tracking-tight font-semibold mb-3 flex items-center justify-center gap-3">
-            <span className="text-4xl">🎵</span>
+            <span className="text-4xl"></span>
             Playground Assistant
           </h1>
           <p className="text-s-muted max-w-lg mx-auto">
@@ -261,7 +261,7 @@ export default function AIChatAssistant() {
             {loading && (
               <div className="flex gap-3">
                 <div className="w-8 h-8 rounded-full bg-s-accent flex items-center justify-center">
-                  🎵
+                  
                 </div>
                 <div className="px-4 py-3 bg-s-raised rounded-xl">
                   <span className="inline-flex gap-1 text-s-muted">
@@ -303,17 +303,17 @@ export default function AIChatAssistant() {
         {/* Info Section */}
         <div className="mt-8 grid sm:grid-cols-3 gap-4">
           <div className="bg-s-panel rounded-xl p-4 border border-s-line">
-            <div className="text-2xl mb-2">🆓</div>
+            <div className="text-2xl mb-2"></div>
             <h3 className="font-semibold mb-1">Free Forever</h3>
             <p className="text-sm text-s-muted">No API costs - uses pattern matching</p>
           </div>
           <div className="bg-s-panel rounded-xl p-4 border border-s-line">
-            <div className="text-2xl mb-2">⚡</div>
+            <div className="text-2xl mb-2"></div>
             <h3 className="font-semibold mb-1">Instant Responses</h3>
             <p className="text-sm text-s-muted">No network latency - runs in browser</p>
           </div>
           <div className="bg-s-panel rounded-xl p-4 border border-s-line">
-            <div className="text-2xl mb-2">🔒</div>
+            <div className="text-2xl mb-2"></div>
             <h3 className="font-semibold mb-1">100% Private</h3>
             <p className="text-sm text-s-muted">Your data stays in your browser</p>
           </div>

@@ -168,7 +168,7 @@ export default function SmartContractExample() {
         throw new Error('No contract definition found');
       }
 
-      setCompilationResult('✅ Compilation successful! Contract is ready to deploy.');
+      setCompilationResult('Compilation successful! Contract is ready to deploy.');
     } catch (err) {
       console.error('Compilation error:', err);
       setError(getErrorMessage(err, 'Compilation failed'));
@@ -212,7 +212,7 @@ export default function SmartContractExample() {
       };
 
       setDeployedContracts([newContract, ...deployedContracts]);
-      setCompilationResult(`✅ Contract deployed successfully at ${mockAddress}`);
+      setCompilationResult(`Contract deployed successfully at ${mockAddress}`);
     } catch (err) {
       console.error('Deployment error:', err);
       setError(getErrorMessage(err, 'Deployment failed'));

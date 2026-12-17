@@ -370,7 +370,7 @@ contract SimpleWallet {
           showContractTemplates={true}
         />
       )}
-      <div className="h-screen flex flex-col bg-s-raised">
+      <div className="flex h-full min-h-[560px] flex-col bg-s-raised">
       {/* Header */}
       <header className="flex-none bg-s-panel border-b border-s-line px-6 py-4">
         <div className="flex items-center justify-between">
@@ -499,7 +499,7 @@ contract SimpleWallet {
                 currentCode={tabs[0].code}
                 onCodeChange={handleTutorialCodeChange}
                 onStepChange={setCurrentStepIndex}
-                onComplete={() => alert('Tutorial completed! 🎉')}
+                onComplete={() => alert('Tutorial completed!')}
               />
             )}
 
@@ -508,7 +508,7 @@ contract SimpleWallet {
                 challenge={challenge}
                 currentCode={tabs.find(t => t.id === 'javascript')?.code || ''}
                 onCodeChange={(code) => handleCodeChange('javascript', code)}
-                onComplete={(points) => alert(`Challenge completed! You earned ${points} points! 🏆`)}
+                onComplete={(points) => alert(`Challenge completed! You earned ${points} points!`)}
               />
             )}
 
