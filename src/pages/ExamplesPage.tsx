@@ -8,20 +8,19 @@ import { useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { useSEO } from '@/hooks/useSEO';
 import { Badge, Button, ButtonLink, EmptyState, PageHeader, Segmented, TextInput } from '@/studio/ui';
-import { 
-  Search, 
-  Wallet, 
-  FileCode, 
-  Coins, 
-  Image, 
+import {
+  Search,
+  Wallet,
+  FileCode,
+  Coins,
+  Image,
   ArrowRight,
   ArrowRightLeft,
   Brain,
   Sparkles,
   Grid3X3,
   List,
-  Play,
-  Code2
+  Play
 } from 'lucide-react';
 
 interface Example {

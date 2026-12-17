@@ -383,7 +383,7 @@ contract SimpleWallet {
               <span>Back</span>
             </Link>
             <div className="h-6 w-px bg-s-line-strong" />
-            <h1 className="text-[28px] tracking-tight font-semibold text-s-text">
+            <h1 className="text-[15px] font-semibold text-s-text">
               Interactive Learning Playground
             </h1>
           </div>

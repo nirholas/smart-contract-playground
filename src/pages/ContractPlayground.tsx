@@ -503,7 +503,7 @@ export default function ContractPlayground() {
       <div className="flex flex-wrap items-center gap-3 px-4 py-3 bg-s-panel border-b border-s-line">
         <Sparkles className="w-6 h-6 text-s-accent" aria-hidden="true" />
         <div className="flex-1 min-w-0">
-          <h1 className="text-[28px] tracking-tight font-semibold leading-tight">AI Contract Playground</h1>
+          <h1 className="text-[15px] font-semibold leading-tight">AI Contract Playground</h1>
           <p className="text-xs text-s-muted">
             Describe a contract, AI writes it, the real solc compiler checks it, and the IDE deploys it.
           </p>

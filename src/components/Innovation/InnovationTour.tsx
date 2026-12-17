@@ -12,7 +12,6 @@ interface TourStep {
   title: string;
   description: string;
   feature: string;
-  emoji: string;
   preview: string;
 }
 
@@ -24,56 +23,48 @@ export default function InnovationTour({ onClose }: { onClose: () => void }) {
       title: 'Welcome to Innovation Mode!',
       description: 'Six concept demos for learning smart contracts. They run in your browser and are simulations or rule-based checks, not production tools.',
       feature: 'Overview',
-      emoji: '🚀',
       preview: '6 concept demos to try'
     },
     {
       title: 'AI Code Whisperer',
       description: 'Rule-based checks for a few well-known vulnerability and gas patterns as you type. No AI model is called, and the voice control is simulated.',
       feature: 'Rule-Based Code Checks',
-      emoji: '🧠',
       preview: 'Flags a few known patterns as you type'
     },
     {
       title: 'Contract Time Machine',
       description: 'Save snapshots of your code, fork them to try alternatives, and run a scripted what-if simulation. Snapshots stay in your browser.',
       feature: 'Time Travel & Forking',
-      emoji: '⏰',
       preview: 'Snapshots, forks and what-if runs'
     },
     {
       title: 'Ethical Exploit Laboratory',
       description: 'Learn security by attacking your own contracts. Step through 6 simulated attack scenarios, including reentrancy and overflow. Outcomes are scripted, nothing runs against a real contract.',
       feature: 'Security Testing',
-      emoji: '🛡️',
       preview: 'Hack yourself before hackers do'
     },
     {
       title: 'Collaborative Arena',
       description: 'Code with scripted AI teammates (CodePilot, Professor AI, Security Auditor) and work through challenges for in-app points. The teammates post canned suggestions.',
       feature: 'AI Collaboration',
-      emoji: '👥',
       preview: 'Scripted teammates, in-app points'
     },
     {
       title: 'Gas Pattern Scanner',
       description: 'Counts gas-heavy patterns in your Solidity (mappings, loops, external calls) and lists the standard fixes. Pattern matching, not a trained model.',
       feature: 'Gas Pattern Scan',
-      emoji: '🔮',
       preview: 'See which lines usually cost the most gas'
     },
     {
       title: 'Cross-Chain Dream Weaver',
       description: 'A simulated rollout across 8 networks with illustrative cost estimates. Nothing is sent on chain.',
       feature: 'Multi-Chain Simulation',
-      emoji: '🌐',
       preview: 'Walk through a multi-chain rollout without a wallet'
     },
     {
       title: 'Ready to Build?',
       description: 'Click the "Activate Innovation" button in the sandbox to try all of these concept demos.',
       feature: 'Get Started',
-      emoji: '✨',
       preview: 'Everything runs locally in your browser'
     }
   ];
@@ -107,7 +98,6 @@ export default function InnovationTour({ onClose }: { onClose: () => void }) {
 
         {/* Header */}
         <div className={`border-b border-s-line p-8 text-s-text`}>
-          <div className="text-6xl mb-4 animate-bounce">{currentStepData.emoji}</div>
           <h2 className="text-[20px] tracking-tight font-semibold mb-2">{currentStepData.title}</h2>
           <p className="text-lg text-s-muted">{currentStepData.description}</p>
         </div>

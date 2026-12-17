@@ -5,22 +5,17 @@
  */
 
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
 import { useSEO } from '@/hooks/useSEO';
 import { Badge, Button, ButtonLink, EmptyState, PageHeader, TextInput } from '@/studio/ui';
 import { buttonClass } from '@/studio/buttonStyles';
 import {
   HelpCircle,
   ChevronDown,
-  ChevronUp,
   Search,
-  MessageSquare,
-  Book,
   Code2,
   Shield,
   Zap,
   Wallet,
-  ExternalLink,
   ThumbsUp,
   ThumbsDown
 } from 'lucide-react';

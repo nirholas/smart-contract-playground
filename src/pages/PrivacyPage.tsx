@@ -4,7 +4,7 @@
  * 💫 The journey of a thousand apps begins with a single line 🛤️
  */
 
-import { Shield, Eye, Database, Lock, UserCheck, Globe, Check } from 'lucide-react';
+import { Eye, Database, Lock, UserCheck, Globe, Check } from 'lucide-react';
 import { useSEO } from '@/hooks/useSEO';
 import { PageHeader } from '@/studio/ui';
 import { buttonClass } from '@/studio/buttonStyles';

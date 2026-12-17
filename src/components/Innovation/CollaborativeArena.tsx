@@ -48,7 +48,7 @@ export default function CollaborativeArena({
     {
       id: 'user-1',
       name: 'You',
-      avatar: '👤',
+      avatar: 'You',
       cursor: { line: 1, column: 1 },
       color: '#3B82F6',
       score: 0,
@@ -128,21 +128,21 @@ export default function CollaborativeArena({
     const aiProfiles = {
       copilot: {
         name: 'CodePilot',
-        avatar: '🤖',
+        avatar: 'CP',
         color: '#8B5CF6',
         rank: 'expert' as const,
         personality: 'writes clean, efficient code'
       },
       mentor: {
         name: 'Professor AI',
-        avatar: '👨‍🏫',
+        avatar: 'PA',
         color: '#10B981',
         rank: 'master' as const,
         personality: 'explains concepts and best practices'
       },
       critic: {
         name: 'Security Auditor',
-        avatar: '🔍',
+        avatar: 'SA',
         color: '#EF4444',
         rank: 'expert' as const,
         personality: 'finds vulnerabilities and suggests fixes'
@@ -285,16 +285,6 @@ export default function CollaborativeArena({
     }
   };
 
-  const getRankBadge = (rank: string) => {
-    const badges = {
-      novice: '🌱',
-      intermediate: '⚡',
-      expert: '🔥',
-      master: '👑'
-    };
-    return badges[rank as keyof typeof badges] || '🌱';
-  };
-
   return (
     <div className="bg-s-panel h-full flex flex-col">
       {/* Header */}
@@ -384,11 +374,10 @@ export default function CollaborativeArena({
                 >
                   <div className="flex items-center justify-between mb-2">
                     <div className="flex items-center space-x-2">
-                      <span className="text-2xl">{participant.avatar}</span>
+                      <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-s-accent-soft text-[11px] font-medium text-s-accent">{participant.avatar}</span>
                       <div>
                         <div className="font-semibold text-sm">{participant.name}</div>
                         <div className="text-xs text-s-muted flex items-center space-x-1">
-                          <span>{getRankBadge(participant.rank)}</span>
                           <span>{participant.rank}</span>
                         </div>
                       </div>

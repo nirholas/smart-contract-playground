@@ -10,7 +10,6 @@ import { useSEO } from '@/hooks/useSEO';
 import { Button, ButtonLink, EmptyState, PageHeader, TextInput } from '@/studio/ui';
 import { buttonClass } from '@/studio/buttonStyles';
 import {
-  BookOpen,
   Search,
   Code2,
   Shield,
@@ -20,7 +19,6 @@ import {
   ChevronRight,
   Copy,
   CheckCircle,
-  Users,
   Rocket,
   HelpCircle
 } from 'lucide-react';

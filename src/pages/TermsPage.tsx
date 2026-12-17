@@ -4,7 +4,7 @@
  * 💫 Code is poetry written for machines 📝
  */
 
-import { FileText, Scale, AlertTriangle, Gavel, Users, Zap, Globe, Calendar, CheckCircle, Shield, Ban, Coins } from 'lucide-react';
+import { Scale, AlertTriangle, Gavel, Users, Zap, Globe, CheckCircle, Shield, Ban, Coins } from 'lucide-react';
 import { useSEO } from '@/hooks/useSEO';
 import { PageHeader } from '@/studio/ui';
 import { buttonClass } from '@/studio/buttonStyles';
