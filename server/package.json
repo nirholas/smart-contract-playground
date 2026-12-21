@@ -34,7 +34,7 @@
     "@types/cors": "^2.8.17",
     "@types/node": "^20.19.43",
     "@types/ws": "^8.18.2",
-    "tsx": "^4.23.15",
+    "tsx": "^4.23.16",
     "typescript": "^7.0.2",
     "vitest": "^5.1.2",
     "@vitest/coverage-v8": "^4.1.12"
